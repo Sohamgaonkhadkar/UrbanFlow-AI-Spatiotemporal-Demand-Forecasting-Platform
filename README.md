@@ -76,11 +76,10 @@ For replay, model provenance, monitoring, challenger registration and rollback, 
 
 Use Python **3.14** and Node.js **22.12+ or 24**. Both model and observations are included in Git: no raw-data download, API key, research checkout or training job is needed. Only load the trusted checked-in joblib bundle; joblib is an executable serialization format.
 
-The completed platform is available on the repository's `main` branch.
-Clone that branch while the default branch retains the earlier version:
+Clone `urbanflow-lifecycle` to run the version shown on this page.
 
 ```powershell
-git clone --branch main https://github.com/Sohamgaonkhadkar/UrbanFlow-AI-Spatiotemporal-Demand-Forecasting-Platform.git Deployment-Platform
+git clone --branch urbanflow-lifecycle https://github.com/Sohamgaonkhadkar/UrbanFlow-AI-Spatiotemporal-Demand-Forecasting-Platform.git Deployment-Platform
 cd Deployment-Platform
 ```
 
@@ -385,7 +384,7 @@ docker compose config --quiet
 docker compose up --build
 ```
 
-The frontend is built with Node and served by Nginx, which proxies `/api/` to the Python backend. Ports are 5173 and 8000. The Python image installs pinned serving dependencies and copies the compact frozen bundle. Compose configuration was validated locally. **The local Docker engine was unavailable during integration, so container build and container execution are not claimed as tested.** The equivalent clean Python environment, production frontend build, real servers and browser integration were tested.
+The frontend is built with Node and served by Nginx, which proxies `/api/` to the Python backend. Ports are 5173 and 8000. The Python image installs pinned serving dependencies and copies the compact frozen bundle. The lifecycle branch passed a container smoke test of the mounted FastAPI application and the read-only replay endpoint. See the [release notes](docs/LIFECYCLE_RELEASE.md) for verification coverage.
 
 ## Vercel deployment
 
@@ -430,7 +429,7 @@ References: [Vercel FastAPI deployment](https://vercel.com/docs/frameworks/backe
 | Dependency/native-library mismatch | Use Python 3.14 and the pinned serving requirements in a clean environment. |
 | External map tiles do not load | The labeled schematic fallback remains available; model predictions still come from the local API. |
 | Direct API URL fails CORS | Set `CORS_ORIGINS` for that frontend origin, or use the default same-origin `/api` proxy. |
-| Docker reports a missing engine pipe | Start the local Docker engine, or use the verified two-terminal Python/Vite workflow. Container execution remains unverified for the recorded integration. |
+| Docker reports a missing engine pipe | Start the local Docker engine or use the verified two-terminal Python/Vite workflow. |
 
 PowerShell activation-policy changes are unnecessary: the commands invoke the
 virtual environment's Python executable directly. Do not put secrets in frontend

@@ -1,6 +1,6 @@
 # UrbanFlow local historical replay
 
-This runbook covers the two local `urbanflow-lifecycle` branches. The serving base is `f2c405ba295bd02fb52b4911c8b85123e52ccb31`. The research base is `dcb17f404d0e5d9083b0db21877d54508a28a5a0`. In both repositories, the observed remote default and inspected branch were `main`.
+This runbook covers the published `urbanflow-lifecycle` branch in both repositories. The serving base is `f2c405ba295bd02fb52b4911c8b85123e52ccb31`. The research base is `dcb17f404d0e5d9083b0db21877d54508a28a5a0`. In both repositories, the observed remote default and inspected branch were `main`.
 
 ## Setup
 
