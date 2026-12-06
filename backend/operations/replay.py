@@ -1,6 +1,7 @@
 """Replay finalized historical count batches with explicit event and availability times."""
 import json
 from numbers import Integral
+from time import time_ns
 
 import numpy as np
 import pandas as pd
@@ -56,10 +57,7 @@ def ingest(path, contract, batch_id, records, source=None):
             if previous["checksum"] != checksum:
                 raise ValueError("Batch ID is already associated with a different payload.")
             return False
-        if meta["clock"] and any(available < meta["clock"] for _, available, _ in bins):
-            raise ValueError("Cannot append a batch with availability earlier than the replay clock.")
-        db.execute("INSERT INTO batches(batch_id,checksum,provenance) VALUES(?,?,?)",
-                   (batch_id, checksum, canonical(source)))
+        additions = []
         for event, available, counts in bins:
             found = db.execute("SELECT available_at,counts FROM bins WHERE event_time=?", (event,)).fetchone()
             payload = canonical(counts)
@@ -67,8 +65,13 @@ def ingest(path, contract, batch_id, records, source=None):
                 if (found["available_at"], found["counts"]) != (available, payload):
                     raise ValueError("Conflicting rewrite of a finalized event interval.")
             else:
-                db.execute("INSERT INTO bins VALUES(?,?,?,?)", (event, available, payload, batch_id))
-    return True
+                if meta["clock"] and available < meta["clock"]:
+                    raise ValueError("Cannot append a batch with availability earlier than the replay clock.")
+                additions.append((event, available, payload, batch_id))
+        db.execute("INSERT INTO batches(batch_id,checksum,provenance) VALUES(?,?,?)",
+                   (batch_id, checksum, canonical(source)))
+        db.executemany("INSERT INTO bins VALUES(?,?,?,?)", additions)
+    return bool(additions)
 
 
 def advance(path, contract, value):
@@ -149,6 +152,7 @@ def issue(path, store, forecast_id, value, horizon):
         active = db.execute("SELECT active FROM releases").fetchone()[0]
         if clock != utc(issued_at) or active != model_id:
             raise InputError("Replay clock or active model changed during inference. Retry the forecast.")
+        payload["audit_order"] = time_ns()
         db.execute("INSERT INTO forecasts VALUES(?,?,?,?,?)",
                    (forecast_id, utc(origin), horizon, utc(issued_at), canonical(payload)))
     return payload
@@ -173,7 +177,8 @@ def scored(db, row, clock):
         score["regions"] = [dict(region=r, **error_metrics(actual[:, r], predicted[:, r]))
                             for r in range(REGIONS)]
     return dict(forecast_id=row["forecast_id"], model_id=body["provenance"]["model_id"],
-                origin=body["origin"], label_fraction=completion, metrics=score)
+                origin=body["origin"], label_fraction=completion, metrics=score,
+                scored_at=max(value["available_at"] for value in observed) if score is not None else None)
 
 
 def forecast_result(path, contract, forecast_id):
@@ -185,45 +190,61 @@ def forecast_result(path, contract, forecast_id):
         return dict(forecast=json.loads(row["body"]), evaluation=scored(db, row, instant(meta["clock"])))
 
 
+def replay_history(path, forecast, region):
+    """Reconstruct display context using the recorded issue time, even after a retry."""
+    origin, issued = instant(forecast["origin"]), instant(forecast["issued_at"])
+    with connection(path) as db:
+        display = as_of(db, origin-192*STEP, origin, issued)
+    history = [dict(datetime=instant(row["event_time"]).isoformat(), actual=json.loads(row["counts"])[region])
+               for row in display]
+    heatmap = [dict(region=index, activity=value)
+               for index, value in enumerate(json.loads(display[-1]["counts"]))]
+    return history, heatmap
+
+
 def monitoring(path, contract):
     with connection(path) as db:
-        meta = verify(db, contract)
-        report = dict(mode="historical_replay", scope=meta["scope"], as_of=meta["clock"],
-                      registry=status(db, contract), freshness=None, missingness=None,
-                      feature_shift=None, observed_error=None, latest_completed_error=None, retraining_signal=None)
-        if not meta["clock"]:
-            return report
-        clock = instant(meta["clock"])
-        end = clock.tz_convert("UTC").floor("15min").tz_convert(TZ)
-        rows = as_of(db, end-HISTORY*STEP, end, clock)
-        latest = db.execute("SELECT MAX(event_time) FROM bins WHERE available_at<=?", (utc(clock),)).fetchone()[0]
-        age = (clock-instant(latest)-STEP).total_seconds()/60 if latest else None
-        recent_due = as_of(db, end-4*STEP, end, clock)
-        report["freshness"] = dict(minutes_after_latest_bin_close=age, recent_overdue_bins=4-len(recent_due),
-                                   warning=age is None or age >= 15 or len(recent_due) < 4)
-        report["missingness"] = dict(expected=HISTORY, missing=HISTORY-len(rows))
-        recent = as_of(db, end-96*STEP, end, clock)
-        previous = as_of(db, end-(672+96)*STEP, end-672*STEP, clock)
-        if len(recent) == len(previous) == 96:
-            older, newer = counts(previous).mean(axis=0), counts(recent).mean(axis=0)
-            shift = float(np.abs(newer-older).sum()/older.sum()) if older.sum() else None
-            report["feature_shift"] = dict(feature="regional mean lag-1 count, trailing 24h vs 7 days earlier",
-                                           relative_l1=shift, warning=shift is not None and shift >= .20)
-        forecasts = db.execute("SELECT * FROM forecasts ORDER BY issued_at DESC,rowid DESC")
-        for row in forecasts:
-            evaluation = scored(db, row, clock)
-            if report["observed_error"] is None:
-                report["observed_error"] = evaluation
-            if evaluation["metrics"] is not None:
-                report["latest_completed_error"] = evaluation
-                wape = evaluation["metrics"]["wape"]
-                if wape is not None:
-                    report["retraining_signal"] = dict(
-                        triggered=wape > 20, forecast_id=row["forecast_id"],
-                        reason="Complete forecast outcomes available. Review before running offline candidate training.",
-                    )
-                break
+        return monitoring_state(db, contract)
+
+
+def monitoring_state(db, contract):
+    meta = verify(db, contract)
+    report = dict(mode="historical_replay", scope=meta["scope"], as_of=meta["clock"],
+                  registry=status(db, contract), freshness=None, missingness=None,
+                  feature_shift=None, observed_error=None, latest_completed_error=None, retraining_signal=None)
+    if not meta["clock"]:
         return report
+    clock = instant(meta["clock"])
+    end = clock.tz_convert("UTC").floor("15min").tz_convert(TZ)
+    rows = as_of(db, end-HISTORY*STEP, end, clock)
+    latest = db.execute("SELECT MAX(event_time) FROM bins WHERE available_at<=?", (utc(clock),)).fetchone()[0]
+    age = (clock-instant(latest)-STEP).total_seconds()/60 if latest else None
+    recent_due = as_of(db, end-4*STEP, end, clock)
+    report["freshness"] = dict(minutes_after_latest_bin_close=age, recent_overdue_bins=4-len(recent_due),
+                               warning=age is None or age >= 15 or len(recent_due) < 4)
+    report["missingness"] = dict(expected=HISTORY, missing=HISTORY-len(rows))
+    recent = as_of(db, end-96*STEP, end, clock)
+    previous = as_of(db, end-(672+96)*STEP, end-672*STEP, clock)
+    if len(recent) == len(previous) == 96:
+        older, newer = counts(previous).mean(axis=0), counts(recent).mean(axis=0)
+        shift = float(np.abs(newer-older).sum()/older.sum()) if older.sum() else None
+        report["feature_shift"] = dict(feature="regional mean lag-1 count, trailing 24h vs 7 days earlier",
+                                       relative_l1=shift, warning=shift is not None and shift >= .20)
+    forecasts = db.execute("SELECT * FROM forecasts ORDER BY issued_at DESC,rowid DESC")
+    for row in forecasts:
+        evaluation = scored(db, row, clock)
+        if report["observed_error"] is None:
+            report["observed_error"] = evaluation
+        if evaluation["metrics"] is not None:
+            report["latest_completed_error"] = evaluation
+            wape = evaluation["metrics"]["wape"]
+            if wape is not None:
+                report["retraining_signal"] = dict(
+                    triggered=wape > 20, forecast_id=row["forecast_id"],
+                    reason="Complete forecast outcomes available. Review before running offline candidate training.",
+                )
+            break
+    return report
 
 
 def export_training(path, contract, ids):

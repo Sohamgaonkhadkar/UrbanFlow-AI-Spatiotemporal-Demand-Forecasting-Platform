@@ -10,6 +10,7 @@ from ml.advanced.core import HISTORY
 from operations.contract import HORIZON, digest
 from operations.registry import register, rollback
 from operations.replay import advance, export_training, forecast_result, ingest, issue, monitoring
+from operations.reporting import operations_report
 from operations.storage import initialize
 from operations.validation import evaluate_release
 from service import InputError, STEP, Store, timestamp
@@ -38,7 +39,7 @@ def panel_batches(path, store, start, end, delayed=None):
     return len(panel)
 
 
-def demo(path, store):
+def demo(path, store, issue_forecast=issue):
     """Exercise real historical replay and isolated synthetic model release cases."""
     contract = store.release_contract
     initialize(path, contract, "fixture")
@@ -47,21 +48,21 @@ def demo(path, store):
     staged = panel_batches(path, store, origin-HISTORY*STEP, origin+48*STEP, delayed=delay)
     panel_batches(path, store, origin-HISTORY*STEP, origin+48*STEP, delayed=delay)
     advance(path, contract, origin.isoformat())
-    first = issue(path, store, "normal", origin.isoformat(), 4)
+    first = issue_forecast(path, store, "normal", origin.isoformat(), 4)
     pending = forecast_result(path, contract, "normal")["evaluation"]
     advance(path, contract, (origin+4*STEP).isoformat())
     scored = forecast_result(path, contract, "normal")["evaluation"]
     advance(path, contract, (delay+2*STEP).isoformat())
     late_status = monitoring(path, contract)
     try:
-        issue(path, store, "delayed", (delay+2*STEP).isoformat(), 4)
+        issue_forecast(path, store, "delayed", (delay+2*STEP).isoformat(), 4)
     except InputError as exc:
         late_refusal = str(exc)
     else:
         raise RuntimeError("Forecast unexpectedly used a late bin.")
     recovered = delay+4*STEP
     advance(path, contract, recovered.isoformat())
-    issue(path, store, "recovered", recovered.isoformat(), 4)
+    issue_forecast(path, store, "recovered", recovered.isoformat(), 4)
 
     # Fit fixture offsets on earlier synthetic residuals, then gate at disjoint origins.
     fit_origins = [origin + k*pd.Timedelta(hours=13) for k in range(3)]
@@ -76,6 +77,11 @@ def demo(path, store):
                implementation="Per-region/lead median of earlier synthetic residuals.")
     plan = dict(kind="synthetic_fixture", origins=pd.date_range(
         "2016-06-06T12:00:00-04:00", periods=30, freq="13h").map(lambda t: t.isoformat()).tolist())
+    # The release is evaluated after all its synthetic outcomes are available.
+    switched_origin = timestamp(plan["origins"][-1])+48*STEP
+    end = switched_origin+STEP
+    panel_batches(path, store, switched_origin-HISTORY*STEP, end)
+    advance(path, contract, switched_origin.isoformat())
     decisions = {}
     for name, weights in (("fixture_bad", -offsets), ("fixture_calibrated", offsets)):
         package = dict(model_id=name, contract=contract, scope="fixture", type="v4_additive",
@@ -85,17 +91,16 @@ def demo(path, store):
         decisions[name] = dict(action=result["action"], reasons=result["reasons"],
                                metrics={k: result["metrics"][k] for k in
                                         ("active", "candidate", "active_p95_ms", "candidate_p95_ms")})
+        if name == "fixture_bad":
+            issue_forecast(path, store, "after-rejection", switched_origin.isoformat(), 4)
     if decisions["fixture_bad"]["action"] != "rejected" or decisions["fixture_calibrated"]["action"] != "promoted":
         raise RuntimeError(f"Fixture did not produce the intended release decisions: {decisions}")
 
-    # Switch forecasts come after both the fixture fit and its release evaluation.
-    switched_origin = timestamp(plan["origins"][-1])+48*STEP
-    end = switched_origin+STEP
-    panel_batches(path, store, switched_origin-HISTORY*STEP, end)
-    advance(path, contract, switched_origin.isoformat())
-    switched = issue(path, store, "switched", switched_origin.isoformat(), 4)
+    switched = issue_forecast(path, store, "switched", switched_origin.isoformat(), 4)
     restored = rollback(path, contract)
-    final = issue(path, store, "rolled-back", switched_origin.isoformat(), 4)
+    final = issue_forecast(path, store, "rolled-back", switched_origin.isoformat(), 4)
+    if issue_forecast(path, store, "switched", switched_origin.isoformat(), 4) != switched:
+        raise RuntimeError("The registry changed an already issued forecast.")
     return dict(staged_bins=staged, initially_scored=pending["metrics"] is not None,
                 normal_wape=scored["metrics"]["wape"], normal_model=first["provenance"]["model_id"],
                 delayed=dict(freshness=late_status["freshness"], missingness=late_status["missingness"],
@@ -105,7 +110,7 @@ def demo(path, store):
 
 
 def write_demo_snapshot(path, db, store, result):
-    status = monitoring(db, store.release_contract)
+    status = operations_report(db, store)
     if status["scope"] != "fixture" or status["registry"]["last_decision"]["action"] != "rollback":
         raise ValueError("The hosted snapshot requires a completed fixture replay and rollback.")
     payload = {**status, "source": "recorded_demo", "recorded_run": result}
@@ -145,6 +150,7 @@ def main():
         actions.add_parser(name)
     recorded = actions.add_parser("demo")
     recorded.add_argument("--snapshot", type=Path, help="Write the recorded run for the hosted view.")
+    recorded.add_argument("--verify-api", action="store_true", help="Issue demo forecasts through both FastAPI routes.")
 
     args = parser.parse_args()
     store = Store(args.bundle)
@@ -177,7 +183,11 @@ def main():
         elif action == "demo":
             if db.exists():
                 raise ValueError("Use a fresh demo database. Existing ledgers preserve their run history.")
-            result = demo(db, store)
+            if args.verify_api:
+                from operations.demo_http import verify_demo
+                result = verify_demo(db, store)
+            else:
+                result = demo(db, store)
             if args.snapshot:
                 write_demo_snapshot(args.snapshot, db, store, result)
         else:

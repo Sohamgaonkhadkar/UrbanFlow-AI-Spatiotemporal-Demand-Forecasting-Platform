@@ -1,6 +1,7 @@
 """Immutable packages, paired release gates, and transactional rollback."""
 import json
 from pathlib import Path
+from time import time_ns
 
 import numpy as np
 
@@ -81,10 +82,15 @@ def evaluate(actual, incumbent, candidate, active_ms, candidate_ms):
              candidate=error_metrics(a[:, :, r], c[:, :, r]))
         for r in range(REGIONS)
     ]
+    by_horizon = [dict(steps=k, cumulative=dict(active=error_metrics(a[:, :k], b[:, :k])["wape"],
+                                                candidate=error_metrics(a[:, :k], c[:, :k])["wape"]),
+                       individual=dict(active=error_metrics(a[:, k-1], b[:, k-1])["wape"],
+                                       candidate=error_metrics(a[:, k-1], c[:, k-1])["wape"]))
+                  for k in range(1, HORIZON+1)]
     return dict(origins=len(a), active=overall[0], candidate=overall[1],
                 active_first=first[0], candidate_first=first[1],
                 paired_gain_95ci=paired_gain(a, b, c), regions=regions,
-                latency_samples=latencies.shape[1],
+                by_horizon=by_horizon, latency_samples=latencies.shape[1],
                 active_p95_ms=float(np.quantile(latencies[0], .95)),
                 candidate_p95_ms=float(np.quantile(latencies[1], .95)))
 
@@ -130,7 +136,7 @@ def release(path, contract, model_id, evaluated_active, evaluated_checksum, metr
         action = "rejected" if failures else "promoted"
         details = dict(reasons=failures or ["Passed all promotion gates."],
                        evidence=evidence, metrics=metrics, compared_with=evaluated_active,
-                       candidate_sha256=checksum, policy=POLICY)
+                       candidate_sha256=checksum, policy=POLICY, replay_as_of=meta["clock"], audit_order=time_ns())
         if action == "promoted":
             db.execute("UPDATE releases SET active=?, previous=?", (model_id, evaluated_active))
         db.execute("INSERT INTO decisions(model_id,action,details) VALUES(?,?,?)",
@@ -140,7 +146,7 @@ def release(path, contract, model_id, evaluated_active, evaluated_checksum, metr
 
 def rollback(path, contract):
     with connection(path, write=True) as db:
-        verify(db, contract)
+        meta = verify(db, contract)
         current = db.execute("SELECT active,previous FROM releases").fetchone()
         if current["previous"] is None:
             raise ValueError("No previous known-good release.")
@@ -149,16 +155,28 @@ def rollback(path, contract):
         db.execute("UPDATE releases SET active=?, previous=NULL", (current["previous"],))
         db.execute("INSERT INTO decisions(model_id,action,details) VALUES(?,?,?)",
                    (current["previous"], "rollback", canonical(dict(
-                       reasons=["Restored the previous known-good model."], replaced=current["active"]))))
+                       reasons=["Restored the previous known-good model."], replaced=current["active"],
+                       replay_as_of=meta["clock"], audit_order=time_ns()))))
     return current["previous"]
 
 
 def status(db, contract):
     release_row = dict(db.execute("SELECT active,previous FROM releases").fetchone())
     _, release_row["active_sha256"] = load_package(db, release_row["active"], contract)
-    release_row["candidates"] = [dict(row) for row in db.execute(
-        "SELECT model_id,checksum FROM candidates ORDER BY model_id")]
-    for key, predicate in (("last_decision", ""), ("latest_evaluation", "WHERE action IN ('promoted','rejected')")):
-        row = db.execute(f"SELECT * FROM decisions {predicate} ORDER BY id DESC LIMIT 1").fetchone()
-        release_row[key] = dict(row, details=json.loads(row["details"])) if row else None
+    def decision(row):
+        return dict(row, details=json.loads(row["details"])) if row else None
+
+    release_row["history"] = [decision(row) for row in db.execute("SELECT * FROM decisions ORDER BY id DESC LIMIT 12")]
+    release_row["last_decision"] = next(iter(release_row["history"]), None)
+    release_row["latest_evaluation"] = decision(db.execute(
+        "SELECT * FROM decisions WHERE action IN ('promoted','rejected') ORDER BY id DESC LIMIT 1").fetchone())
+    release_row["candidates"] = []
+    for item in db.execute("SELECT model_id,checksum,package FROM candidates ORDER BY model_id"):
+        package = json.loads(item["package"])
+        revision = db.execute("SELECT action FROM decisions WHERE model_id=? ORDER BY id DESC LIMIT 1",
+                             (item["model_id"],)).fetchone()
+        release_row["candidates"].append(dict(
+            model_id=item["model_id"], checksum=item["checksum"], type=package["type"], scope=package["scope"],
+            trained_through=package["run"]["fit_end_exclusive"], run_id=package["run"].get("run_id"),
+            decision=(revision["action"] if revision else "registered")))
     return release_row

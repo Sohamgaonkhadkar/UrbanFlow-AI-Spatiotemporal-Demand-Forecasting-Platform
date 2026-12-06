@@ -1,44 +1,32 @@
 # UrbanFlow AI — frontend
 
-Cinematic homepage plus a five-page forecasting workspace for NYC taxi pickup demand
-(LightGBM model served by FastAPI).
+UrbanFlow is a cinematic React application with five connected pages for NYC Yellow Taxi pickup forecasts. FastAPI serves the frozen historical XGBoost model, observations and provenance.
 
-## Historical Replay Operations
+## Model Operations
 
-The **Model Intelligence** page shows model provenance, missing data, forecast error and the latest release decision. Locally it reads the replay ledger through `/api/operations`. On Vercel it shows a read-only recording with synthetic release labels alongside a historical forecast outcome. [Lifecycle update](../docs/LIFECYCLE_RELEASE.md) · [Architecture](../docs/ARCHITECTURE.md)
+The Model Intelligence page loads `GET /api/operations`. The four views show a replay timeline, cumulative and individual-step errors, regional comparison and model provenance. A local server reads a configured SQLite replay ledger. The Vercel preview reads its checked-in recording, with synthetic release evaluations labelled separately from historical evidence. [Desktop](../docs/screenshots/model-operations-desktop.png) · [Mobile](../docs/screenshots/model-operations-mobile.png) · [Serving runbook](../docs/LOCAL_LIFECYCLE.md)
 
 ## Run locally
 
-```bash
-npm install
-npm run dev            # http://localhost:5173
-npm run build          # single-file production build → dist/index.html
-npm run preview        # serve the production build
+Start FastAPI on port 8000 using the [serving instructions](../README.md#run-locally), then run:
+
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run build
 ```
 
-### Live model vs demo data
-Without configuration the app runs in **Demo mode**: deterministic, illustrative series,
-labelled "Demo data" everywhere. To use the real model:
+The dev server proxies `/api` to the local backend. Set `URBANFLOW_DEV_API_TARGET` to change the proxy target, or `VITE_API_URL` to build against a separate API origin. The Vercel build uses same-origin `/api`. The UI reports an unavailable request without substituting generated demand values.
 
-```bash
-VITE_API_URL=https://your-fastapi-host npm run dev   # POST {VITE_API_URL}/predict
+## Tests
+
+```sh
+npx playwright install chromium
+npm run test:e2e
 ```
 
-If the backend can't be reached the UI reports **Connection failed** and shows no values —
-it never substitutes demo numbers for a failed live request.
-
-## Tests (Playwright, Chromium)
-
-```bash
-npx playwright install chromium        # once
-npx playwright install-deps chromium   # once, Linux only
-npx playwright test
-```
-
-`tests/city-explorer.spec.ts` checks the map with rendered pixels and real interactions
-(tile content, markers, click/list/search selection, zoom, pan, reset, reload, mobile,
-tile-failure fallback). `tests/city-transformation.spec.ts` covers the Scene 02 scroll
-sequence; `tests/navigation.spec.ts` covers routing and forecasting.
+The tests cover real forecasts, error paths, navigation, responsive layouts, photographs, the cinematic scroll sequence and Esri tiles. The Model Operations test checks a delayed label, both metric definitions, the rejection reason, the active checksum and selection synced into City Explorer. Set `URBANFLOW_TEST_REPLAY_LIVE=1` with the local demo ledger to exercise the live Operations API. The default reads the checked-in hosted API response.
 
 ## City Explorer basemap
 Esri **World Dark Gray Canvas** raster tiles (no API key needed to view), with
@@ -64,4 +52,4 @@ credited anyway). To swap any of them, replace the matching file in `public/imag
 and rebuild. Type contrast over each photograph was measured in-browser and clears
 WCAG AAA for the display sizes used.
 
-Screenshots: `docs/screenshots/`.
+[Application screenshots](../docs/screenshots/)

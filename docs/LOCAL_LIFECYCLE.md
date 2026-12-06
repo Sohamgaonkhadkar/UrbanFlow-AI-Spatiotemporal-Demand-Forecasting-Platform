@@ -23,7 +23,7 @@ The `replay` helper uses Bash. The explicit command underneath is `.venv/bin/pyt
 
 ```sh
 demo="$PWD/.local-replay/demo.sqlite"
-replay "$demo" demo
+replay "$demo" demo --verify-api --snapshot .local-replay/demo-recording.json
 replay "$demo" outcome normal
 replay "$demo" outcome switched
 replay "$demo" outcome rolled-back
@@ -32,7 +32,7 @@ replay "$demo" status
 
 Use a fresh database filename for each complete demo. The command first stages 1,584 historical time bins across 30 regions, including the 1,536-bin warmup. It issues the four-step `normal` forecast at June 3, 2016 12:00 New York time, observes that its score is pending, advances the clock, and scores 120 outcomes. A simulated 45-minute delay on the 14:00 event bin causes a freshness warning, a missing-context count, and an explicit forecast refusal. The official historical aggregate supplies the counts. Individual source arrival times are simulated.
 
-The two release candidates are trained on three earlier synthetic residual paths and scored on 30 disjoint, nonoverlapping origins each. Their labels are `round(v4 prediction + 8)`. The intentionally reversed correction fails, the calibrated fixture passes, and a subsequent forecast identifies the active fixture model. Rollback restores v4, and issued forecasts keep their original provenance. Synthetic release scores are engineering checks. The database scope prevents a fixture package from entering the historical registry.
+The two release candidates are trained on three earlier synthetic residual paths and scored on 30 disjoint, nonoverlapping origins each. Their labels are `round(v4 prediction + 8)`. The intentionally reversed correction fails, the calibrated fixture passes, and a subsequent forecast identifies the active fixture model. Rollback restores v4, and issued forecasts keep their original provenance. Synthetic release scores are engineering checks. The database scope prevents a fixture package from entering the historical registry. With `--verify-api`, the demo sends requests through both ordinary FastAPI routes at every decision stage, compares all 30 paths and artifact hashes, and restarts the application lifespan between stages. See the [HTTP release and process restart evidence](lifecycle-http-verification.json).
 
 ## UI and API
 
@@ -47,19 +47,19 @@ URBANFLOW_REPLAY_DB="$PWD/.local-replay/demo.sqlite" \
 npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open `http://127.0.0.1:5173/#/model` and find **Historical replay operations**. The view identifies the active release, replay clock, latest evaluation window, observed error, and decision. Expand the regional table for the paired release scores. Refresh after changing the ledger. For a different local API port, set `URBANFLOW_DEV_API_TARGET=http://127.0.0.1:PORT` when starting Vite.
+Open [Model Intelligence](http://127.0.0.1:5173/#/model) and find **Model Operations**. Replay links directly to release comparisons. Evaluation toggles cumulative and individual-step WAPE. Regions drills into one of the same 30 regions used by City Explorer. Versions exposes model IDs, checksums and recorded route calls. Refresh after changing the ledger. Set `URBANFLOW_DEV_API_TARGET=http://127.0.0.1:PORT` if FastAPI uses a different port.
 
 ```sh
 curl -fsS http://127.0.0.1:8000/operations
 curl -fsS http://127.0.0.1:8000/operations/forecasts/normal
 origin=$(curl -fsS http://127.0.0.1:8000/operations/forecasts/switched \
   | .venv/bin/python -c 'import json,sys; print(json.load(sys.stdin)["forecast"]["origin"])')
-curl -fsS http://127.0.0.1:8000/operations/forecasts \
-  -H 'Content-Type: application/json' \
-  -d "{\"forecast_id\":\"review\",\"origin\":\"$origin\",\"horizon\":4}"
+body="{\"forecast_id\":\"review\",\"datetime\":\"$origin\",\"horizon\":4,\"mode\":\"historical_replay\"}"
+curl -fsS http://127.0.0.1:8000/predict/batch -H 'Content-Type: application/json' -d "$body"
+curl -fsS http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d "${body%\}},\"region\":7}"
 ```
 
-The ledger-backed forecast API uses the active replay release and records a request ID, issue and event times, training run, model and input fingerprints, and unrounded predictions. Training, ingestion, clock changes and release decisions run in the local CLI. The existing Forecast Studio, `/predict`, and `/predict/batch` keep their frozen baseline/weather behavior and return artifact provenance for those variants. Keep the replay API on a local or owner-only service.
+The ordinary routes use the frozen model by default (`mode: historical`). In replay mode they require a caller-supplied `forecast_id`, support the frozen baseline variant, and share one persisted all-region trajectory, even when a caller requests a single region. The origin must match the replay clock when issuing a new ID. A call that reuses the same ID, origin and horizon returns the original model and values. A different origin or horizon with the same ID fails validation. The response includes the artifact SHA-256 and input fingerprints. The legacy local `POST /operations/forecasts` accepts `origin` and writes to the same ledger. Training, ingestion, clock changes and release decisions run in the CLI. Hosted replay mutations return HTTP 405.
 
 Docker can build the existing stack with `docker compose build`. To serve the local ledger with the backend image, bind-mount the **directory** containing it so SQLite can access its WAL and shared-memory files:
 
@@ -74,7 +74,7 @@ The hosted app reads `backend/data/replay_demo.json` from its function bundle. T
 
 ```sh
 .venv/bin/python -m operations.cli --db .local-replay/recorded.sqlite \
-  demo --snapshot backend/data/replay_demo.json
+  demo --verify-api --snapshot backend/data/replay_demo.json
 ```
 
 The hosted endpoint exposes the completed fixture run and its outcome checks. Local release and forecast mutations require a writable SQLite ledger. [Hosted architecture](ARCHITECTURE.md)
@@ -100,17 +100,18 @@ replay "$hist" export-training train-a train-b train-c > .local-replay/training.
   PYTHONPATH=urbanflow ../serving/.venv/bin/python -m ml.lifecycle.train_replay \
     --export ../serving/.local-replay/training.json \
     --feature-schema ../serving/backend/bundle/feature_schema.json \
-    --out ../serving/.local-replay/replay-candidate.json
+    --out ../serving/.local-replay/replay-candidate.json \
+    --manifest ../serving/.local-replay/replay-training-manifest.json
 )
 replay "$hist" register .local-replay/replay-candidate.json
 replay "$hist" status
 ```
 
-The export requires three or more complete, distinct, nonoverlapping 48-step forecasts issued by frozen v4. This design preserves the meaning of a residual against the frozen base. In production-sized research, use considerably more independent origins. An error signal can prompt offline training, and neither the signal nor registration advances the release pointer.
+The export requires three or more complete, distinct, nonoverlapping 48-step forecasts issued by frozen v4. This design preserves the meaning of a residual against the frozen base. The manifest records the contract, base artifact and schema hashes, data fingerprint, dependency versions, split and fit-only metrics. The example has three origins and 4,320 outcomes. An error signal can prompt offline training, and neither the signal nor registration advances the release pointer.
 
 ## Bring compatible later observations
 
-Research's `ml.lifecycle.prepare_replay` accepts coordinate-bearing trip records and an independent source seal log. See the field specification and raw input command in the research lifecycle report. The serving CLI reads the resulting `{"batch_id":"…","bins":[...]}` file using `replay "$hist" ingest BATCH.json`. An explicit zero is a sealed observation. An omitted bin is unknown. Repeat an identical batch safely. The ledger rejects overlapping conflicting counts and availability that would backdate the replay clock. Stage later arrivals with their actual availability timestamp or load a full staged file before advancing the clock.
+Research's `ml.lifecycle.prepare_replay` accepts coordinate-bearing trip records and an independent source seal log. See the field specification and raw input command in the research lifecycle report. The serving CLI reads the resulting `{"batch_id":"…","bins":[...]}` file using `replay "$hist" ingest BATCH.json`. An explicit zero is a sealed observation. An omitted bin is unknown. A retry of the same sealed bins under either the original or a different batch ID adds zero observations and leaves earlier forecasts intact. The ledger rejects overlapping conflicting counts and availability that would backdate the replay clock. Stage later arrivals with their actual availability timestamp or load a full staged file before advancing the clock.
 
 Freeze the later evaluation origin list and acquisition procedure before examining labels. Create an evaluation plan JSON with `kind` set to `untouched_later`, chronological `origins` using explicit timezone offsets and at least 12 hours apart, plus `source` and `frozen_protocol` references. Open the complete labels by advancing the ledger to the label-finalization time, then run:
 
@@ -122,11 +123,15 @@ replay "$hist" rollback
 
 The evaluator rejects June as a release holdout, checks both models' training cutoffs and replays the feature history as available at each origin. The plan's independence and source seals are attestations, so retain auditable source records. Eligibility requires all paired labels and at least 30 independent origins. The fixed local policy requires at least a 0.25 percentage-point cumulative WAPE gain, a positive lower bound on the paired gain interval, at most a 0.25-point first-step regression and at most a 2-point regression for each region contributing at least 1% of observed volume. Candidate p95 model time must be at most 1.25 times the incumbent's and at most 5 seconds with 20 or more paired measurements. At each release, the evaluator records the policy, candidate checksum, data and decision. Rollback restores the previous checked package and requires a fresh evaluation before the rolled-back candidate can take over again.
 
-## Walkthrough for an interview
+## How availability affects a forecast
 
 A completed trip belongs to its pickup quarter and frozen scaler/K-means region. Its dropoff and fare are available only after completion, and its feed arrival can be later still. The input seal supplies when the regional count for that quarter became complete. At 12:00 in the normal demo, the 11:45 bin is the last permitted event time. It can be used because the demo makes its complete count available at 12:00. No rows starting at 12:00 or later reach inference. The model creates ordered v4 features, predicts 30 regions jointly, applies calendar weighting and feeds that blend into the next recursive step. Persisted forecast inputs and the registry checksum show the exact model and data snapshot. At 13:00, all four label bins are visible and the ledger reports cumulative WAPE and regional errors. A delayed bin at a later origin blocks inference, and a replayed complete label can contribute to offline training once the forecast window has closed.
 
 The replay ledger models finalized batches. It does not publish provisional counts or revise sealed historical intervals. The monitoring feature-shift check compares the regional lag-one distribution of mean counts in two 24-hour windows a week apart. It is a simple input diagnostic. Model score and freshness have independent indicators. Serving operations use a single local SQLite database and are intended for a laptop workflow.
+
+## Trip-level availability regression
+
+The companion research fixture has one stable trip ID repeated twice. It was picked up at 12:07 New York time, was still in flight at the 12:15 issue, completed at 12:22, arrived at 12:24 and was sealed at 12:30. The serving regression verifies that a forecast issued before the pickup stays immutable, inference at 12:15 refuses the still-unsealed context, and scoring counts the trip once across 30 regions when the label becomes available. Replaying the batch under both the original and a new ID leaves the score and stored forecast unchanged. [Regression fixture and assertion](../backend/tests/test_operations.py)
 
 ## Verification commands
 
@@ -134,7 +139,7 @@ The replay ledger models finalized batches. It does not publish provisional coun
 .venv/bin/python -m pytest -q backend/tests
 npm --prefix frontend run typecheck
 npm --prefix frontend run build
-npm --prefix frontend run test:e2e
+URBANFLOW_TEST_REPLAY_LIVE=1 npm --prefix frontend run test:e2e
 ```
 
-The browser tests expect a running FastAPI service at the configured development proxy target. Optional Chromium selection is documented by `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. See the research lifecycle report for the 55-origin frozen audit and the full aligned April–May experiment commands.
+Start FastAPI with the demo ledger at the configured development proxy target. The verification run passed 32 backend and 40 Chromium tests, plus frontend type checking and its production build. If a managed proxy requires the system CA for the Esri tile checks, `PLAYWRIGHT_ESRI_SYSTEM_TLS=1` uses system curl for the genuine basemap tiles. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to select a system Chromium. See the research lifecycle report for the 55-origin frozen audit and the full aligned April–May experiment commands.

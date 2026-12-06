@@ -1,4 +1,6 @@
 import { expect, test as base, type Locator, type Page } from "@playwright/test";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
 /**
  * City Explorer map — verified with rendered pixels and real interactions.
@@ -12,6 +14,27 @@ const test = base.extend<{ runtimeErrors: string[] }>({
     await use(errors);
     expect(errors, "no runtime errors").toEqual([]);
   },
+});
+
+// The Cloud test browser may use a different trust store from the managed shell.
+// This optional transport still retrieves the real Esri tiles with TLS verification.
+const systemCurl = promisify(execFile);
+const esriTiles = new Map<string, Promise<{ contentType: string; body: Buffer }>>();
+test.beforeEach(async ({ page }) => {
+  if (process.env.PLAYWRIGHT_ESRI_SYSTEM_TLS !== "1") return;
+  await page.route(/^https:\/\/server\.arcgisonline\.com\/ArcGIS\/rest\/services\/Canvas\//, async route => {
+    const url = route.request().url();
+    if (!esriTiles.has(url)) {
+      esriTiles.set(url, systemCurl("curl", ["-fsS", "--max-time", "15", "--write-out", "\n%{content_type}", url],
+        {encoding: "buffer", maxBuffer: 1048576}).then(({stdout}) => {
+        const end = stdout.lastIndexOf(10);
+        const contentType = stdout.subarray(end+1).toString();
+        if (!/^image\//.test(contentType)) throw new Error("Expected an Esri image tile.");
+        return {contentType, body: stdout.subarray(0, end)};
+      }).catch(error => {esriTiles.delete(url); throw error;}));
+    }
+    try { await route.fulfill(await esriTiles.get(url)!); } catch { await route.abort(); }
+  });
 });
 
 const map = (page: Page) => page.getByTestId("geo-map");

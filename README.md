@@ -15,11 +15,11 @@ This repository is the serving application. The [research repository](https://gi
 
 **Current production alias** [urbanflow-ai-rose.vercel.app](https://urbanflow-ai-rose.vercel.app) · [API health](https://urbanflow-ai-rose.vercel.app/api/health)
 
-**Lifecycle Vercel preview** [Open Historical Replay Operations](https://urbanflow-2uqdgdx0b-gaonkhadkarsoham2006-5043.vercel.app/#/model) with Vercel project access. [Release and deployment notes](docs/LIFECYCLE_RELEASE.md)
+**Lifecycle branch** `urbanflow-lifecycle` adds **Model Intelligence → Model Operations** with an interactive replay timeline, horizon error, paired release evaluation, regional drill-down and artifact provenance. Local replay uses the ordinary prediction routes and checksummed registry. The Vercel preview shows the recorded run. Frozen v4 remains the historical champion. [Release evidence and deployment](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md) · [Local runbook](docs/LOCAL_LIFECYCLE.md)
 
-**Lifecycle branch** `urbanflow-lifecycle` adds **Model Intelligence → Historical Replay Operations**. The local view reads the replay ledger. The hosted view shows a recorded run with a late-data alert, a candidate rejection, a fixture promotion, and rollback to v4. [What changed and current problem state](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md)
+![Model Operations desktop](docs/screenshots/model-operations-desktop.png)
 
-![Recorded Historical Replay Operations demo after rollback](docs/screenshots/historical-replay-operations.png)
+[Mobile screenshot](docs/screenshots/model-operations-mobile.png) · [Evaluation screenshot](docs/screenshots/model-operations-evaluation.png)
 
 ## Platform at a glance
 
@@ -135,7 +135,7 @@ Region IDs are the fitted model's IDs. `/regions` computes each centroid as `sca
 - **Forecast Studio:** region, date, quarter-hour and horizon controls call the frozen model. History precedes the submitted origin. CSV timestamps and rounded forecast values match the displayed/API values.
 - **City Explorer:** search and selection across all 30 verified centroids, pan/zoom/reset, and explicitly labeled observed versus forecast activity. Observed activity is the bin immediately before the origin; forecast activity is the first predicted bin at the origin. The overlay shows its actual timestamp. External tile failure is labeled and falls back to schematic geography, while demand values still come from the API.
 - **Demand Insights:** two genuine regional forecasts at one origin/horizon, derived summaries and genuine preceding observations. Past versus predicted summary bars refer to separate intervals, not a forecast-accuracy comparison.
-- **Model Intelligence:** real backend metadata and verified June metrics. Historical weather context and the optional weather model are available. The Historical Replay Operations panel shows data lateness, completed forecast errors, and release decisions. Validated whole-model feature attribution and calibrated prediction intervals remain unavailable.
+- **Model Intelligence:** real backend metadata and verified June metrics. Historical weather context and the optional weather model are available. Model Operations shows the event timeline, data health, horizon and regional error, release decisions and model provenance. Validated whole-model feature attribution and calibrated prediction intervals remain unavailable.
 
 The supplied cinematic design retains its original CSS, scene sequence, typography, chart components and animation logic. The five homepage photographs match the approved reference recording; see [photo provenance](docs/photo-provenance.json). Source photos live in `frontend/src/assets` and are inlined into the build, with matching public copies for existing image URLs. The earlier template hash manifest and baseline screenshots document the original integration before this requested photo refresh. Corrections change data, labels, loading/errors and functional controls. Before/after browser captures and asset hashes are in `docs/visual-baseline`, `docs/screenshots`, `docs/visual-comparison.png` and `docs/template-design-manifest.json`. Original template test sources are archived in `docs/original-template-tests`; adapted behavior tests and genuine-data acceptance tests run from `frontend/tests`.
 
@@ -307,8 +307,8 @@ provide count-level prediction bands.
 | GET | `/operations` | Local replay status or hosted demo recording |
 | POST | `/operations/forecasts` | Issue a forecast against a configured local replay ledger |
 | GET | `/model/metrics` | Verified June evaluation ledger |
-| POST | `/predict` | One region's forecast and genuine preceding history |
-| POST | `/predict/batch` | All 30 trajectories from one shared origin |
+| POST | `/predict` | One region's forecast and preceding history, historical or local replay |
+| POST | `/predict/batch` | All 30 trajectories from one shared origin, historical or local replay |
 | GET | `/activity?datetime=…&mode=observed` | Previous observed bin across all regions |
 | GET | `/activity?datetime=…&mode=forecast` | First predicted bin across all regions |
 | GET | `/historical?region=…&start=…&end=…` | Genuine observations, end exclusive, maximum 4,096 bins |
@@ -317,6 +317,8 @@ provide count-level prediction bands.
 ```json
 {"region": 3, "datetime": "2016-06-15T12:00:00-04:00", "horizon": 48, "mode": "historical"}
 ```
+
+For ledger-backed requests on both ordinary routes, use `mode: historical_replay` with a `forecast_id`. See [the local API contract](docs/LOCAL_LIFECYCLE.md#ui-and-api).
 
 ### Make a forecast request
 
@@ -369,13 +371,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Recorded integration results: **22 deployment tests**, **37 full browser
-tests**, **150 actual HTTP forecasts**, and **eight invalid-request rejections**.
-The subsequent photo refresh verified all five exact image hashes and production
-inlining, plus the 21 existing cinematic/navigation checks; one initial homepage
-load timeout passed twice on an unchanged rerun. See the
-[integration report](FINAL_INTEGRATION_REPORT.md) and
-[photo refresh record](docs/PHOTO_REFRESH.md) for execution details.
+The lifecycle branch passed **32 backend tests**, frontend type checking and production build, and **40 Chromium tests** using the real local API and replay ledger. Release verification also exercised both prediction routes across separate Uvicorn processes. [Run commands and results](docs/LOCAL_LIFECYCLE.md#verification-commands) · [HTTP evidence](docs/lifecycle-http-verification.json)
 
 Tests cover sealed score recomputation, archived prediction parity, every region and supported UI horizon, causal future-data poisoning, timestamp/DST validation, incomplete requests, explicit failures, CSV value equality, map interactions, route history, mobile layout, and the cinematic scroll/reduced-motion behavior. See `FINAL_INTEGRATION_REPORT.md` for the actual executed results and limitations.
 
@@ -408,7 +404,7 @@ can promote the static frontend files to its CDN. The Vercel requirements use th
 same-version CPU-only XGBoost distribution to avoid shipping GPU libraries.
 Existing local and Docker commands continue to use `backend/requirements.txt`.
 
-The hosted **Historical Replay Operations** panel loads a checked-in recording from `GET /api/operations`. Forecast mutations on the replay endpoint return HTTP 405. See [how to regenerate the recording](docs/LOCAL_LIFECYCLE.md#publish-a-recorded-demo).
+The hosted **Model Operations** panel loads a checked-in recording from `GET /api/operations`. Replay requests through either ordinary prediction route or the dedicated issuance route return HTTP 405. See [how to regenerate the recording](docs/LOCAL_LIFECYCLE.md#publish-a-recorded-demo).
 
 After deployment, verify `/#/model`, `/api/operations`, `/api/health`, `/api/coverage`, `/api/regions`, and
 an actual `POST /api/predict` before relying on the site. A successful frontend

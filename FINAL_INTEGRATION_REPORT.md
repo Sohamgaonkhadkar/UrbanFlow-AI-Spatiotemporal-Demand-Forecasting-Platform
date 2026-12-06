@@ -1,5 +1,15 @@
 # UrbanFlow AI — Final Integration Report
 
+## Lifecycle branch integration
+
+Local `/predict` and `/predict/batch` share a persisted replay path and resolve the active registry artifact. The ordinary routes verified checksums, model identity and all 30 trajectories around rejection, promotion and rollback. Two separate Uvicorn processes preserved the same artifact and output for committed IDs and resolved a new ID to the restored v4 champion. The trip-level regression covers a pickup before issuance, completion afterward and final label availability after the seal. Duplicate labels add zero evaluation points and leave previously issued forecasts intact. [HTTP evidence](docs/lifecycle-http-verification.json) · [API and reproduction](docs/LOCAL_LIFECYCLE.md)
+
+The Model Intelligence page adds Model Operations with a timeline, horizon accuracy, uncertainty for the paired decision, regional drill-down, monitoring and expandable artifact provenance. The hosted preview displays recorded replay data. Its release experiments use synthetic labels. The original historical service retains the June model benchmark and v4 remains champion because a compatible independent later holdout has yet to be established. [Release notes and actual desktop/mobile screenshots](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md)
+
+Verification passed 32 serving tests, React type checking and the production build, and 40 Chromium browser regressions. The research companion passed 120 tests and produced a 4,320-point replay training manifest. [Research results](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/blob/urbanflow-lifecycle/docs/LOCAL_LIFECYCLE_RESULTS.md)
+
+## Frozen integration record
+
 This report records the original frozen-model integration. The later lifecycle branch adds replay, gated model releases, and a recorded Vercel demo. [Current release notes](docs/LIFECYCLE_RELEASE.md) · [Current architecture](docs/ARCHITECTURE.md)
 
 Verified on November 2, 2026. The finalized v4 artifact is integrated without retraining. The exact supplied cinematic ZIP supplies the frontend design. The application is a tested **historical 2016 forecasting platform**; it does not claim current live demand, weather, calibrated prediction bands or operational alerts.

@@ -1,39 +1,65 @@
 # UrbanFlow serving and release architecture
 
-UrbanFlow forecasts retained completed Yellow Taxi trips for 30 historical New York City regions. The application serves the validated calendar-feedback XGBoost model and an opt-in weather model. The lifecycle work adds a way to test release candidates separately from the public forecast service. [Research architecture and evidence](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/blob/urbanflow-lifecycle/docs/ARCHITECTURE.md)
+UrbanFlow forecasts retained completed NYC Yellow Taxi pickups across 30 fitted regions in 15-minute bins, up to 48 steps ahead. The research repository owns offline fitting and evaluation. The serving application owns the model contract, inference, replay state and the React interface. [Research architecture](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/blob/urbanflow-lifecycle/docs/ARCHITECTURE.md)
+
+```mermaid
+flowchart TB
+    Trips["Coordinate-bearing completed trip records"] --> Filter["Bounds, fare and distance filters, stable trip IDs"]
+    Filter --> Group["Frozen scaler and K-means, 30 pickup regions"]
+    Seals["Source arrival times and finalized quarter-hour seals"] --> Bins
+    Group --> Bins["Dense regional counts with event and availability times"]
+    Bins --> Ledger["Local SQLite event ledger"]
+    Archive["Frozen v4 and historical count panel"] --> Historical["Default historical prediction"]
+    Ledger --> AsOf["Sealed bins before origin, visible at issue time"]
+    AsOf --> Recursive["Ordered features, joint v4 prediction, calendar blend"]
+    Historical --> Recursive
+    Recursive --> Feedback["Append 30 blended counts and advance one step"]
+    Feedback -->|"Up to 48 steps"| Recursive
+    Registry["Active and previous checksummed model pointers"] --> Replay["Local historical_replay prediction"]
+    Replay --> AsOf
+    Feedback --> Issued["Immutable replay forecasts and model / input hashes"]
+    Bins --> Outcome["Labels only as available, score each complete forecast"]
+    Issued --> Outcome
+    Outcome --> Monitor["Freshness, missingness, lag-1 shift, coverage and error"]
+    Outcome --> Export["Complete nonoverlapping forecast paths"]
+    Export --> Research["Research fit, chronological comparison, JSON package and manifest"]
+    Research --> Gate["Paired gate on independent compatible later observations"]
+    Ledger --> Gate
+    Gate --> Registry
+    Registry --> Decision["Rejections, promotions and rollback history"]
+```
+
+Each recursive step predicts all 30 regions from the same historical context and appends the final calendar-blended vector before generating the next feature row. Replay corrections apply to the frozen path under their declared contract. A ledger forecast request binds its ID to the origin, horizon, exact input fingerprint, selected model and stored trajectory. Retrying a forecast ID with matching parameters retrieves the committed path. A new ID takes the current active pointer.
 
 ```mermaid
 flowchart LR
-    React["React Forecast Studio"] --> Predict["FastAPI forecast endpoints"]
-    Predict --> Base["Checksummed v4 and weather bundles"]
-    Predict --> Panel["2016 observation panel"]
-    Ops["Model Intelligence"] --> Status["GET /api/operations"]
-    Status --> Snapshot["Hosted read-only demo snapshot"]
-    Status --> Ledger["Local SQLite replay ledger"]
-    Batches["Sealed counts with event and availability times"] --> Ledger
-    Ledger --> Replay["As-of replay and outcome scoring"]
-    Research["Offline research and candidate artifacts"] --> Gate["Local paired release gate"]
-    Replay --> Gate
-    Gate --> Registry["Atomic active and previous model pointers"]
-    Registry --> Replay
-    Ledger --> Export["Recorded demo export"]
-    Export --> Snapshot
+    subgraph Research["Research GitHub repository"]
+        Fit["Chronological training"] --> Manifest["Manifest and checksummed candidate"]
+        Benchmark["Sealed June 2016 benchmark"]
+    end
+    subgraph Serving["Serving GitHub repository"]
+        Manifest --> CLI["Local ingestion and release CLI"]
+        CLI --> SQLite["Local SQLite registry and replay ledger"]
+        SQLite --> Api["FastAPI /predict and /predict/batch"]
+        SQLite --> Status["FastAPI /operations"]
+        Benchmark --> Api
+        Status --> Local["Local Model Operations in React"]
+        SQLite --> Snapshot["Versioned replay recording"]
+    end
+    subgraph Preview["Vercel preview or production build"]
+        Snapshot --> Hosted["Read-only GET /api/operations"]
+        HostPredict["Packaged frozen /api/predict and /api/predict/batch"]
+        Hosted --> Model["Model Intelligence / Model Operations"]
+        HostPredict --> Studio["Historic forecasts, Forecast Studio and maps"]
+    end
 ```
 
-## Three ways to see the system
+| Surface | Forecasts and state |
+| --- | --- |
+| Default historical routes and Forecast Studio | Packaged v4 or explicitly selected weather variant and the frozen 2016 panel. Forecasts include artifact provenance. |
+| Local replay routes and Model Operations | With `URBANFLOW_REPLAY_DB`, the ordinary prediction routes accept `mode: historical_replay` and persist issuance. The CLI ingests data and manages the active pointer. |
+| Hosted preview | Existing production-style historical inference plus recorded operations data. Replay issuance returns HTTP 405. |
 
-| Surface | Data source | Behavior |
-| --- | --- | --- |
-| Forecast Studio | Frozen model and checked-in 2016 panel | Historical forecasts, weather context, checksummed artifacts and response provenance |
-| Local Historical Replay Operations | SQLite configured by `URBANFLOW_REPLAY_DB` | Stage batches, issue forecasts at a replay clock, score outcomes, evaluate a candidate and restore the previous model |
-| Vercel Historical Replay Operations | Checked-in JSON generated by the local demo | Inspect a completed run, observed error, delayed-data refusal, release decisions and regional scores |
+The trip fixture exercises a pickup at 12:07, an issue at 12:15, a trip completion at 12:22, feed availability at 12:24 and seal at 12:30. The trip belongs to the 12:00 quarter. Forecasts before the seal cannot use that quarter's finalized count. A matching sealed-bin retry adds zero observations, while conflicting values fail. [Runbook and API examples](LOCAL_LIFECYCLE.md) · [HTTP release evidence](lifecycle-http-verification.json)
 
-The deployed FastAPI application serves its React build and API on one origin. `/api/operations` reads the demo snapshot and `POST /api/operations/forecasts` returns HTTP 405. The snapshot contains a recorded historical forecast and synthetic release evaluations. The public service uses the frozen v4 model for its default predictions. [Vercel setup and checks](../README.md#vercel-deployment)
-
-## Event time and release decisions
-
-A bin becomes visible when its final count is available at or before the replay clock. Forecast context uses only sealed bins with event times before the forecast origin. Outcome metrics wait for every bin in the forecast horizon. Duplicate ingestion is idempotent. Conflicting sealed counts and backdated availability raise errors.
-
-Research fits candidate corrections offline and packages them with a feature schema, training metadata and checksums. A historical release requires compatible later data, complete labels, paired forecasts, a passing latency and WAPE gate, and a recorded model decision. A fixture validates the release mechanism using synthetic labels in its own registry scope. [Data contracts and exact replay commands](LOCAL_LIFECYCLE.md)
-
-The June 2016 comparison is preserved as a benchmark. A later untouched holdout matching the original coordinate-based target remains unavailable. The current research cycle evaluated three challengers on paired April–May folds and retained v4. [Current problem state](LIFECYCLE_RELEASE.md)
+A historical promotion requires a compatible independent holdout with complete labels and a passing paired WAPE, regional and latency gate. The isolated synthetic run verifies mechanics. Frozen v4 remains the champion for historical forecasts. [Current release and evidence](LIFECYCLE_RELEASE.md)
