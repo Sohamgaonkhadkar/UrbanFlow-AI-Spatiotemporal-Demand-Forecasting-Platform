@@ -15,6 +15,8 @@ This repository is the serving application. The [research repository](https://gi
 
 **Current production alias** [urbanflow-ai-rose.vercel.app](https://urbanflow-ai-rose.vercel.app) · [API health](https://urbanflow-ai-rose.vercel.app/api/health)
 
+**Lifecycle Vercel preview** [Open Model Operations](https://urbanflow-92pkpm2xn-gaonkhadkarsoham2006-5043.vercel.app/#/model) with Vercel project access. [Preview verification](docs/lifecycle-preview-verification.json)
+
 **Lifecycle branch** `urbanflow-lifecycle` adds **Model Intelligence → Model Operations** with an interactive replay timeline, horizon error, paired release evaluation, regional drill-down and artifact provenance. Local replay uses the ordinary prediction routes and checksummed registry. The Vercel preview shows the recorded run. Frozen v4 remains the historical champion. [Release evidence and deployment](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md) · [Local runbook](docs/LOCAL_LIFECYCLE.md)
 
 ![Model Operations desktop](docs/screenshots/model-operations-desktop.png)

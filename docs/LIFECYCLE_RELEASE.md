@@ -39,6 +39,8 @@ The demo restarts the application lifespan at each boundary. A second check stop
 
 ## Verification and deployment
 
-Run the backend and browser suites with the ordinary prediction API and the local demo ledger. The serving backend passed 32 tests, the React app passed type checking and its production build, and Chromium passed 40 browser tests. Actual desktop and mobile screenshots use the mounted FastAPI app. [Verification commands](LOCAL_LIFECYCLE.md#verification-commands) · [Architecture](ARCHITECTURE.md)
+Run the backend and browser suites with the ordinary prediction API and the local demo ledger. The serving backend passed 32 tests, the React app passed type checking and its production build, and Chromium passed 40 browser tests. The desktop and mobile screenshots were captured in Chromium from the authenticated Vercel preview. [Verification commands](LOCAL_LIFECYCLE.md#verification-commands) · [Architecture](ARCHITECTURE.md)
 
 Vercel Preview serves the checked-in replay recording via `GET /api/operations` and the packaged historical model through `/api/predict` and `/api/predict/batch`. Replay writes require the local ledger. The production alias is reserved for the existing release. [Vercel preview configuration](../README.md#vercel-deployment)
+
+The preview was built from serving app revision `e861f74f22ef4a215a47fc555bd6b5e900273528`. Authenticated checks confirmed that the hosted operations record exactly matches the checked-in recording, the ordinary routes return the same v4 artifact and region predictions, and all three hosted replay issuance routes return HTTP 405. The production alias still resolves to its original deployment. [Open Model Operations](https://urbanflow-92pkpm2xn-gaonkhadkarsoham2006-5043.vercel.app/#/model) · [Vercel deployment](https://vercel.com/gaonkhadkarsoham2006-5043/urbanflow-ai/dpl_G4iccLRdALQdtwXRwcs8zVNESBb5) · [Verification record](lifecycle-preview-verification.json)

@@ -1,0 +1,86 @@
+{
+  "checked_at_utc": "2026-12-06T19:40:43.212609+00:00",
+  "url": "https://urbanflow-92pkpm2xn-gaonkhadkarsoham2006-5043.vercel.app",
+  "deployment_id": "dpl_G4iccLRdALQdtwXRwcs8zVNESBb5",
+  "app_revision": "e861f74f22ef4a215a47fc555bd6b5e900273528",
+  "target": "preview",
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "mode": "historical",
+    "candidate_id": "v4_calendar_feedback"
+  },
+  "frontend": {
+    "status": 200,
+    "bytes": 3738057,
+    "sha256": "9b6e6b066769531deb8a1cd8bff2634d093762cd4f0ae0d6e09c77d1fc4b7c1f"
+  },
+  "operations": {
+    "status": 200,
+    "recording_matches_source": true,
+    "region_count": 30,
+    "leads": 48,
+    "active": "v4_calendar_feedback",
+    "timeline_event_count": 11
+  },
+  "historical_forecast": {
+    "status": 200,
+    "forecast": [
+      {
+        "datetime": "2016-06-15T12:00:00-04:00",
+        "prediction": 238.28
+      },
+      {
+        "datetime": "2016-06-15T12:15:00-04:00",
+        "prediction": 229.93
+      },
+      {
+        "datetime": "2016-06-15T12:30:00-04:00",
+        "prediction": 224.95
+      },
+      {
+        "datetime": "2016-06-15T12:45:00-04:00",
+        "prediction": 221.57
+      }
+    ],
+    "provenance": {
+      "model_id": "v4_calendar_feedback",
+      "artifact_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+      "feature_schema_sha256": "ae442d4b821c682039053dd16d3ca130ef351aea189337484b6da86cbf690943",
+      "observation_panel_sha256": "6086fe6369d5149edb7cfbc9afbe634e5197c9e78c6d07723e04121abb341434",
+      "geography_sha256": "863eb156b6354058ad0cc7c066c7b59c628d5da7fc705780b760ef0322e5647c",
+      "training_cutoff": "2016-05-31T22:00:00-04:00",
+      "weather_sha256": null
+    }
+  },
+  "write_protection": {
+    "/api/predict": 405,
+    "/api/predict/batch": 405,
+    "/api/operations/forecasts": 405
+  },
+  "browser": {
+    "engine": "Chromium",
+    "path": "/#/model",
+    "desktop_viewport": {
+      "width": 1440,
+      "height": 1080
+    },
+    "mobile_viewport": {
+      "width": 430,
+      "height": 1250
+    },
+    "rolled_back_state_verified": true,
+    "paired_release_chart_verified": true,
+    "no_horizontal_overflow": true,
+    "screenshots_sha256": {
+      "model-operations-desktop.png": "0d6bf8e8cb291ba31977197bf1f86c885a5f619efac0cccb1b30708aafcd9345",
+      "model-operations-evaluation.png": "26ff44014ef874534623ef0fb3719e15f9c6bccc43c655e745a25a8d07e6cfe4",
+      "model-operations-mobile.png": "6af5d3c132dda35f4872661e81a15a858b7b361b2024b9e9bb31b6db87704235"
+    }
+  },
+  "production_alias": {
+    "name": "urbanflow-ai-rose.vercel.app",
+    "deployment_before": "dpl_6dKqz54x3rU7yD5nuso7Se5tfUdd",
+    "deployment_after": "dpl_6dKqz54x3rU7yD5nuso7Se5tfUdd"
+  }
+}
