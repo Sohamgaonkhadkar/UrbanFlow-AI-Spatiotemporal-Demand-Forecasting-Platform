@@ -17,6 +17,8 @@ This repository is the serving application. The [research repository](https://gi
 
 **Lifecycle branch** `urbanflow-lifecycle` adds **Model Intelligence → Historical Replay Operations**. The local view reads the replay ledger. The hosted view shows a recorded run with a late-data alert, a candidate rejection, a fixture promotion, and rollback to v4. [What changed and current problem state](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md)
 
+![Recorded Historical Replay Operations demo after rollback](docs/screenshots/historical-replay-operations.png)
+
 ## Platform at a glance
 
 | Dimension | Delivered capability |
@@ -132,7 +134,7 @@ Region IDs are the fitted model's IDs. `/regions` computes each centroid as `sca
 - **Forecast Studio:** region, date, quarter-hour and horizon controls call the frozen model. History precedes the submitted origin. CSV timestamps and rounded forecast values match the displayed/API values.
 - **City Explorer:** search and selection across all 30 verified centroids, pan/zoom/reset, and explicitly labeled observed versus forecast activity. Observed activity is the bin immediately before the origin; forecast activity is the first predicted bin at the origin. The overlay shows its actual timestamp. External tile failure is labeled and falls back to schematic geography, while demand values still come from the API.
 - **Demand Insights:** two genuine regional forecasts at one origin/horizon, derived summaries and genuine preceding observations. Past versus predicted summary bars refer to separate intervals, not a forecast-accuracy comparison.
-- **Model Intelligence:** real backend metadata and verified June metrics. Historical weather context and the optional weather model are available. Validated whole-model feature attribution, calibrated prediction intervals and operational alerts remain unavailable.
+- **Model Intelligence:** real backend metadata and verified June metrics. Historical weather context and the optional weather model are available. The Historical Replay Operations panel shows data lateness, completed forecast errors, and release decisions. Validated whole-model feature attribution and calibrated prediction intervals remain unavailable.
 
 The supplied cinematic design retains its original CSS, scene sequence, typography, chart components and animation logic. The five homepage photographs match the approved reference recording; see [photo provenance](docs/photo-provenance.json). Source photos live in `frontend/src/assets` and are inlined into the build, with matching public copies for existing image URLs. The earlier template hash manifest and baseline screenshots document the original integration before this requested photo refresh. Corrections change data, labels, loading/errors and functional controls. Before/after browser captures and asset hashes are in `docs/visual-baseline`, `docs/screenshots`, `docs/visual-comparison.png` and `docs/template-design-manifest.json`. Original template test sources are archived in `docs/original-template-tests`; adapted behavior tests and genuine-data acceptance tests run from `frontend/tests`.
 
