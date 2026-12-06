@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
-  server: { proxy: { "/api": { target: "http://127.0.0.1:8000", changeOrigin: true, rewrite: p => p.replace(/^\/api/, "") } } },
+  server: { proxy: { "/api": { target: process.env.URBANFLOW_DEV_API_TARGET || "http://127.0.0.1:8000", changeOrigin: true, rewrite: p => p.replace(/^\/api/, "") } } },
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {

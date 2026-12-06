@@ -64,6 +64,8 @@ The exact ledger is exposed at `/model/metrics` and checked in at `backend/bundl
 
 ## Run locally
 
+For replay, model provenance, monitoring, challenger registration and rollback, see the [local lifecycle runbook](docs/LOCAL_LIFECYCLE.md).
+
 Use Python **3.14** and Node.js **22.12+ or 24**. Both model and observations are included in Git: no raw-data download, API key, research checkout or training job is needed. Only load the trusted checked-in joblib bundle; joblib is an executable serialization format.
 
 The completed platform is available on the repository's `main` branch.

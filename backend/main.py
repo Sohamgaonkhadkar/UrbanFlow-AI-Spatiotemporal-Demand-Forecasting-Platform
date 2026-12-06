@@ -9,11 +9,14 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
 from service import Store, InputError
+from operations.replay import forecast_result, issue, monitoring
 
 log = logging.getLogger('urbanflow')
 @asynccontextmanager
 async def lifespan(app):
     app.state.store = Store(Path(os.getenv('URBANFLOW_BUNDLE', Path(__file__).resolve().parent/'bundle')))
+    ledger = os.getenv("URBANFLOW_REPLAY_DB")
+    app.state.ledger = Path(ledger).resolve() if ledger else None
     yield
 
 app = FastAPI(title='UrbanFlow AI historical forecasting', version='4.0.0', lifespan=lifespan)
@@ -67,7 +70,7 @@ def predict(body: ForecastRequest, request: Request):
 def batch(body: BatchRequest, request: Request):
     store=request.app.state.store
     t,p=store.forecast(body.datetime,body.horizon,body.model_variant)
-    return {'origin':t.isoformat(),'timezone':'America/New_York','forecasts':[
+    return {'origin':t.isoformat(),'timezone':'America/New_York','provenance':store.provenance(body.model_variant),'forecasts':[
         {'region':r,'forecast':[{'datetime':(t+k*__import__('pandas').Timedelta(minutes=15)).isoformat(),'prediction':round(float(v),2)} for k,v in enumerate(p[:,r])]}
         for r in range(30)]}
 
@@ -92,3 +95,37 @@ def weather(request: Request,datetime: str,model_variant: Literal['baseline','we
     from weather_context import context
     store=request.app.state.store
     return context(store.weather_data,store.origin(datetime),model_variant=='weather')
+
+class ReplayRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    forecast_id: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9_.-]+$")
+    origin: str
+    horizon: int = Field(default=48, ge=1, le=48, strict=True)
+
+
+def replay_state(request):
+    path = request.app.state.ledger
+    if path is None or not path.is_file():
+        raise HTTPException(404, "Historical replay ledger is not configured.")
+    return path, request.app.state.store
+
+
+@app.get("/operations")
+def operations(request: Request):
+    path, store = replay_state(request)
+    return monitoring(path, store.release_contract)
+
+
+@app.post("/operations/forecasts")
+def replay_forecast(body: ReplayRequest, request: Request):
+    path, store = replay_state(request)
+    return issue(path, store, body.forecast_id, body.origin, body.horizon)
+
+
+@app.get("/operations/forecasts/{forecast_id}")
+def replay_forecast_result(forecast_id: str, request: Request):
+    path, store = replay_state(request)
+    result = forecast_result(path, store.release_contract, forecast_id)
+    if result is None:
+        raise HTTPException(404, "Forecast ID is not in the historical replay ledger.")
+    return result

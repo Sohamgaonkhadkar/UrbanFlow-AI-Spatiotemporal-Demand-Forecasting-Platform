@@ -1,3 +1,4 @@
+import HistoricalOperations from "@/components/HistoricalOperations";
 import { modelInfo, modelMetrics } from "@/lib/data";
 import { motion } from "framer-motion";
 import { CloudRain, Database, GitBranch, Server, Sparkles } from "lucide-react";
@@ -33,6 +34,7 @@ export default function ModelIntel() {
         }
         sub={weatherMode?"Experimental weather-aware model: six lagged ERA5 inputs. June results reuse spent diagnostic data; they are not a fresh test.":"Frozen v4 model with genuine historical weather context; fifteen-minute inference over HTTP."}
       />
+      <HistoricalOperations />
       {/* ---------------- PIPELINE ---------------- */}
       <div className="grid grid-cols-1 gap-px bg-white/10 xl:grid-cols-[minmax(0,1fr)_360px]">
         <section className="bg-obsidian px-5 py-8 sm:px-8">
