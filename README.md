@@ -15,6 +15,8 @@ This repository is the serving application. The [research repository](https://gi
 
 **Current production alias** [urbanflow-ai-rose.vercel.app](https://urbanflow-ai-rose.vercel.app) · [API health](https://urbanflow-ai-rose.vercel.app/api/health)
 
+**Lifecycle Vercel preview** [Open Historical Replay Operations](https://urbanflow-2uqdgdx0b-gaonkhadkarsoham2006-5043.vercel.app/#/model) with Vercel project access. [Release and deployment notes](docs/LIFECYCLE_RELEASE.md)
+
 **Lifecycle branch** `urbanflow-lifecycle` adds **Model Intelligence → Historical Replay Operations**. The local view reads the replay ledger. The hosted view shows a recorded run with a late-data alert, a candidate rejection, a fixture promotion, and rollback to v4. [What changed and current problem state](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ![Recorded Historical Replay Operations demo after rollback](docs/screenshots/historical-replay-operations.png)
