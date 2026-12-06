@@ -9,11 +9,13 @@ application: real observations, a frozen model, and a cinematic interface.**
 
 UrbanFlow AI connects a cinematic React interface to a frozen, validated spatiotemporal demand model. It forecasts retained completed NYC Yellow Taxi trips across 30 fitted regions at 15-minute resolution, using genuine 2016 observations. The homepage, Overview, Forecast Studio, City Explorer, Demand Insights and Model Intelligence share the same model and data contract.
 
-This repository is the serving application. The [research repository](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/tree/main) contains notebooks, experiments, frozen evaluation evidence and acquisition code. No training is performed on application startup or during a prediction request.
+This repository is the serving application. The [research repository](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/tree/urbanflow-lifecycle) contains notebooks, experiments, frozen evaluation evidence and acquisition code. No training is performed on application startup or during a prediction request.
 
 ![UrbanFlow cinematic homepage](docs/screenshots/home-photos-desktop.png)
 
-**Live application:** [urbanflow-ai-rose.vercel.app](https://urbanflow-ai-rose.vercel.app) · [API health](https://urbanflow-ai-rose.vercel.app/api/health)
+**Current production alias** [urbanflow-ai-rose.vercel.app](https://urbanflow-ai-rose.vercel.app) · [API health](https://urbanflow-ai-rose.vercel.app/api/health)
+
+**Lifecycle branch** `urbanflow-lifecycle` adds **Model Intelligence → Historical Replay Operations**. The local view reads the replay ledger. The hosted view shows a recorded run with a late-data alert, a candidate rejection, a fixture promotion, and rollback to v4. [What changed and current problem state](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ## Platform at a glance
 
@@ -25,11 +27,14 @@ This repository is the serving application. The [research repository](https://gi
 | Observation panel | 66,874,467 retained historical trips; 524,040 region/time rows |
 | Interface | Cinematic homepage and five connected application pages |
 | Backend | FastAPI with typed requests, causal context validation and a shared joint cache |
+| Replay and releases | Sealed historical batches, as-of forecast checks, delayed outcomes, candidate gate and rollback |
 | Reproducibility | Checked-in model, observations, schema, checksums and pinned dependencies |
 | Failure handling | Explicit unavailable/error states; no generated demand fallback |
 
 ## Contents
 
+- [Lifecycle update](docs/LIFECYCLE_RELEASE.md)
+- [Architecture](docs/ARCHITECTURE.md)
 - [Validated model](#validated-model)
 - [Run locally](#run-locally)
 - [Historical coverage and timestamp semantics](#historical-coverage-and-timestamp-semantics)
@@ -41,6 +46,7 @@ This repository is the serving application. The [research repository](https://gi
 - [API](#api)
 - [Validation](#validation)
 - [Containers](#containers)
+- [Vercel deployment](#vercel-deployment)
 - [Troubleshooting](#troubleshooting)
 - [Repository layout and release scope](#repository-layout-and-release-scope)
 - [License and third-party materials](#license-and-third-party-materials)
@@ -295,6 +301,8 @@ provide count-level prediction bands.
 | GET | `/regions` | 30 inverse-transformed fitted centroids with verified area names |
 | GET | `/weather?datetime=…` | Genuine lagged historical ERA5 weather context |
 | GET | `/model/info` | Architecture, fitted schema, target and limitations |
+| GET | `/operations` | Local replay status or hosted demo recording |
+| POST | `/operations/forecasts` | Issue a forecast against a configured local replay ledger |
 | GET | `/model/metrics` | Verified June evaluation ledger |
 | POST | `/predict` | One region's forecast and genuine preceding history |
 | POST | `/predict/batch` | All 30 trajectories from one shared origin |
@@ -385,8 +393,7 @@ matched the local frozen artifact exactly for the recorded test request. See the
 [deployment validation record](docs/vercel-validation.json) for scope and commit.
 
 
-Import this repository using the `main` branch and
-keep the **Root Directory at the repository root**, not `frontend/`.
+Use `urbanflow-lifecycle` for the lifecycle preview. Set **Root Directory** to the repository root.
 `vercel.json` selects FastAPI and builds the cinematic frontend with `npm ci`
 and `npm run build`. Python is pinned to 3.14. No API keys or raw-data downloads
 are required. Leave `VITE_API_URL` unset so the frontend uses same-origin `/api`.
@@ -398,7 +405,9 @@ can promote the static frontend files to its CDN. The Vercel requirements use th
 same-version CPU-only XGBoost distribution to avoid shipping GPU libraries.
 Existing local and Docker commands continue to use `backend/requirements.txt`.
 
-After deployment, verify `/`, `/api/health`, `/api/coverage`, `/api/regions`, and
+The hosted **Historical Replay Operations** panel loads a checked-in recording from `GET /api/operations`. Forecast mutations on the replay endpoint return HTTP 405. See [how to regenerate the recording](docs/LOCAL_LIFECYCLE.md#publish-a-recorded-demo).
+
+After deployment, verify `/#/model`, `/api/operations`, `/api/health`, `/api/coverage`, `/api/regions`, and
 an actual `POST /api/predict` before relying on the site. A successful frontend
 build alone does not verify hosted model inference. Requests may have a cold
 start; the function timeout is 300 seconds. The target is still the documented
@@ -430,6 +439,8 @@ virtual environment's Python executable directly. Do not put secrets in frontend
 ```text
 backend/                 FastAPI, inference-only model compatibility modules
   bundle/                Frozen artifact, schema, genuine panel, geography, metrics, hashes
+  operations/            Historical replay, artifact checks, release policy and registry
+  data/replay_demo.json  Read-only recording used by the hosted Operations view
   tests/                 Actual-artifact/API tests and sealed numeric evidence
 frontend/                Original cinematic React/TypeScript/Vite application
 docs/                    Browser screenshots, design hashes and original test sources
@@ -439,7 +450,7 @@ LICENSE                  MIT license for original software/documentation
 THIRD_PARTY_NOTICES.md    Photo, data, map, font and dependency notices
 ```
 
-No raw multi-million-trip source files, research dependencies, intermediate checkpoints, `node_modules`, Python environments or secrets belong in the serving repository. Historical versions remain in Git history. The completed integration is available on `main` after review through its pull request. The full-stack application is now deployed on Vercel; the validation record above documents its hosted checks. The June benchmark is suitable for historical analysis and demonstrations of this defined target; current operations require a compatible as-of data feed and a new validation exercise.
+No raw multi-million-trip source files, research dependencies, intermediate checkpoints, `node_modules`, Python environments or secrets belong in the serving repository. Historical versions remain in Git history. The original validated integration is on `main`. The lifecycle work is on `urbanflow-lifecycle`, with its own [release notes](docs/LIFECYCLE_RELEASE.md). The earlier Vercel validation record documents the frozen forecasting deployment. The June benchmark is suitable for historical analysis and demonstrations of this defined target; current operations require a compatible as-of data feed and a new validation exercise.
 
 ## License and third-party materials
 

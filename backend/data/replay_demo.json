@@ -1,0 +1,1030 @@
+{
+  "mode": "historical_replay",
+  "scope": "fixture",
+  "as_of": "2016-06-22T21:00:00+00:00",
+  "registry": {
+    "active": "v4_calendar_feedback",
+    "previous": null,
+    "active_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+    "candidates": [
+      {
+        "model_id": "fixture_bad",
+        "checksum": "06408f27cf61a8630b6d5949de73f47bb44cba1492ac96a23717ceb78014a0dc"
+      },
+      {
+        "model_id": "fixture_calibrated",
+        "checksum": "4b3f9b02a93b8cf4394875e8bfeab3b48dccd759e7551d6cee366b0f21f39ff3"
+      }
+    ],
+    "last_decision": {
+      "id": 3,
+      "model_id": "v4_calendar_feedback",
+      "action": "rollback",
+      "recorded_at": "2026-12-06 18:26:00",
+      "details": {
+        "reasons": [
+          "Restored the previous known-good model."
+        ],
+        "replaced": "fixture_calibrated"
+      }
+    },
+    "latest_evaluation": {
+      "id": 2,
+      "model_id": "fixture_calibrated",
+      "action": "promoted",
+      "recorded_at": "2026-12-06 18:25:59",
+      "details": {
+        "candidate_sha256": "4b3f9b02a93b8cf4394875e8bfeab3b48dccd759e7551d6cee366b0f21f39ff3",
+        "compared_with": "v4_calendar_feedback",
+        "evidence": {
+          "complete_label_fraction": 1.0,
+          "data": {
+            "generator": "round(v4 prediction + 8)",
+            "panel": "6086fe6369d5149edb7cfbc9afbe634e5197c9e78c6d07723e04121abb341434"
+          },
+          "data_fingerprint": "03b094e47cfa01927c7f9f6194eae7842f9b8151b4e6a64aa818f457c8bc047c",
+          "end_exclusive": "2016-06-22T17:00:00-04:00",
+          "frozen_protocol": null,
+          "kind": "synthetic_fixture",
+          "origins": [
+            "2016-06-06T12:00:00-04:00",
+            "2016-06-07T01:00:00-04:00",
+            "2016-06-07T14:00:00-04:00",
+            "2016-06-08T03:00:00-04:00",
+            "2016-06-08T16:00:00-04:00",
+            "2016-06-09T05:00:00-04:00",
+            "2016-06-09T18:00:00-04:00",
+            "2016-06-10T07:00:00-04:00",
+            "2016-06-10T20:00:00-04:00",
+            "2016-06-11T09:00:00-04:00",
+            "2016-06-11T22:00:00-04:00",
+            "2016-06-12T11:00:00-04:00",
+            "2016-06-13T00:00:00-04:00",
+            "2016-06-13T13:00:00-04:00",
+            "2016-06-14T02:00:00-04:00",
+            "2016-06-14T15:00:00-04:00",
+            "2016-06-15T04:00:00-04:00",
+            "2016-06-15T17:00:00-04:00",
+            "2016-06-16T06:00:00-04:00",
+            "2016-06-16T19:00:00-04:00",
+            "2016-06-17T08:00:00-04:00",
+            "2016-06-17T21:00:00-04:00",
+            "2016-06-18T10:00:00-04:00",
+            "2016-06-18T23:00:00-04:00",
+            "2016-06-19T12:00:00-04:00",
+            "2016-06-20T01:00:00-04:00",
+            "2016-06-20T14:00:00-04:00",
+            "2016-06-21T03:00:00-04:00",
+            "2016-06-21T16:00:00-04:00",
+            "2016-06-22T05:00:00-04:00"
+          ],
+          "source": null,
+          "start": "2016-06-06T12:00:00-04:00"
+        },
+        "metrics": {
+          "active": {
+            "bias": -5.903528586275462,
+            "mae": 8.001505990083448,
+            "observations": 43200,
+            "volume": 5855228.0,
+            "wape": 5.903528586275462
+          },
+          "active_first": {
+            "bias": -6.837371144960245,
+            "mae": 7.998432736164994,
+            "observations": 900,
+            "volume": 105283.0,
+            "wape": 6.837371144960245
+          },
+          "active_p95_ms": 571.25836785,
+          "candidate": {
+            "bias": -0.0054951778737003945,
+            "mae": 0.2989326693669919,
+            "observations": 43200,
+            "volume": 5855228.0,
+            "wape": 0.22055317601046537
+          },
+          "candidate_first": {
+            "bias": -0.025965676455960932,
+            "mae": 0.3124804202384419,
+            "observations": 900,
+            "volume": 105283.0,
+            "wape": 0.26712040710712814
+          },
+          "candidate_p95_ms": 571.6592481,
+          "latency_samples": 30,
+          "origins": 30,
+          "paired_gain_95ci": [
+            5.449420669181237,
+            5.978798000741208
+          ],
+          "regions": [
+            {
+              "active": {
+                "bias": -13.938465871016778,
+                "mae": 7.993032612714947,
+                "observations": 1440,
+                "volume": 82577.0,
+                "wape": 13.938465871016778
+              },
+              "candidate": {
+                "bias": 0.12531972278140763,
+                "mae": 0.31600764586582514,
+                "observations": 1440,
+                "volume": 82577.0,
+                "wape": 0.5510626567286147
+              },
+              "region": 0
+            },
+            {
+              "active": {
+                "bias": -4.28840393755067,
+                "mae": 8.002548895047244,
+                "observations": 1440,
+                "volume": 268717.0,
+                "wape": 4.28840393755067
+              },
+              "candidate": {
+                "bias": 0.02860312959961359,
+                "mae": 0.30755817099913735,
+                "observations": 1440,
+                "volume": 268717.0,
+                "wape": 0.16481419718095905
+              },
+              "region": 1
+            },
+            {
+              "active": {
+                "bias": -66.79938697391248,
+                "mae": 7.998298820862493,
+                "observations": 1440,
+                "volume": 17242.0,
+                "wape": 66.79938697391248
+              },
+              "candidate": {
+                "bias": -0.05519875468167634,
+                "mae": 0.30645037929553126,
+                "observations": 1440,
+                "volume": 17242.0,
+                "wape": 2.559381430144792
+              },
+              "region": 2
+            },
+            {
+              "active": {
+                "bias": -8.757301840933719,
+                "mae": 8.009768825456238,
+                "observations": 1440,
+                "volume": 131708.0,
+                "wape": 8.757301840933719
+              },
+              "candidate": {
+                "bias": 0.051557680082653004,
+                "mae": 0.28923322260840084,
+                "observations": 1440,
+                "volume": 131708.0,
+                "wape": 0.3162266836912695
+              },
+              "region": 3
+            },
+            {
+              "active": {
+                "bias": -6.232095495768473,
+                "mae": 8.010363355668687,
+                "observations": 1440,
+                "volume": 185089.0,
+                "wape": 6.232095495768473
+              },
+              "candidate": {
+                "bias": 0.02013800432904134,
+                "mae": 0.2964102267331776,
+                "observations": 1440,
+                "volume": 185089.0,
+                "wape": 0.23060837029525025
+              },
+              "region": 4
+            },
+            {
+              "active": {
+                "bias": -3.4270767244284848,
+                "mae": 8.005984416279816,
+                "observations": 1440,
+                "volume": 336398.0,
+                "wape": 3.4270767244284848
+              },
+              "candidate": {
+                "bias": -0.018234945395689067,
+                "mae": 0.3091489183210461,
+                "observations": 1440,
+                "volume": 336398.0,
+                "wape": 0.13233563885109492
+              },
+              "region": 5
+            },
+            {
+              "active": {
+                "bias": -7.027209893902377,
+                "mae": 7.990864850672449,
+                "observations": 1440,
+                "volume": 163747.0,
+                "wape": 7.027209893902377
+              },
+              "candidate": {
+                "bias": 0.03538329792748504,
+                "mae": 0.3010212826811568,
+                "observations": 1440,
+                "volume": 163747.0,
+                "wape": 0.26471974879592647
+              },
+              "region": 6
+            },
+            {
+              "active": {
+                "bias": -3.913328333252942,
+                "mae": 7.988951088771069,
+                "observations": 1440,
+                "volume": 293972.0,
+                "wape": 3.913328333252942
+              },
+              "candidate": {
+                "bias": -0.018012529980587538,
+                "mae": 0.29726602987060263,
+                "observations": 1440,
+                "volume": 293972.0,
+                "wape": 0.14561355605760679
+              },
+              "region": 7
+            },
+            {
+              "active": {
+                "bias": -3.0813529995130424,
+                "mae": 7.993414849861771,
+                "observations": 1440,
+                "volume": 373554.0,
+                "wape": 3.0813529995130424
+              },
+              "candidate": {
+                "bias": 0.0002130119582051481,
+                "mae": 0.3021051757015995,
+                "observations": 1440,
+                "volume": 373554.0,
+                "wape": 0.11645744738653668
+              },
+              "region": 8
+            },
+            {
+              "active": {
+                "bias": -22.341128679384784,
+                "mae": 8.012087272644367,
+                "observations": 1440,
+                "volume": 51642.0,
+                "wape": 22.341128679384784
+              },
+              "candidate": {
+                "bias": -0.11205028066293897,
+                "mae": 0.30251300496899325,
+                "observations": 1440,
+                "volume": 51642.0,
+                "wape": 0.8435357405897337
+              },
+              "region": 9
+            },
+            {
+              "active": {
+                "bias": -3.8472947042712664,
+                "mae": 8.004002741668682,
+                "observations": 1440,
+                "volume": 299581.0,
+                "wape": 3.8472947042712664
+              },
+              "candidate": {
+                "bias": -0.008554075569391193,
+                "mae": 0.2982907933790588,
+                "observations": 1440,
+                "volume": 299581.0,
+                "wape": 0.14337983465768678
+              },
+              "region": 10
+            },
+            {
+              "active": {
+                "bias": -4.908580505191524,
+                "mae": 7.998497845844968,
+                "observations": 1440,
+                "volume": 234647.0,
+                "wape": 4.908580505191524
+              },
+              "candidate": {
+                "bias": 0.006407662439694996,
+                "mae": 0.3082918152289205,
+                "observations": 1440,
+                "volume": 234647.0,
+                "wape": 0.18919492426054693
+              },
+              "region": 11
+            },
+            {
+              "active": {
+                "bias": -3.0053742786906112,
+                "mae": 8.013162653177694,
+                "observations": 1440,
+                "volume": 383944.0,
+                "wape": 3.0053742786906112
+              },
+              "candidate": {
+                "bias": 0.007577411998075678,
+                "mae": 0.28048991611158713,
+                "observations": 1440,
+                "volume": 383944.0,
+                "wape": 0.10519906007143894
+              },
+              "region": 12
+            },
+            {
+              "active": {
+                "bias": -32.10555372212506,
+                "mae": 7.998296071024404,
+                "observations": 1440,
+                "volume": 35874.0,
+                "wape": 32.10555372212506
+              },
+              "candidate": {
+                "bias": -0.06003010591826294,
+                "mae": 0.3060282313378196,
+                "observations": 1440,
+                "volume": 35874.0,
+                "wape": 1.2284123686415236
+              },
+              "region": 13
+            },
+            {
+              "active": {
+                "bias": -4.042947297543638,
+                "mae": 8.006046385960786,
+                "observations": 1440,
+                "volume": 285156.0,
+                "wape": 4.042947297543638
+              },
+              "candidate": {
+                "bias": -0.041943774768213274,
+                "mae": 0.289445083426898,
+                "observations": 1440,
+                "volume": 285156.0,
+                "wape": 0.14616593027491379
+              },
+              "region": 14
+            },
+            {
+              "active": {
+                "bias": -4.305008464397601,
+                "mae": 7.991441025067072,
+                "observations": 1440,
+                "volume": 267309.0,
+                "wape": 4.305008464397601
+              },
+              "candidate": {
+                "bias": -0.006534310203042145,
+                "mae": 0.28684669988749106,
+                "observations": 1440,
+                "volume": 267309.0,
+                "wape": 0.15452500583144868
+              },
+              "region": 15
+            },
+            {
+              "active": {
+                "bias": -28.91931658915126,
+                "mae": 8.011052352369749,
+                "observations": 1440,
+                "volume": 39890.0,
+                "wape": 28.91931658915126
+              },
+              "candidate": {
+                "bias": -0.03384898008789995,
+                "mae": 0.28096086695541445,
+                "observations": 1440,
+                "volume": 39890.0,
+                "wape": 1.0142483038751486
+              },
+              "region": 16
+            },
+            {
+              "active": {
+                "bias": -36.077297972328815,
+                "mae": 7.991121500870832,
+                "observations": 1440,
+                "volume": 31896.0,
+                "wape": 36.077297972328815
+              },
+              "candidate": {
+                "bias": -0.039643314710682616,
+                "mae": 0.2911485229867172,
+                "observations": 1440,
+                "volume": 31896.0,
+                "wape": 1.3144402843644116
+              },
+              "region": 17
+            },
+            {
+              "active": {
+                "bias": -2.469316212027538,
+                "mae": 8.001613408724234,
+                "observations": 1440,
+                "volume": 466620.0,
+                "wape": 2.469316212027538
+              },
+              "candidate": {
+                "bias": -0.019290968803812817,
+                "mae": 0.29330682228506083,
+                "observations": 1440,
+                "volume": 466620.0,
+                "wape": 0.09051515667791513
+              },
+              "region": 18
+            },
+            {
+              "active": {
+                "bias": -4.85256013720637,
+                "mae": 7.999613877856132,
+                "observations": 1440,
+                "volume": 237389.0,
+                "wape": 4.85256013720637
+              },
+              "candidate": {
+                "bias": -0.011874658797826789,
+                "mae": 0.3006486745965548,
+                "observations": 1440,
+                "volume": 237389.0,
+                "wape": 0.18237327400133913
+              },
+              "region": 19
+            },
+            {
+              "active": {
+                "bias": -5.831240709328984,
+                "mae": 8.004390241732732,
+                "observations": 1440,
+                "volume": 197665.0,
+                "wape": 5.831240709328984
+              },
+              "candidate": {
+                "bias": -0.00657165277079373,
+                "mae": 0.2871352306404032,
+                "observations": 1440,
+                "volume": 197665.0,
+                "wape": 0.209179537157403
+              },
+              "region": 20
+            },
+            {
+              "active": {
+                "bias": -2.7983607366428913,
+                "mae": 8.00677079159813,
+                "observations": 1440,
+                "volume": 412018.0,
+                "wape": 2.7983607366428913
+              },
+              "candidate": {
+                "bias": -0.009292139952093804,
+                "mae": 0.29990656306364055,
+                "observations": 1440,
+                "volume": 412018.0,
+                "wape": 0.10481713197278818
+              },
+              "region": 21
+            },
+            {
+              "active": {
+                "bias": -4.796437583216396,
+                "mae": 8.007352767830822,
+                "observations": 1440,
+                "volume": 240399.0,
+                "wape": 4.796437583216396
+              },
+              "candidate": {
+                "bias": -0.014493862411276709,
+                "mae": 0.2997373907999378,
+                "observations": 1440,
+                "volume": 240399.0,
+                "wape": 0.17954394267526505
+              },
+              "region": 22
+            },
+            {
+              "active": {
+                "bias": -7.1051376789896015,
+                "mae": 7.998658083356426,
+                "observations": 1440,
+                "volume": 162109.0,
+                "wape": 7.1051376789896015
+              },
+              "candidate": {
+                "bias": 0.009035420695208778,
+                "mae": 0.30187797550703654,
+                "observations": 1440,
+                "volume": 162109.0,
+                "wape": 0.2681555525789022
+              },
+              "region": 23
+            },
+            {
+              "active": {
+                "bias": -53.60780477083849,
+                "mae": 8.004687626267842,
+                "observations": 1440,
+                "volume": 21502.0,
+                "wape": 53.60780477083849
+              },
+              "candidate": {
+                "bias": 0.03727195699608671,
+                "mae": 0.2999107156960475,
+                "observations": 1440,
+                "volume": 21502.0,
+                "wape": 2.0085174895465925
+              },
+              "region": 24
+            },
+            {
+              "active": {
+                "bias": -7.300575145516342,
+                "mae": 8.00132896260889,
+                "observations": 1440,
+                "volume": 157822.0,
+                "wape": 7.300575145516342
+              },
+              "candidate": {
+                "bias": 0.02902837853732743,
+                "mae": 0.30151979679211155,
+                "observations": 1440,
+                "volume": 157822.0,
+                "wape": 0.2751127899663169
+              },
+              "region": 25
+            },
+            {
+              "active": {
+                "bias": -8.102533023175232,
+                "mae": 7.998381713273168,
+                "observations": 1440,
+                "volume": 142149.0,
+                "wape": 8.102533023175232
+              },
+              "candidate": {
+                "bias": 0.014999976673424684,
+                "mae": 0.29954078675592294,
+                "observations": 1440,
+                "volume": 142149.0,
+                "wape": 0.303441271432461
+              },
+              "region": 26
+            },
+            {
+              "active": {
+                "bias": -4.128751003432217,
+                "mae": 7.993347958290676,
+                "observations": 1440,
+                "volume": 278787.0,
+                "wape": 4.128751003432217
+              },
+              "candidate": {
+                "bias": -0.020944796339985035,
+                "mae": 0.3058064415570308,
+                "observations": 1440,
+                "volume": 278787.0,
+                "wape": 0.15795617293565492
+              },
+              "region": 27
+            },
+            {
+              "active": {
+                "bias": -50.84414750826184,
+                "mae": 8.000891545397316,
+                "observations": 1440,
+                "volume": 22660.0,
+                "wape": 50.84414750826184
+              },
+              "candidate": {
+                "bias": -0.3207645801919009,
+                "mae": 0.29758045309958703,
+                "observations": 1440,
+                "volume": 22660.0,
+                "wape": 1.8910673100768107
+              },
+              "region": 28
+            },
+            {
+              "active": {
+                "bias": -34.77539066096642,
+                "mae": 8.009207161603829,
+                "observations": 1440,
+                "volume": 33165.0,
+                "wape": 34.77539066096642
+              },
+              "candidate": {
+                "bias": -0.21855765033825297,
+                "mae": 0.31179324385704765,
+                "observations": 1440,
+                "volume": 33165.0,
+                "wape": 1.353783419732093
+              },
+              "region": 29
+            }
+          ]
+        },
+        "policy": {
+          "important_region_minimum_volume_share": 0.01,
+          "maximum_first_step_regression_pp": 0.25,
+          "maximum_important_region_regression_pp": 2.0,
+          "maximum_p95_latency_ms": 5000,
+          "maximum_p95_latency_ratio": 1.25,
+          "minimum_complete_label_fraction": 1.0,
+          "minimum_origins": 30,
+          "minimum_paired_gain_lower_pp": 0.0,
+          "minimum_paired_latency_measurements": 20,
+          "minimum_wape_gain_pp": 0.25,
+          "version": 1
+        },
+        "reasons": [
+          "Passed all promotion gates."
+        ]
+      }
+    }
+  },
+  "freshness": {
+    "minutes_after_latest_bin_close": 0.0,
+    "recent_overdue_bins": 0,
+    "warning": false
+  },
+  "missingness": {
+    "expected": 1536,
+    "missing": 0
+  },
+  "feature_shift": {
+    "feature": "regional mean lag-1 count, trailing 24h vs 7 days earlier",
+    "relative_l1": 0.02999363434451815,
+    "warning": false
+  },
+  "observed_error": {
+    "forecast_id": "rolled-back",
+    "model_id": "v4_calendar_feedback",
+    "origin": "2016-06-22T17:00:00-04:00",
+    "label_fraction": 0.0,
+    "metrics": null
+  },
+  "latest_completed_error": {
+    "forecast_id": "recovered",
+    "model_id": "v4_calendar_feedback",
+    "origin": "2016-06-03T15:00:00-04:00",
+    "label_fraction": 1.0,
+    "metrics": {
+      "observations": 120,
+      "volume": 17398.0,
+      "wape": 7.948299851277473,
+      "mae": 11.523710067710455,
+      "bias": 2.6421090605709723,
+      "regions": [
+        {
+          "region": 0,
+          "observations": 4,
+          "volume": 370.0,
+          "wape": 16.81426902293447,
+          "mae": 15.553198846214386,
+          "bias": -16.81426902293447
+        },
+        {
+          "region": 1,
+          "observations": 4,
+          "volume": 761.0,
+          "wape": 7.200079654614224,
+          "mae": 13.69815154290356,
+          "bias": 3.595291996003021
+        },
+        {
+          "region": 2,
+          "observations": 4,
+          "volume": 2.0,
+          "wape": 199.27625435871704,
+          "mae": 0.9963812717935852,
+          "bias": 199.27625435871704
+        },
+        {
+          "region": 3,
+          "observations": 4,
+          "volume": 462.0,
+          "wape": 11.532238609360494,
+          "mae": 13.31973559381137,
+          "bias": 5.367156082431042
+        },
+        {
+          "region": 4,
+          "observations": 4,
+          "volume": 437.0,
+          "wape": 8.652449391097491,
+          "mae": 9.45280095977401,
+          "bias": 8.32009194808994
+        },
+        {
+          "region": 5,
+          "observations": 4,
+          "volume": 972.0,
+          "wape": 5.64814740571669,
+          "mae": 13.724998195891558,
+          "bias": 3.4322518423175326
+        },
+        {
+          "region": 6,
+          "observations": 4,
+          "volume": 651.0,
+          "wape": 12.40298170264386,
+          "mae": 20.185852721052882,
+          "bias": -1.181896904221356
+        },
+        {
+          "region": 7,
+          "observations": 4,
+          "volume": 795.0,
+          "wape": 11.1640726669121,
+          "mae": 22.1885944254878,
+          "bias": 11.1640726669121
+        },
+        {
+          "region": 8,
+          "observations": 4,
+          "volume": 1780.0,
+          "wape": 6.429751030405395,
+          "mae": 28.61239208530401,
+          "bias": -4.74121428171914
+        },
+        {
+          "region": 9,
+          "observations": 4,
+          "volume": 107.0,
+          "wape": 18.261786867407654,
+          "mae": 4.885027987031547,
+          "bias": 1.7107922962222883
+        },
+        {
+          "region": 10,
+          "observations": 4,
+          "volume": 563.0,
+          "wape": 6.005726129341649,
+          "mae": 8.45305952704837,
+          "bias": -6.005726129341649
+        },
+        {
+          "region": 11,
+          "observations": 4,
+          "volume": 942.0,
+          "wape": 5.537496993208015,
+          "mae": 13.040805419004876,
+          "bias": 5.537496993208015
+        },
+        {
+          "region": 12,
+          "observations": 4,
+          "volume": 985.0,
+          "wape": 9.576432680101918,
+          "mae": 23.581965474750973,
+          "bias": 3.86302574111632
+        },
+        {
+          "region": 13,
+          "observations": 4,
+          "volume": 63.0,
+          "wape": 10.251669705638207,
+          "mae": 1.6146379786380178,
+          "bias": -9.765269901475909
+        },
+        {
+          "region": 14,
+          "observations": 4,
+          "volume": 732.0,
+          "wape": 11.932954694383016,
+          "mae": 21.83730709072092,
+          "bias": 11.374490076189094
+        },
+        {
+          "region": 15,
+          "observations": 4,
+          "volume": 504.0,
+          "wape": 10.520549845410189,
+          "mae": 13.255892805216838,
+          "bias": 10.520549845410189
+        },
+        {
+          "region": 16,
+          "observations": 4,
+          "volume": 34.0,
+          "wape": 30.50766773759044,
+          "mae": 2.5931517576951877,
+          "bias": -8.152961591706857
+        },
+        {
+          "region": 17,
+          "observations": 4,
+          "volume": 84.0,
+          "wape": 15.440835764413666,
+          "mae": 3.24257551052687,
+          "bias": 7.471937994276469
+        },
+        {
+          "region": 18,
+          "observations": 4,
+          "volume": 1518.0,
+          "wape": 6.037909483244671,
+          "mae": 22.913866488913527,
+          "bias": 6.037909483244671
+        },
+        {
+          "region": 19,
+          "observations": 4,
+          "volume": 770.0,
+          "wape": 3.2184004977400282,
+          "mae": 6.195420958149555,
+          "bias": -1.8460937733120566
+        },
+        {
+          "region": 20,
+          "observations": 4,
+          "volume": 605.0,
+          "wape": 4.137510019372407,
+          "mae": 6.257983904300765,
+          "bias": 1.4498446743880182
+        },
+        {
+          "region": 21,
+          "observations": 4,
+          "volume": 1614.0,
+          "wape": 6.280526612612691,
+          "mae": 25.34192488189221,
+          "bias": 6.280526612612691
+        },
+        {
+          "region": 22,
+          "observations": 4,
+          "volume": 545.0,
+          "wape": 9.514046634965315,
+          "mae": 12.962888540140241,
+          "bias": 1.6006910066786586
+        },
+        {
+          "region": 23,
+          "observations": 4,
+          "volume": 731.0,
+          "wape": 7.137114926003678,
+          "mae": 13.04307752727172,
+          "bias": -7.137114926003678
+        },
+        {
+          "region": 24,
+          "observations": 4,
+          "volume": 18.0,
+          "wape": 20.63357801076331,
+          "mae": 0.9285110104843488,
+          "bias": -8.517948352695617
+        },
+        {
+          "region": 25,
+          "observations": 4,
+          "volume": 302.0,
+          "wape": 3.67504482555465,
+          "mae": 2.7746588432937607,
+          "bias": 0.9885857563524969
+        },
+        {
+          "region": 26,
+          "observations": 4,
+          "volume": 365.0,
+          "wape": 2.9834414400765463,
+          "mae": 2.722390314069848,
+          "bias": 0.7454930224537683
+        },
+        {
+          "region": 27,
+          "observations": 4,
+          "volume": 613.0,
+          "wape": 10.955485363714516,
+          "mae": 16.789281319892496,
+          "bias": 10.848016868699181
+        },
+        {
+          "region": 28,
+          "observations": 4,
+          "volume": 14.0,
+          "wape": 52.5001238790955,
+          "mae": 1.8375043357683423,
+          "bias": 13.734109828312876
+        },
+        {
+          "region": 29,
+          "observations": 4,
+          "volume": 59.0,
+          "wape": 25.133998062848157,
+          "mae": 3.7072647142701034,
+          "bias": -15.656158415593938
+        }
+      ]
+    }
+  },
+  "retraining_signal": {
+    "triggered": false,
+    "forecast_id": "recovered",
+    "reason": "Complete forecast outcomes available. Review before running offline candidate training."
+  },
+  "source": "recorded_demo",
+  "recorded_run": {
+    "staged_bins": 1584,
+    "initially_scored": false,
+    "normal_wape": 7.213441111531725,
+    "normal_model": "v4_calendar_feedback",
+    "delayed": {
+      "freshness": {
+        "minutes_after_latest_bin_close": 0.0,
+        "recent_overdue_bins": 1,
+        "warning": true
+      },
+      "missingness": {
+        "expected": 1536,
+        "missing": 1
+      },
+      "forecast_blocked": "Incomplete as-of forecast history: 1535/1536 sealed bins."
+    },
+    "decisions": {
+      "fixture_bad": {
+        "action": "rejected",
+        "reasons": [
+          "Overall WAPE gain is below the promotion threshold.",
+          "Paired WAPE gain interval includes no improvement.",
+          "First-step WAPE regresses beyond the allowed margin.",
+          "Region 0 regresses beyond the allowed WAPE margin.",
+          "Region 1 regresses beyond the allowed WAPE margin.",
+          "Region 3 regresses beyond the allowed WAPE margin.",
+          "Region 4 regresses beyond the allowed WAPE margin.",
+          "Region 5 regresses beyond the allowed WAPE margin.",
+          "Region 6 regresses beyond the allowed WAPE margin.",
+          "Region 7 regresses beyond the allowed WAPE margin.",
+          "Region 8 regresses beyond the allowed WAPE margin.",
+          "Region 10 regresses beyond the allowed WAPE margin.",
+          "Region 11 regresses beyond the allowed WAPE margin.",
+          "Region 12 regresses beyond the allowed WAPE margin.",
+          "Region 14 regresses beyond the allowed WAPE margin.",
+          "Region 15 regresses beyond the allowed WAPE margin.",
+          "Region 18 regresses beyond the allowed WAPE margin.",
+          "Region 19 regresses beyond the allowed WAPE margin.",
+          "Region 20 regresses beyond the allowed WAPE margin.",
+          "Region 21 regresses beyond the allowed WAPE margin.",
+          "Region 22 regresses beyond the allowed WAPE margin.",
+          "Region 23 regresses beyond the allowed WAPE margin.",
+          "Region 25 regresses beyond the allowed WAPE margin.",
+          "Region 26 regresses beyond the allowed WAPE margin.",
+          "Region 27 regresses beyond the allowed WAPE margin."
+        ],
+        "metrics": {
+          "active": {
+            "observations": 43200,
+            "volume": 5855228.0,
+            "wape": 5.903528586275462,
+            "mae": 8.001505990083448,
+            "bias": -5.903528586275462
+          },
+          "candidate": {
+            "observations": 43200,
+            "volume": 5855228.0,
+            "wape": 11.498803523033475,
+            "mae": 15.585212119112095,
+            "bias": -11.498803523033475
+          },
+          "active_p95_ms": 676.64270045,
+          "candidate_p95_ms": 631.4216251
+        }
+      },
+      "fixture_calibrated": {
+        "action": "promoted",
+        "reasons": [
+          "Passed all promotion gates."
+        ],
+        "metrics": {
+          "active": {
+            "observations": 43200,
+            "volume": 5855228.0,
+            "wape": 5.903528586275462,
+            "mae": 8.001505990083448,
+            "bias": -5.903528586275462
+          },
+          "candidate": {
+            "observations": 43200,
+            "volume": 5855228.0,
+            "wape": 0.22055317601046537,
+            "mae": 0.2989326693669919,
+            "bias": -0.0054951778737003945
+          },
+          "active_p95_ms": 571.25836785,
+          "candidate_p95_ms": 571.6592481
+        }
+      }
+    },
+    "switched_model": "fixture_calibrated",
+    "restored_model": "v4_calendar_feedback",
+    "rollback_forecast_model": "v4_calendar_feedback"
+  }
+}

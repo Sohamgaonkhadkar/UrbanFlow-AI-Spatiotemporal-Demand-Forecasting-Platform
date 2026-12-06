@@ -1,3 +1,4 @@
+import json
 import os
 import logging
 from pathlib import Path
@@ -6,17 +7,20 @@ from typing import Annotated, Literal
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
 from service import Store, InputError
 from operations.replay import forecast_result, issue, monitoring
 
 log = logging.getLogger('urbanflow')
 @asynccontextmanager
-async def lifespan(app):
+async def lifespan(app, *, hosted=False):
     app.state.store = Store(Path(os.getenv('URBANFLOW_BUNDLE', Path(__file__).resolve().parent/'bundle')))
-    ledger = os.getenv("URBANFLOW_REPLAY_DB")
+    ledger = None if hosted else os.getenv("URBANFLOW_REPLAY_DB")
     app.state.ledger = Path(ledger).resolve() if ledger else None
+    app.state.replay_snapshot = None
+    if hosted:
+        snapshot = Path(__file__).resolve().parent / "data" / "replay_demo.json"
+        app.state.replay_snapshot = json.loads(snapshot.read_text(encoding="utf-8"))
     yield
 
 app = FastAPI(title='UrbanFlow AI historical forecasting', version='4.0.0', lifespan=lifespan)
@@ -112,12 +116,16 @@ def replay_state(request):
 
 @app.get("/operations")
 def operations(request: Request):
+    if request.app.state.replay_snapshot is not None:
+        return request.app.state.replay_snapshot
     path, store = replay_state(request)
     return monitoring(path, store.release_contract)
 
 
 @app.post("/operations/forecasts")
 def replay_forecast(body: ReplayRequest, request: Request):
+    if request.app.state.replay_snapshot is not None:
+        raise HTTPException(405, "The hosted replay demo is read-only.", headers={"Allow": "GET"})
     path, store = replay_state(request)
     return issue(path, store, body.forecast_id, body.origin, body.horizon)
 

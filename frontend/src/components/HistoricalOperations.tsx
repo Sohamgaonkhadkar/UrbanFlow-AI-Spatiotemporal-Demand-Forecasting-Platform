@@ -9,6 +9,13 @@ interface RegionalScore {
 
 interface Operations {
   scope: "historical" | "fixture";
+  source?: "recorded_demo";
+  recorded_run?: {
+    normal_wape: number | null;
+    delayed: { missingness: { missing: number; expected: number }; forecast_blocked: string };
+    decisions: Record<string, { action: string }>;
+    restored_model: string;
+  };
   as_of: string | null;
   freshness: { warning: boolean; minutes_after_latest_bin_close: number | null; recent_overdue_bins: number } | null;
   missingness: { missing: number; expected: number } | null;
@@ -63,21 +70,36 @@ export default function HistoricalOperations() {
   const decision = report?.registry.last_decision;
   const evaluation = report?.registry.latest_evaluation;
   const window = evaluation?.details.evidence;
+  const recording = report?.source === "recorded_demo" ? report.recorded_run : undefined;
   return (
     <section className="rule-t mt-8 bg-obsidian px-5 py-8 sm:px-8" aria-labelledby="operations-title">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 id="operations-title" className="display text-3xl text-chalk">Historical replay operations</h2>
-        <button className="border border-white/20 px-3 py-2 text-sm text-chalk hover:border-signal"
+        {!recording && <button className="border border-white/20 px-3 py-2 text-sm text-chalk hover:border-signal"
           disabled={loading} onClick={() => void refresh()}>
           Refresh replay status
-        </button>
+        </button>}
       </div>
       {loading && <p className="mt-4 text-sm text-steel" role="status">Loading replay status…</p>}
       {error && <p className="mt-4 text-sm text-steel" role="status">{error}</p>}
       {report && (
         <>
           {report.scope === "fixture" && (
-            <p className="mt-4 text-sm text-volt">Demo ledger. Release evaluations use synthetic labels.</p>
+            <p className="mt-4 text-sm text-volt">
+              {recording ? "Read-only recording of a historical replay." : "Demo ledger."}{" "}
+              Release evaluations use synthetic labels.
+            </p>
+          )}
+          {recording && (
+            <details className="mt-4">
+              <summary className="cursor-pointer text-sm text-signal">What happened in the demo</summary>
+              <ol className="my-3 list-decimal space-y-2 pl-5 text-sm text-chalk">
+                <li>The first completed forecast scored {percent(recording.normal_wape)} WAPE on historical counts.</li>
+                <li>A late batch left {recording.delayed.missingness.missing} of {recording.delayed.missingness.expected} required bins missing. The forecast was blocked.</li>
+                <li>The gate {recording.decisions.fixture_bad.action} the intentionally bad candidate and {recording.decisions.fixture_calibrated.action} the calibrated demo candidate.</li>
+                <li>Rollback restored <code>{recording.restored_model}</code>.</li>
+              </ol>
+            </details>
           )}
           {report.as_of && <p className="mt-3 text-sm text-steel">Replay clock {nyShort(new Date(report.as_of))} New York time</p>}
           <dl className="mt-5 grid gap-4 text-sm text-chalk md:grid-cols-2">

@@ -68,6 +68,17 @@ docker compose run --rm -p 8000:8000 \
   -v "$PWD/.local-replay:/replay" -e URBANFLOW_REPLAY_DB=/replay/demo.sqlite backend
 ```
 
+## Publish a recorded demo
+
+The hosted app reads `backend/data/replay_demo.json` from its function bundle. To regenerate the recording, run a fresh demo and export its results from the serving root.
+
+```sh
+.venv/bin/python -m operations.cli --db .local-replay/recorded.sqlite \
+  demo --snapshot backend/data/replay_demo.json
+```
+
+The hosted endpoint exposes the completed fixture run and its outcome checks. Local release and forecast mutations require a writable SQLite ledger. [Hosted architecture](ARCHITECTURE.md)
+
 ## Train a candidate from real replay outcomes
 
 The held-out June archive stays intact. This example creates a separate ledger with three overlapping-history but nonoverlapping-label historical origins, uses their completed outcome labels to train a candidate, and leaves v4 active. The candidate's logged fitting scores describe its training sample.

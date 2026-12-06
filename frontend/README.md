@@ -3,6 +3,10 @@
 Cinematic homepage plus a five-page forecasting workspace for NYC taxi pickup demand
 (LightGBM model served by FastAPI).
 
+## Historical Replay Operations
+
+The **Model Intelligence** page shows model provenance, missing data, forecast error and the latest release decision. Locally it reads the replay ledger through `/api/operations`. On Vercel it shows a read-only recording with synthetic release labels alongside a historical forecast outcome. [Lifecycle update](../docs/LIFECYCLE_RELEASE.md) · [Architecture](../docs/ARCHITECTURE.md)
+
 ## Run locally
 
 ```bash

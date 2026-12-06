@@ -104,6 +104,16 @@ def demo(path, store):
                 restored_model=restored, rollback_forecast_model=final["provenance"]["model_id"])
 
 
+def write_demo_snapshot(path, db, store, result):
+    status = monitoring(db, store.release_contract)
+    if status["scope"] != "fixture" or status["registry"]["last_decision"]["action"] != "rollback":
+        raise ValueError("The hosted snapshot requires a completed fixture replay and rollback.")
+    payload = {**status, "source": "recorded_demo", "recorded_run": result}
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, required=True)
@@ -131,8 +141,10 @@ def main():
     gate = actions.add_parser("evaluate")
     gate.add_argument("model_id")
     gate.add_argument("plan", type=Path)
-    for name in ("status", "rollback", "demo"):
+    for name in ("status", "rollback"):
         actions.add_parser(name)
+    recorded = actions.add_parser("demo")
+    recorded.add_argument("--snapshot", type=Path, help="Write the recorded run for the hosted view.")
 
     args = parser.parse_args()
     store = Store(args.bundle)
@@ -166,6 +178,8 @@ def main():
             if db.exists():
                 raise ValueError("Use a fresh demo database. Existing ledgers preserve their run history.")
             result = demo(db, store)
+            if args.snapshot:
+                write_demo_snapshot(args.snapshot, db, store, result)
         else:
             result = monitoring(db, contract)
     except (ValueError, KeyError) as exc:

@@ -67,6 +67,29 @@ def test_ingest_is_atomic_and_preserves_true_zeros(tmp_path, store):
         ingest(db, contract, "too-late-to-backdate", [dict(row, event_time=(origin-2*STEP).isoformat())])
 
 
+def test_hosted_replay_serves_recorded_evidence_without_a_writable_ledger(monkeypatch, tmp_path):
+    from app import app as hosted_app
+
+    ledger = tmp_path / "unused.sqlite"
+    monkeypatch.setenv("URBANFLOW_REPLAY_DB", str(ledger))
+    with TestClient(hosted_app) as client:
+        report = client.get("/api/operations")
+        assert report.status_code == 200
+        body = report.json()
+        assert body["source"] == "recorded_demo"
+        assert body["scope"] == "fixture"
+        assert body["registry"]["active"] == BASELINE
+        assert body["registry"]["last_decision"]["action"] == "rollback"
+        recording = body["recorded_run"]
+        assert recording["decisions"]["fixture_bad"]["action"] == "rejected"
+        assert recording["decisions"]["fixture_calibrated"]["action"] == "promoted"
+        assert recording["delayed"]["missingness"]["missing"] == 1
+        write = client.post("/api/operations/forecasts", json={"forecast_id": "new", "origin": DEMO_ORIGIN})
+        assert write.status_code == 405
+        assert client.get("/api/model/info").json()["candidate_id"] == BASELINE
+    assert not ledger.exists()
+
+
 def test_direct_artifact_online_parity_rejection_and_rollback(tmp_path, monkeypatch, store):
     db = tmp_path/"fixture.sqlite"
     contract = store.release_contract
