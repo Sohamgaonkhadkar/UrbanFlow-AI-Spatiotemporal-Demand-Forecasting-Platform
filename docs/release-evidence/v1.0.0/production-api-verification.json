@@ -1,0 +1,129 @@
+{
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "mode": "historical",
+    "candidate_id": "v4_calendar_feedback"
+  },
+  "frontend": {
+    "status": 200,
+    "bytes": 3758114,
+    "sha256": "f961f9aa2d2c30148c135880d84c8ae13d5682b092781cc8ea8bea466ee3c691"
+  },
+  "coverage": {
+    "mode": "historical",
+    "timezone": "America/New_York",
+    "step_minutes": 15,
+    "region_count": 30,
+    "observed_start": "2016-01-01T00:00:00-05:00",
+    "observed_end": "2016-06-30T23:45:00-04:00",
+    "origin_min": "2016-05-31T22:00:00-04:00",
+    "origin_max": "2016-07-01T00:00:00-04:00",
+    "full_12h_actuals_origin_max": "2016-06-30T12:00:00-04:00",
+    "default_origin": "2016-06-15T23:00:00-04:00",
+    "training_cutoff": "2016-05-31T22:00:00-04:00",
+    "history_steps": 1536,
+    "max_horizon": 48,
+    "retained_trip_count": 66874467,
+    "observed_rows": 524040,
+    "weather_used": false,
+    "weather_available": true,
+    "model_variants": [
+      "baseline",
+      "weather"
+    ],
+    "default_variant": "baseline",
+    "prediction_intervals_available": false
+  },
+  "regions": {
+    "count": 30,
+    "selected_label": "JFK Airport"
+  },
+  "historical_benchmark": {
+    "period": "June 2016",
+    "origins": 55,
+    "points": 79200,
+    "cumulative_12h": {
+      "WAPE": 11.608563773364295,
+      "MAE": 14.559470944647742,
+      "RMSE": 23.945833189543997,
+      "R2": 0.9604887696484516,
+      "bias": 3.2191009528501118,
+      "bias_pct": 2.5666549867181603
+    },
+    "WAPE_95CI": [
+      10.755555804749884,
+      12.532959471691644
+    ],
+    "first_step_WAPE": 9.750698279487173
+  },
+  "operations": {
+    "source": "recorded_demo",
+    "matches_committed_fixture": true,
+    "evidence": "synthetic_fixture",
+    "decision_order": [
+      "rejected",
+      "promoted",
+      "rollback"
+    ],
+    "active": "v4_calendar_feedback",
+    "active_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+    "timeline_event_count": 11
+  },
+  "historical_forecast": {
+    "origin": "2016-06-15T12:00:00-04:00",
+    "regions": 30,
+    "steps": 48,
+    "exact_local_parity_predictions": 1440,
+    "matched_single_regions": [
+      0,
+      3,
+      7,
+      15,
+      29
+    ],
+    "example_region_7_first_four": [
+      {
+        "datetime": "2016-06-15T12:00:00-04:00",
+        "prediction": 238.28
+      },
+      {
+        "datetime": "2016-06-15T12:15:00-04:00",
+        "prediction": 229.93
+      },
+      {
+        "datetime": "2016-06-15T12:30:00-04:00",
+        "prediction": 224.95
+      },
+      {
+        "datetime": "2016-06-15T12:45:00-04:00",
+        "prediction": 221.57
+      }
+    ],
+    "provenance": {
+      "model_id": "v4_calendar_feedback",
+      "artifact_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+      "feature_schema_sha256": "ae442d4b821c682039053dd16d3ca130ef351aea189337484b6da86cbf690943",
+      "observation_panel_sha256": "6086fe6369d5149edb7cfbc9afbe634e5197c9e78c6d07723e04121abb341434",
+      "geography_sha256": "863eb156b6354058ad0cc7c066c7b59c628d5da7fc705780b760ef0322e5647c",
+      "training_cutoff": "2016-05-31T22:00:00-04:00",
+      "weather_sha256": null
+    }
+  },
+  "experimental_forecast": {
+    "model_id": "weather_calendar_feedback_v1",
+    "weather_used": true,
+    "steps": 4,
+    "artifact_sha256": "d2f388323ba0251e02ab1094396255dbe82914f7c375522f65421d4e66bf106f"
+  },
+  "write_protection": {
+    "/predict": 405,
+    "/predict/batch": 405,
+    "/operations/forecasts": 405
+  },
+  "checked_at_utc": "2026-12-07T15:39:07.104496+00:00",
+  "url": "https://urbanflow-ai-rose.vercel.app",
+  "deployment_id": "dpl_8cH3sY2KGGGnaZju7zoMsYLcY3oN",
+  "app_revision": "fd3adf20bdf75ab46648d9a16fd9f9cb0336b712",
+  "result": "passed"
+}

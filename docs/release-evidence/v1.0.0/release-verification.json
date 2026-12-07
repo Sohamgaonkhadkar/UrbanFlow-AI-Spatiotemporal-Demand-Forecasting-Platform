@@ -1,0 +1,106 @@
+{
+  "checked_at_utc": "2026-12-07T15:41:14.066129+00:00",
+  "release_version": "v1.0.0",
+  "serving_main": "fd3adf20bdf75ab46648d9a16fd9f9cb0336b712",
+  "research_main": "31ca9287165cedabb7f245827588fb01e913fc91",
+  "annotated_tags_match_main": true,
+  "history_preserved_with_two_parent_merges": true,
+  "clean_checkouts": true,
+  "deployed_inputs_verified_against_public_git_sha256": 101,
+  "production": {
+    "url": "https://urbanflow-ai-rose.vercel.app",
+    "deployment_id": "dpl_8cH3sY2KGGGnaZju7zoMsYLcY3oN",
+    "ready_state": "READY",
+    "api_result": "passed",
+    "desktop_result": "passed",
+    "mobile_result": "passed",
+    "champion": "v4_calendar_feedback",
+    "champion_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4"
+  },
+  "rollback": {
+    "previous_deployment_id": "dpl_6dKqz54x3rU7yD5nuso7Se5tfUdd",
+    "ready_state_after_cutover": "READY",
+    "previous_deployment_health_http_status_after_cutover": 200,
+    "previous_deployment_retained": true,
+    "production_rollback_executed": false,
+    "dashboard": "https://vercel.com/gaonkhadkarsoham2006-5043/urbanflow-ai/dpl_6dKqz54x3rU7yD5nuso7Se5tfUdd"
+  },
+  "regression": [
+    {
+      "repository": "serving",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python -m pytest -q backend/tests",
+      "passed": 32
+    },
+    {
+      "repository": "research",
+      "command": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python -m pytest -q",
+      "passed": 120
+    },
+    {
+      "repository": "serving/frontend",
+      "command": "npm run typecheck && npm run build",
+      "result": "passed"
+    },
+    {
+      "repository": "serving/frontend",
+      "command": "npm run test:e2e",
+      "configuration": "Local FastAPI and replay ledger, system Chromium, system TLS for Esri tiles",
+      "passed": 42
+    }
+  ],
+  "secrets": {
+    "scanner": "Gitleaks 8.30.1",
+    "scan_targets": [
+      "Git history",
+      "tracked text files",
+      "release diffs"
+    ],
+    "credentials_found": 0,
+    "verified_false_positives": 12,
+    "false_positive_kind": "SHA-256 provenance checksums"
+  },
+  "documentation": {
+    "markdown_files": 33,
+    "reference_count": 280,
+    "external_targets_verified": 32,
+    "local_paths_anchors_and_repositories_verified": true
+  },
+  "screenshots": [
+    {
+      "file": "production-forecast-desktop.png",
+      "sha256": "e04fdae9e30f1b71b82cce718ea41751982279ec211ae950a90699fcb2f0306c"
+    },
+    {
+      "file": "production-forecast-mobile.png",
+      "sha256": "52eb9b1333a62811b3837ed14af0731c9ef5fc7db3964e3ac3fef30cacf3facc"
+    },
+    {
+      "file": "production-model-intelligence-desktop.png",
+      "sha256": "adf74014754eaa852c0b24bfe40493fd8a85ebb0b4678c133d6385d0b07eceed"
+    },
+    {
+      "file": "production-model-intelligence-mobile.png",
+      "sha256": "807a6464bfae52b2ce4d518576dc0c27270b77d85421126df0988ebd19fa0fb8"
+    },
+    {
+      "file": "production-regions-desktop.png",
+      "sha256": "0e77f83d1c9d562961d5e1f02535b1dcc1d5ea6a93047fd368dc0cbe200f962e"
+    },
+    {
+      "file": "production-regions-mobile.png",
+      "sha256": "b0cce72791e834f895383216ee726313b001997d14b1978af77fba3b29c2a39a"
+    },
+    {
+      "file": "production-synthetic-evaluation.png",
+      "sha256": "a718371cc2f5454510131d9174f7f70f9981e17edc8a79f84b871ca671add9b3"
+    },
+    {
+      "file": "production-workflow-desktop.png",
+      "sha256": "c0191647cef84646c6646bd1a129c3520a7c4ded65d02c018e6050a2f5e89ab8"
+    },
+    {
+      "file": "production-workflow-mobile.png",
+      "sha256": "d5871c5136c4d7c252faac97cd15f5a70c67297f83deacefb3d507f572ebd342"
+    }
+  ]
+}

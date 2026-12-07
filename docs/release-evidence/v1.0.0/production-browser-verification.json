@@ -1,0 +1,66 @@
+{
+  "url": "https://urbanflow-ai-rose.vercel.app",
+  "checked_at_utc": "2026-12-07T15:40:26.033Z",
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 1050
+    },
+    "routes": [
+      "home",
+      "overview",
+      "forecast",
+      "explorer",
+      "insights",
+      "model"
+    ],
+    "workflow_stages": 9,
+    "graphics": "Esri tiles loaded, JFK Airport drill-down and all 30 forecasts",
+    "forecast_steps": 48,
+    "api_paths": [
+      "/api/activity",
+      "/api/coverage",
+      "/api/model/info",
+      "/api/model/metrics",
+      "/api/operations",
+      "/api/predict",
+      "/api/regions"
+    ],
+    "runtime_errors": 0,
+    "synthetic_distinction": true,
+    "experimental_distinction": true,
+    "reduced_motion": true,
+    "result": "passed"
+  },
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "routes": [
+      "home",
+      "overview",
+      "forecast",
+      "explorer",
+      "insights",
+      "model"
+    ],
+    "workflow_stages": 9,
+    "graphics": "Esri tiles loaded, JFK Airport drill-down and all 30 forecasts",
+    "forecast_steps": 48,
+    "api_paths": [
+      "/api/activity",
+      "/api/coverage",
+      "/api/model/info",
+      "/api/model/metrics",
+      "/api/operations",
+      "/api/predict",
+      "/api/regions"
+    ],
+    "runtime_errors": 0,
+    "synthetic_distinction": true,
+    "experimental_distinction": true,
+    "reduced_motion": false,
+    "result": "passed"
+  }
+}
