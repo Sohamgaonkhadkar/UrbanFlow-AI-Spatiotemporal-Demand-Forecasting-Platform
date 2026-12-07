@@ -3,6 +3,7 @@ import { Activity, ArrowRight, Check, Clock3, Database, GitPullRequest, History,
 
 import { api, modelMetrics, nyShort } from "@/lib/data";
 import { control, EvaluationPanel, RegionalPanel } from "./operations/EvaluationPanel";
+import LifecycleWorkflow from "./operations/LifecycleWorkflow";
 import { modelLabel, percent, type Decision, type Operations, type ReplayEvent } from "./operations/types";
 
 const tabs = [
@@ -39,7 +40,7 @@ function HistoricalOverview() {
         {measures.map(([label, value]) => (
           <div key={label} className="border-l border-volt/35 pl-3 sm:pl-5">
             <dt className="min-h-10 text-sm/5 text-chalk/85 min-[480px]:min-h-0">{label}</dt>
-            <dd className="mono-num mt-2 text-2xl font-semibold leading-none text-chalk sm:text-4xl"><span>{value.toFixed(2)}</span><span className="ml-0.5 text-base text-volt sm:text-xl">%</span></dd>
+            <dd className="mono-num mt-2 text-xl font-semibold leading-none text-chalk sm:text-3xl"><span>{value.toFixed(4)}</span><span className="ml-0.5 text-base text-volt sm:text-xl">%</span></dd>
           </div>
         ))}
       </dl>
@@ -233,16 +234,22 @@ export default function ModelOperations() {
   const empty = error.includes("ledger is not configured");
 
   return (
-    <section className="mb-8 border-y border-white/12 bg-obsidian" aria-labelledby="operations-title">
+    <section id="model-operations" className="mb-8 scroll-mt-36 border-y border-white/12 bg-obsidian" aria-labelledby="operations-title">
       <div className="relative flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 xl:px-8">
         <div className="absolute inset-y-5 left-0 w-[2px] bg-signal" aria-hidden="true" />
         <h2 id="operations-title" className="display text-[clamp(1.75rem,8vw,2.25rem)] leading-tight sm:text-5xl">Model <span className="accent">Operations</span></h2>
         {report && !recorded && <button className={control} type="button" onClick={() => setRevision(value => value + 1)}>Refresh replay status</button>}
       </div>
       <HistoricalOverview />
-      <nav aria-label="Model operations views" className="grid grid-cols-4 border-b border-white/10 px-4 sm:flex sm:gap-6 sm:px-6 xl:px-8">
+      {report && !error && <LifecycleWorkflow report={report} open={view => {
+        setTab(view);
+        if (view === "evaluation") setShowRelease(true);
+        document.getElementById(`operations-view-${view}`)?.focus({ preventScroll: true });
+        document.getElementById("operations-views")?.scrollIntoView();
+      }} />}
+      <nav id="operations-views" aria-label="Model operations views" className="grid scroll-mt-36 grid-cols-4 border-b border-white/10 px-4 sm:flex sm:gap-6 sm:px-6 xl:px-8">
         {tabs.map(([key, label, Icon]) => (
-          <button key={key} type="button" aria-pressed={key === tab}
+          <button id={`operations-view-${key}`} key={key} type="button" aria-pressed={key === tab}
             className="flex min-h-12 items-center justify-center gap-2 border-b-2 border-transparent px-1 text-sm text-chalk/75 transition-colors hover:text-chalk aria-pressed:border-signal aria-pressed:text-chalk sm:px-2"
             onClick={() => { setTab(key); if (key === "evaluation") setShowRelease(false); }}>
             <Icon size={15} aria-hidden="true" className="hidden text-signal-lt sm:block" />{label}

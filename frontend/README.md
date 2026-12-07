@@ -4,7 +4,7 @@ UrbanFlow is a cinematic React application with five connected pages for NYC Yel
 
 ## Model Operations
 
-The Model Intelligence page opens on the June 2016 v4 benchmark from `GET /api/model/metrics`. The historical chart remains available without a replay ledger. Replay, regional comparisons and version provenance use `GET /api/operations`. The Vercel preview reads a checked-in recording and labels simulated release decisions. The forecast pipeline shows frozen regional assignment, ordered causal features, recursive inference and local registry-backed issuance. [Desktop](../docs/screenshots/model-operations-desktop.png) · [Mobile](../docs/screenshots/model-operations-mobile.png) · [Forecast pipeline](../docs/screenshots/model-operations-pipeline.png) · [Serving runbook](../docs/LOCAL_LIFECYCLE.md)
+Model Intelligence presents the animated forecast pipeline and June 2016 v4 benchmark from `GET /api/model/metrics`. Its nine-stage lifecycle workflow links recorded evidence to the timeline, paired evaluation, region views and version history. The historical chart remains available without a replay ledger. Replay, regional comparisons and version provenance use `GET /api/operations`. The Vercel preview reads a checked-in recording and labels simulated release decisions. The forecast pipeline shows frozen regional assignment, ordered causal features, recursive inference and local registry-backed issuance. [Desktop](../docs/screenshots/model-operations-desktop.png) · [Mobile](../docs/screenshots/model-operations-mobile.png) · [Forecast pipeline](../docs/screenshots/model-operations-pipeline.png) · [Lifecycle workflow](../docs/screenshots/model-lifecycle-workflow.png) · [Serving runbook](../docs/LOCAL_LIFECYCLE.md)
 
 ## Run locally
 

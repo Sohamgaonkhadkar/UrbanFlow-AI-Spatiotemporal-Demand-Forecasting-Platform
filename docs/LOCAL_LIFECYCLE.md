@@ -47,7 +47,7 @@ URBANFLOW_REPLAY_DB="$PWD/.local-replay/demo.sqlite" \
 npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open [Model Intelligence](http://127.0.0.1:5173/#/model). **Model Operations** opens on the frozen June benchmark from `/model/metrics`, even when a replay ledger is unavailable. Evaluation toggles cumulative and individual-step WAPE. **Synthetic release demo** opens the fixture comparisons. Replay links directly to a decision, Regions opens one of the same 30 regions in City Explorer, and Versions exposes checksums and recorded route calls. Refresh after changing the ledger. Set `URBANFLOW_DEV_API_TARGET=http://127.0.0.1:PORT` if FastAPI uses a different port.
+Open [Model Intelligence](http://127.0.0.1:5173/#/model). **Model Intelligence** reads the frozen June benchmark from `/model/metrics`, even when a replay ledger is unavailable. Under **Model Operations**, select a lifecycle stage to inspect evidence and open the relevant timeline, evaluation or versions view. Evaluation toggles cumulative and individual-step WAPE. **Synthetic release demo** opens the fixture comparisons. Replay links directly to a decision, Regions opens one of the same 30 regions in City Explorer, and Versions exposes checksums and recorded route calls. Refresh after changing the ledger. Set `URBANFLOW_DEV_API_TARGET=http://127.0.0.1:PORT` if FastAPI uses a different port.
 
 ```sh
 curl -fsS http://127.0.0.1:8000/operations

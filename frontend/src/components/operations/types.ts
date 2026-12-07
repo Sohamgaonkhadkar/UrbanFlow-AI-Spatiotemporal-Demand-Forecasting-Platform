@@ -74,10 +74,14 @@ export interface Operations {
   as_of: string | null;
   scope: "fixture" | "historical";
   source?: "recorded_demo";
-  recorded_run?: {http_verification?: {calls: {
-    forecast_id: string; status: number; model_id?: string; artifact_sha256?: string;
-    predictions_sha256?: string; detail?: string;
-  }[]}};
+  recorded_run?: {
+    staged_bins?: number;
+    delayed?: { forecast_blocked?: string };
+    http_verification?: {calls: {
+      forecast_id: string; status: number; model_id?: string; artifact_sha256?: string;
+      predictions_sha256?: string; detail?: string;
+    }[]};
+  };
   timeline?: ReplayEvent[];
   benchmark?: Benchmark;
   freshness: { warning: boolean; recent_overdue_bins: number } | null;
@@ -85,6 +89,7 @@ export interface Operations {
   feature_shift: { relative_l1: number | null; warning: boolean } | null;
   observed_error: { label_fraction: number } | null;
   latest_completed_error: { metrics: Score } | null;
+  retraining_signal?: { triggered: boolean; reason: string } | null;
   registry: {
     active: string;
     active_sha256: string;

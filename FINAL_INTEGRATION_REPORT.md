@@ -105,7 +105,7 @@ The supplied assets, CSS and decorative grid source have matching hashes. The or
 - Demand Insights: two genuine regional trajectories at the same origin/horizon and derived summaries from real observations/predictions.
 - Model Intelligence: backend evaluation metrics and fitted schema metadata; unavailable whole-model attribution, prediction intervals, weather and operational alerts are identified honestly.
 
-Review `docs/visual-comparison.png`, `docs/visual-baseline/`, `docs/screenshots/`, `docs/template-design-manifest.json`, `docs/runtime-source-parity.json`, and the professional README in the deployment repository.
+Review the [current application captures](docs/screenshots/), [design provenance manifest](docs/template-design-manifest.json) and [runtime source parity](docs/runtime-source-parity.json).
 
 ## Validation actually executed
 

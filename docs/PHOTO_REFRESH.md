@@ -6,7 +6,7 @@ All five recovered SHA-256 hashes match the intended image hashes in the supplie
 
 The photographs now live in `frontend/src/assets` and are imported with `?inline`; matching `public/images` copies retain existing direct URLs. The rebuilt single-file production HTML was checked to contain every exact JPEG. No remote photo host is required at application runtime.
 
-The only application source change is the five image import paths in `Homepage.tsx`. Existing styles, layout, animations, forecasting logic, genuine historical data, model artifact and backend remain unchanged. The v4 model still has SHA-256 `7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4`. Original design manifests/screenshots remain historical evidence of the initial integration, before this explicitly requested image refresh.
+The only application source change is the five image import paths in `Homepage.tsx`. Existing styles, layout, animations, forecasting logic, genuine historical data, model artifact and backend remain unchanged. The v4 model still has SHA-256 `7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4`. The design manifest records the initial asset checksums.
 
 Validation:
 

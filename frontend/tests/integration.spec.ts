@@ -18,7 +18,7 @@ test('all six pages render real data without runtime errors or horizontal overfl
    await expect(page.getByRole('alert')).toHaveCount(0);
    await page.waitForTimeout(route==='explorer'?4000:1100);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(2);
-   await page.screenshot({path:`../docs/screenshots/${route}.png`,fullPage:true,animations:'disabled'});
+   await page.screenshot({path:`test-results/screenshots/${route}.png`,fullPage:true,animations:'disabled'});
  }
 });
 
@@ -72,9 +72,11 @@ test('map contains all verified centroids; search, selection, zoom and forecast 
 
 test('model page shows backend metrics and excluded capabilities honestly',async({page})=>{
  await open(page,'model');
- await expect(page.getByText('11.61',{exact:true})).toBeVisible();
- await expect(page.getByText('14.56',{exact:true})).toBeVisible();
- await expect(page.getByText('Context only / not a v4 input',{exact:true})).toBeVisible();
+ const rail=page.getByRole('complementary',{name:'June 2016 · Frozen v4'});
+ for(const value of ['11.6086','14.5595','23.9458','0.960489','9.7507%','13.5862%','+2.5667%']){
+   await expect(rail.getByText(value,{exact:true})).toBeVisible();
+ }
+ await expect(page.getByText('Context only. Frozen v4 uses demand and time features.',{exact:true})).toBeVisible();
  await expect(page.locator('body')).not.toContainText('9.41');
 });
 
@@ -99,6 +101,6 @@ test('mobile navigation, pages, and cinematic imagery remain visible',async({pag
  for(const route of ['home','overview','forecast','explorer','insights','model']){
    await open(page,route);if(route==='home')await expect(page.getByText('INITIALIZING URBAN INTELLIGENCE')).toBeHidden();await page.waitForTimeout(route==='explorer'?4000:1200);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBeLessThanOrEqual(2);
-   await page.screenshot({path:`../docs/screenshots/${route}-mobile.png`,fullPage:true,animations:'disabled'});
+   await page.screenshot({path:`test-results/screenshots/${route}-mobile.png`,fullPage:true,animations:'disabled'});
  }
 });

@@ -12,7 +12,7 @@ test("Model Operations connects replay, evaluation and existing region views", a
   await expect(operations).toBeVisible();
   const benchmark = operations.getByRole("region",{name:"June 2016 · Frozen v4"});
   await expect(benchmark).toContainText("79,200");
-  await expect(benchmark).toContainText("11.61%");
+  await expect(benchmark).toContainText("11.6086%");
   await expect(operations.getByRole("button",{name:"Evaluation",exact:true})).toHaveAttribute("aria-pressed","true");
   await expect(operations.getByRole("heading",{name:"Forecast error by horizon"})).toBeVisible();
   await expect(operations.getByRole("heading",{name:"Paired release decision"})).toHaveCount(0);
@@ -56,10 +56,37 @@ test("historical evidence and the forecast pipeline remain readable on mobile wi
   const pipeline = page.getByRole("region", { name: "Forecast pipeline" });
   await expect(pipeline.getByRole("list", { name: "Forecast pipeline stages" }).getByRole("heading")).toHaveText([
     "Retained Yellow Taxi trips", "Frozen spatial assignment", "15-minute regional counts",
-    "46 Fitted Features", "Joint recursive inference",
+    "Availability validation", "46 Fitted Features", "XGBoost + calendar", "Joint recursive inference",
+    "FastAPI", "UrbanFlow frontend",
   ]);
   await expect(pipeline.getByText(/nearest of 30 fixed K-means centers/)).toBeVisible();
   await expect(pipeline.getByRole("heading", { name: "Local registry-backed replay" })).toBeVisible();
-  await expect(pipeline.getByText(/resolve the active registry artifact/)).toBeVisible();
+  await expect(pipeline.getByText(/resolve the active registry artifact/i)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test("life cycle stages expose recorded evidence and preserve reduced motion on mobile", async ({ page }) => {
+  const report = JSON.parse(readFileSync("../backend/data/replay_demo.json", "utf8"));
+  await page.setViewportSize({ width: 360, height: 850 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/api/operations", route => route.fulfill({ json: report }));
+  await page.goto("/#/model");
+  await page.getByRole("button", { name: "Model Operations", exact: true }).click();
+  const workflow = page.getByRole("region", { name: "ML lifecycle workflow" });
+  const evidence = workflow.getByRole("region", { name: "Lifecycle stage evidence" });
+  const steps = workflow.getByRole("list", { name: "Lifecycle stages" });
+  await expect(steps.getByRole("button")).toHaveCount(9);
+  await expect(evidence).toContainText("1,584");
+  await steps.getByRole("button", { name: "Availability validation" }).click();
+  await expect(evidence).toContainText("1535/1536 sealed bins");
+  await steps.getByRole("button", { name: "Candidate training" }).click();
+  await expect(evidence).toContainText(report.registry.candidates.at(-1).run_id);
+  await steps.getByRole("button", { name: "Model decisions" }).click();
+  await expect(evidence).toContainText("rejected → promoted → rollback");
+  await steps.getByRole("button", { name: "Paired evaluation" }).click();
+  await expect(evidence).toContainText("Synthetic release demo");
+  await evidence.getByRole("button", { name: "Open Paired evaluation" }).click();
+  await expect(page.getByRole("heading", { name: "Paired release decision" })).toBeVisible();
+  expect(await workflow.locator(".intel-stage-item").first().evaluate(el => getComputedStyle(el, "::before").animationName)).toBe("none");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });

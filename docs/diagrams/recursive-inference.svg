@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="urbanflow-serving-recursive-inference" width="325" class="flowchart" viewBox="0 0 324.046875 411.20001220703125" role="graphics-document document" aria-roledescription="flowchart-v2" aria-labelledby="chart-title-urbanflow-serving-recursive-inference" height="412" font-family="Arial, sans-serif">
+<title id="chart-title-urbanflow-serving-recursive-inference">Recursive multi-step forecasting</title>
+<style>#urbanflow-serving-recursive-inference{font-family:Arial,sans-serif;font-size:16px;fill:#162d46;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#urbanflow-serving-recursive-inference .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#urbanflow-serving-recursive-inference .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#urbanflow-serving-recursive-inference .error-icon{fill:hsl(35.2941176471, 100%, 100%);}#urbanflow-serving-recursive-inference .error-text{fill:#000000;stroke:#000000;}#urbanflow-serving-recursive-inference .edge-thickness-normal{stroke-width:1px;}#urbanflow-serving-recursive-inference .edge-thickness-thick{stroke-width:3.5px;}#urbanflow-serving-recursive-inference .edge-pattern-solid{stroke-dasharray:0;}#urbanflow-serving-recursive-inference .edge-thickness-invisible{stroke-width:0;fill:none;}#urbanflow-serving-recursive-inference .edge-pattern-dashed{stroke-dasharray:3;}#urbanflow-serving-recursive-inference .edge-pattern-dotted{stroke-dasharray:2;}#urbanflow-serving-recursive-inference .marker{fill:#527da7;stroke:#527da7;}#urbanflow-serving-recursive-inference .marker.cross{stroke:#527da7;}#urbanflow-serving-recursive-inference svg{font-family:Arial,sans-serif;font-size:16px;}#urbanflow-serving-recursive-inference p{margin:0;}#urbanflow-serving-recursive-inference .label{font-family:Arial,sans-serif;color:#162d46;}#urbanflow-serving-recursive-inference .cluster-label text{fill:#000000;}#urbanflow-serving-recursive-inference .cluster-label span{color:#000000;}#urbanflow-serving-recursive-inference .cluster-label span p{background-color:transparent;}#urbanflow-serving-recursive-inference .label text,#urbanflow-serving-recursive-inference span{fill:#162d46;color:#162d46;}#urbanflow-serving-recursive-inference .node rect,#urbanflow-serving-recursive-inference .node circle,#urbanflow-serving-recursive-inference .node ellipse,#urbanflow-serving-recursive-inference .node polygon,#urbanflow-serving-recursive-inference .node path{fill:#eef5ff;stroke:#5278a1;stroke-width:1px;}#urbanflow-serving-recursive-inference .rough-node .label text,#urbanflow-serving-recursive-inference .node .label text,#urbanflow-serving-recursive-inference .image-shape .label,#urbanflow-serving-recursive-inference .icon-shape .label{text-anchor:middle;}#urbanflow-serving-recursive-inference .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#urbanflow-serving-recursive-inference .rough-node .label,#urbanflow-serving-recursive-inference .node .label,#urbanflow-serving-recursive-inference .image-shape .label,#urbanflow-serving-recursive-inference .icon-shape .label{text-align:center;}#urbanflow-serving-recursive-inference .node.clickable{cursor:pointer;}#urbanflow-serving-recursive-inference .root .anchor path{fill:#527da7!important;stroke-width:0;stroke:#527da7;}#urbanflow-serving-recursive-inference .arrowheadPath{fill:#0b0b0b;}#urbanflow-serving-recursive-inference .edgePath .path{stroke:#527da7;stroke-width:2.0px;}#urbanflow-serving-recursive-inference .flowchart-link{stroke:#527da7;fill:none;}#urbanflow-serving-recursive-inference .edgeLabel{background-color:#f3f8ff;text-align:center;}#urbanflow-serving-recursive-inference .edgeLabel p{background-color:#f3f8ff;}#urbanflow-serving-recursive-inference .edgeLabel rect{opacity:0.5;background-color:#f3f8ff;fill:#f3f8ff;}#urbanflow-serving-recursive-inference .labelBkg{background-color:rgba(243, 248, 255, 0.5);}#urbanflow-serving-recursive-inference .cluster rect{fill:hsl(35.2941176471, 100%, 100%);stroke:hsl(35.2941176471, 60%, 90%);stroke-width:1px;}#urbanflow-serving-recursive-inference .cluster text{fill:#000000;}#urbanflow-serving-recursive-inference .cluster span{color:#000000;}#urbanflow-serving-recursive-inference div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(35.2941176471, 100%, 100%);border:1px solid hsl(35.2941176471, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#urbanflow-serving-recursive-inference .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#162d46;}#urbanflow-serving-recursive-inference rect.text{fill:none;stroke-width:0;}#urbanflow-serving-recursive-inference .icon-shape,#urbanflow-serving-recursive-inference .image-shape{background-color:#f3f8ff;text-align:center;}#urbanflow-serving-recursive-inference .icon-shape p,#urbanflow-serving-recursive-inference .image-shape p{background-color:#f3f8ff;padding:2px;}#urbanflow-serving-recursive-inference .icon-shape rect,#urbanflow-serving-recursive-inference .image-shape rect{opacity:0.5;background-color:#f3f8ff;fill:#f3f8ff;}#urbanflow-serving-recursive-inference .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#urbanflow-serving-recursive-inference .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#urbanflow-serving-recursive-inference .edgeLabel rect{opacity:1!important;}#urbanflow-serving-recursive-inference :root{--mermaid-font-family:Arial,sans-serif;}</style>
+<g>
+<marker id="urbanflow-serving-recursive-inference_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-recursive-inference_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-recursive-inference_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-recursive-inference_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-recursive-inference_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-recursive-inference_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/>
+</marker>
+<g class="root">
+<g class="clusters"/>
+<g class="edgePaths">
+<path d="M190.84,55L190.84,68L190.84,77" id="L_History_Features_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_History_Features_0" data-points="W3sieCI6MTkwLjgzOTg0Mzc1LCJ5Ijo1NX0seyJ4IjoxOTAuODM5ODQzNzUsInkiOjY4fSx7IngiOjE5MC44Mzk4NDM3NSwieSI6ODF9XQ==" marker-end="url(#urbanflow-serving-recursive-inference_flowchart-v2-pointEnd)"/>
+<path d="M137.716,128L108.328,141L108.328,150" id="L_Features_Model_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Features_Model_0" data-points="W3sieCI6MTM3LjcxNTg2MDQ0NTIwNTQ2LCJ5IjoxMjh9LHsieCI6MTA4LjMyODEyNSwieSI6MTQxfSx7IngiOjEwOC4zMjgxMjUsInkiOjE1NH1d" marker-end="url(#urbanflow-serving-recursive-inference_flowchart-v2-pointEnd)"/>
+<path d="M108.328,218.6L108.328,231.6L128.501,242.675" id="L_Model_Append_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Model_Append_0" data-points="W3sieCI6MTA4LjMyODEyNSwieSI6MjE4LjU5OTk5ODQ3NDEyMTF9LHsieCI6MTA4LjMyODEyNSwieSI6MjMxLjU5OTk5ODQ3NDEyMTF9LHsieCI6MTMyLjAwNjk4NTA4NDIyODE4LCJ5IjoyNDQuNTk5OTk4NDc0MTIxMX1d" marker-end="url(#urbanflow-serving-recursive-inference_flowchart-v2-pointEnd)"/>
+<path d="M249.673,244.6L273.352,231.6L273.352,186.3L273.352,141L247.622,129.618" id="L_Append_Features_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Append_Features_0" data-points="W3sieCI6MjQ5LjY3MjcwMjQxNTc3MTgyLCJ5IjoyNDQuNTk5OTk4NDc0MTIxMX0seyJ4IjoyNzMuMzUxNTYyNSwieSI6MjMxLjU5OTk5ODQ3NDEyMTF9LHsieCI6MjczLjM1MTU2MjUsInkiOjE4Ni4yOTk5OTkyMzcwNjA1NX0seyJ4IjoyNzMuMzUxNTYyNSwieSI6MTQxfSx7IngiOjI0My45NjM4MjcwNTQ3OTQ1NCwieSI6MTI4fV0=" marker-end="url(#urbanflow-serving-recursive-inference_flowchart-v2-pointEnd)"/>
+<path d="M190.84,309.2L190.84,332.7L190.84,352.2" id="L_Append_Forecast_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Append_Forecast_0" data-points="W3sieCI6MTkwLjgzOTg0Mzc1LCJ5IjozMDkuMTk5OTk2OTQ4MjQyMn0seyJ4IjoxOTAuODM5ODQzNzUsInkiOjMzMi42OTk5OTY5NDgyNDIyfSx7IngiOjE5MC44Mzk4NDM3NSwieSI6MzU2LjE5OTk5Njk0ODI0MjJ9XQ==" marker-end="url(#urbanflow-serving-recursive-inference_flowchart-v2-pointEnd)"/>
+</g>
+<g class="edgeLabels">
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_History_Features_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Features_Model_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Model_Append_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(273.3515625, 186.29999923706055)">
+<g class="label" data-id="L_Append_Features_0" transform="translate(-44.6953125, -10.5)">
+<g>
+<rect class="background" style="" x="-2" y="0" width="89.390625" height="21"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Next</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 15</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> min</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(190.83984375, 332.6999969482422)">
+<g class="label" data-id="L_Append_Forecast_0" transform="translate(-41.140625, -10.5)">
+<g>
+<rect class="background" style="" x="-2" y="0" width="82.28125" height="21"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">1–48</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> steps</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+</g>
+<g class="nodes">
+<g class="node default" id="flowchart-History-0" transform="translate(190.83984375, 31.5)">
+<rect class="basic label-container" style="" x="-82.75390625" y="-23.5" width="165.5078125" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">16-day</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> context</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Features-1" transform="translate(190.83984375, 104.5)">
+<rect class="basic label-container" style="" x="-115.8359375" y="-23.5" width="231.671875" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Ordered</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> causal</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> features</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Model-3" transform="translate(108.328125, 186.29999923706055)">
+<rect class="basic label-container" style="" x="-100.328125" y="-32.29999923706055" width="200.65625" height="64.5999984741211"/>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Blend</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> XGBoost</tspan>
+</tspan>
+<tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">and</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> calendar</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> profile</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Append-5" transform="translate(190.83984375, 276.89999771118164)">
+<rect class="basic label-container" style="" x="-99.3828125" y="-32.29999923706055" width="198.765625" height="64.5999984741211"/>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Append</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> all</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 30</tspan>
+</tspan>
+<tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">regional</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> predictions</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Forecast-9" transform="translate(190.83984375, 379.6999969482422)">
+<rect class="basic label-container" style="" x="-82.0234375" y="-23.5" width="164.046875" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Joint</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> trajectory</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
