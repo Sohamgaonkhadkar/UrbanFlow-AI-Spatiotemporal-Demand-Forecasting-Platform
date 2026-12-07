@@ -6,24 +6,9 @@ UrbanFlow forecasts retained completed NYC Yellow Taxi pickups across 30 fitted 
 
 The offline scaler and 30 MiniBatch K-means centers fix the geography. The input filter checks coordinates, fare, and distance on completed trips. For replay, source logs record arrivals and seals, which determine when each pickup quarter is available.
 
-```mermaid
----
-config:
-  htmlLabels: false
-  flowchart:
-    htmlLabels: false
-    nodeSpacing: 24
-    rankSpacing: 32
-    curve: linear
----
-flowchart TD
-  Trips["Filtered trips"] --> Assign["Assign pickup to<br/>nearest center"]
-  Geography["Frozen scaler<br/>and K-means"] --> Assign
-  Assign --> Count["Count pickups by<br/>region and quarter"]
-  Count --> Panel["Packaged 2016<br/>observation panel"]
-  Count --> Ledger["Source-sealed bins"]
-  Logs["Arrival and<br/>seal logs"] --> Ledger
-```
+![Filtered pickups use the frozen scaler and fixed centers. Regional quarter-hour counts feed the packaged observation panel and sealed replay bins.](diagrams/trip-preparation.svg)
+
+[Mermaid source](diagrams/trip-preparation.mmd)
 
 ## Forecast inference
 
@@ -91,29 +76,16 @@ flowchart TD
   Holdout["Independent<br/>later holdout"] --> Gate
   Gate -->|Pass| Promote["Promote candidate"]
   Gate -->|Fail| Reject["Record rejection"]
-  Promote --> Rollback["Rollback restores<br/>prior artifact"]
+  Promote -->|On rollback| Rollback["Restore prior<br/>artifact"]
 ```
 
 ## Model Operations in the preview
 
 The held-out historical benchmark and the replay recording come from separate endpoints. Replay includes the timeline, a synthetic release comparison, regions, and versions. The hosted API returns the recording in read-only mode.
 
-```mermaid
----
-config:
-  htmlLabels: false
-  flowchart:
-    htmlLabels: false
-    nodeSpacing: 24
-    rankSpacing: 32
-    curve: linear
----
-flowchart TD
-  June["Sealed June 2016<br/>v4 benchmark"] --> Metrics["/api/model/metrics"]
-  Demo["Versioned replay<br/>and synthetic demo"] --> Ops["/api/operations"]
-  Metrics --> Page["Model Operations"]
-  Ops --> Page
-```
+![The Model Operations page reads the sealed June benchmark and the read-only replay recording from separate API routes.](diagrams/model-operations.svg)
+
+[Mermaid source](diagrams/model-operations.mmd)
 
 | Surface | Forecasts and state |
 | --- | --- |
