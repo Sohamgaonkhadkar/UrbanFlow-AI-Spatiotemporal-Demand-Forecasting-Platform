@@ -4,11 +4,11 @@ UrbanFlow is a cinematic React application with five connected pages for NYC Yel
 
 ## Model Operations
 
-The Model Intelligence page loads `GET /api/operations`. The four views show a replay timeline, cumulative and individual-step errors, regional comparison and model provenance. A local server reads a configured SQLite replay ledger. The Vercel preview reads its checked-in recording, with synthetic release evaluations labelled separately from historical evidence. [Desktop](../docs/screenshots/model-operations-desktop.png) · [Mobile](../docs/screenshots/model-operations-mobile.png) · [Serving runbook](../docs/LOCAL_LIFECYCLE.md)
+The Model Intelligence page opens on the June 2016 v4 benchmark from `GET /api/model/metrics`. The historical chart remains available without a replay ledger. Replay, regional comparisons and version provenance use `GET /api/operations`. The Vercel preview reads a checked-in recording and labels simulated release decisions. The forecast pipeline shows frozen regional assignment, ordered causal features, recursive inference and local registry-backed issuance. [Desktop](../docs/screenshots/model-operations-desktop.png) · [Mobile](../docs/screenshots/model-operations-mobile.png) · [Forecast pipeline](../docs/screenshots/model-operations-pipeline.png) · [Serving runbook](../docs/LOCAL_LIFECYCLE.md)
 
 ## Run locally
 
-Start FastAPI on port 8000 using the [serving instructions](../README.md#run-locally), then run:
+Start FastAPI on port 8000 using the [serving instructions](../README.md#run-locally), then run from the `frontend` directory:
 
 ```sh
 npm ci
@@ -26,7 +26,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The tests cover real forecasts, error paths, navigation, responsive layouts, photographs, the cinematic scroll sequence and Esri tiles. The Model Operations test checks a delayed label, both metric definitions, the rejection reason, the active checksum and selection synced into City Explorer. Set `URBANFLOW_TEST_REPLAY_LIVE=1` with the local demo ledger to exercise the live Operations API. The default reads the checked-in hosted API response.
+The tests cover real forecasts, error paths, navigation, responsive layouts, photographs, the cinematic scroll sequence and Esri tiles. The Model Operations tests check that the historical benchmark opens first, a synthetic release comparison is opt-in, and the mobile pipeline remains readable without a ledger. The replay checks cover delayed labels, the rejection reason, the active checksum and selection synced into City Explorer. Set `URBANFLOW_TEST_REPLAY_LIVE=1` with the local demo ledger to exercise the live Operations API. The default reads the checked-in hosted API response.
 
 ## City Explorer basemap
 Esri **World Dark Gray Canvas** raster tiles (no API key needed to view), with

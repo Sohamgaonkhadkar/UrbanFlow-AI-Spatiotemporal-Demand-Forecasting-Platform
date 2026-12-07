@@ -4,7 +4,7 @@ This runbook covers the published `urbanflow-lifecycle` branch in both repositor
 
 ## Setup
 
-Use Python 3.14 and Node 22.12+ or 24. The serving checkout already contains the frozen models and count panel. These examples use POSIX shell and sibling directories named `serving` and `research`. On PowerShell, use the virtual environment's `Scripts\python.exe`, set environment variables with `$env:`, and use `;` as the Python path separator.
+Use Python 3.14, Node 22.12+ or 24, and Bash. The serving checkout includes the frozen models and count panel. Clone the companion research checkout for optional training and raw-trip preparation. On PowerShell, use the virtual environment's `Scripts\python.exe`, set environment variables with `$env:`, and use `;` as the Python path separator.
 
 ```sh
 cd serving
@@ -47,7 +47,7 @@ URBANFLOW_REPLAY_DB="$PWD/.local-replay/demo.sqlite" \
 npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open [Model Intelligence](http://127.0.0.1:5173/#/model) and find **Model Operations**. Replay links directly to release comparisons. Evaluation toggles cumulative and individual-step WAPE. Regions drills into one of the same 30 regions used by City Explorer. Versions exposes model IDs, checksums and recorded route calls. Refresh after changing the ledger. Set `URBANFLOW_DEV_API_TARGET=http://127.0.0.1:PORT` if FastAPI uses a different port.
+Open [Model Intelligence](http://127.0.0.1:5173/#/model). **Model Operations** opens on the frozen June benchmark from `/model/metrics`, even when a replay ledger is unavailable. Evaluation toggles cumulative and individual-step WAPE. **Synthetic release demo** opens the fixture comparisons. Replay links directly to a decision, Regions opens one of the same 30 regions in City Explorer, and Versions exposes checksums and recorded route calls. Refresh after changing the ledger. Set `URBANFLOW_DEV_API_TARGET=http://127.0.0.1:PORT` if FastAPI uses a different port.
 
 ```sh
 curl -fsS http://127.0.0.1:8000/operations
@@ -73,7 +73,7 @@ docker compose run --rm -p 8000:8000 \
 The hosted app reads `backend/data/replay_demo.json` from its function bundle. To regenerate the recording, run a fresh demo and export its results from the serving root.
 
 ```sh
-.venv/bin/python -m operations.cli --db .local-replay/recorded.sqlite \
+PYTHONPATH=backend .venv/bin/python -m operations.cli --db .local-replay/recorded.sqlite \
   demo --verify-api --snapshot backend/data/replay_demo.json
 ```
 
@@ -81,7 +81,7 @@ The hosted endpoint exposes the completed fixture run and its outcome checks. Lo
 
 ## Train a candidate from real replay outcomes
 
-The held-out June archive stays intact. This example creates a separate ledger with three overlapping-history but nonoverlapping-label historical origins, uses their completed outcome labels to train a candidate, and leaves v4 active. The candidate's logged fitting scores describe its training sample.
+Clone the [research lifecycle branch](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/tree/urbanflow-lifecycle) into a sibling directory named `research`. The held-out June archive stays intact. This example creates a separate ledger with three overlapping-history but nonoverlapping-label historical origins, uses their completed outcome labels to train a candidate, and leaves v4 active. The candidate's logged fitting scores describe its training sample.
 
 ```sh
 hist="$PWD/.local-replay/historical.sqlite"
@@ -139,7 +139,8 @@ The companion research fixture has one stable trip ID repeated twice. It was pic
 .venv/bin/python -m pytest -q backend/tests
 npm --prefix frontend run typecheck
 npm --prefix frontend run build
+(cd frontend && npx playwright install chromium)
 URBANFLOW_TEST_REPLAY_LIVE=1 npm --prefix frontend run test:e2e
 ```
 
-Start FastAPI with the demo ledger at the configured development proxy target. The verification run passed 32 backend and 40 Chromium tests, plus frontend type checking and its production build. If a managed proxy requires the system CA for the Esri tile checks, `PLAYWRIGHT_ESRI_SYSTEM_TLS=1` uses system curl for the genuine basemap tiles. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to select a system Chromium. See the research lifecycle report for the 55-origin frozen audit and the full aligned April–May experiment commands.
+Start FastAPI with the demo ledger at the configured development proxy target. The verification run passed 32 backend and 41 Chromium tests, plus frontend type checking and its production build. If a managed proxy requires the system CA for the Esri tile checks, `PLAYWRIGHT_ESRI_SYSTEM_TLS=1` uses system curl for the genuine basemap tiles. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to select a system Chromium. See the research lifecycle report for the 55-origin frozen audit and the full aligned April–May experiment commands.

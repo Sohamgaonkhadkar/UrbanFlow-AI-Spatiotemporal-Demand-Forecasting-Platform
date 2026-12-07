@@ -1,8 +1,8 @@
 {
-  "checked_at_utc": "2026-12-06T19:40:43.212609+00:00",
-  "url": "https://urbanflow-92pkpm2xn-gaonkhadkarsoham2006-5043.vercel.app",
-  "deployment_id": "dpl_G4iccLRdALQdtwXRwcs8zVNESBb5",
-  "app_revision": "e861f74f22ef4a215a47fc555bd6b5e900273528",
+  "checked_at_utc": "2026-12-07T08:11:06.239279+00:00",
+  "url": "https://urbanflow-8w68feuua-gaonkhadkarsoham2006-5043.vercel.app",
+  "deployment_id": "dpl_FKtsjn2xCNDuiqJuWunRJZxxcSYm",
+  "app_revision": "e6c7ceb75649b998f50ccddce2d9cfd8073e0062",
   "target": "preview",
   "health": {
     "status": "ok",
@@ -12,8 +12,14 @@
   },
   "frontend": {
     "status": 200,
-    "bytes": 3738057,
-    "sha256": "9b6e6b066769531deb8a1cd8bff2634d093762cd4f0ae0d6e09c77d1fc4b7c1f"
+    "bytes": 3738902,
+    "sha256": "6b85db8ecf1c0d7ab87a8736cf6ae19942a85afda15fec57618f576c1fd6def6"
+  },
+  "historical_benchmark": {
+    "period": "June 2016",
+    "origins": 55,
+    "points": 79200,
+    "cumulative_WAPE": 11.608563773364295
   },
   "operations": {
     "status": 200,
@@ -66,16 +72,35 @@
       "height": 1080
     },
     "mobile_viewport": {
-      "width": 430,
-      "height": 1250
+      "width": 390,
+      "height": 1080
     },
+    "historical_benchmark_opens_by_default": true,
+    "synthetic_comparison_explicitly_selected": true,
     "rolled_back_state_verified": true,
-    "paired_release_chart_verified": true,
+    "pipeline_checked": true,
     "no_horizontal_overflow": true,
-    "screenshots_sha256": {
-      "model-operations-desktop.png": "0d6bf8e8cb291ba31977197bf1f86c885a5f619efac0cccb1b30708aafcd9345",
-      "model-operations-evaluation.png": "26ff44014ef874534623ef0fb3719e15f9c6bccc43c655e745a25a8d07e6cfe4",
-      "model-operations-mobile.png": "6af5d3c132dda35f4872661e81a15a858b7b361b2024b9e9bb31b6db87704235"
+    "screenshots": {
+      "model-operations-desktop.png": {
+        "sha256": "1a8acd86b587bd76f47963927b77797b313d390ee11e801ecb851c12cc57bbd7",
+        "width": 1440,
+        "height": 1080
+      },
+      "model-operations-evaluation.png": {
+        "sha256": "f70e397b8461f2f4560da4403480f61b77f93c7b3b6a57cd3861b9c0592c58d7",
+        "width": 1440,
+        "height": 1080
+      },
+      "model-operations-mobile.png": {
+        "sha256": "4ea67f4f23036569003a16bcd9ff1ba8fb6a272e3f4308f13f6e144f498252dd",
+        "width": 390,
+        "height": 1080
+      },
+      "model-operations-pipeline.png": {
+        "sha256": "a0bf7078d16e3a194550d8bcb5772e6b0234b5f0fd11286776dcd3c0dbd335cb",
+        "width": 907,
+        "height": 1186
+      }
     }
   },
   "production_alias": {

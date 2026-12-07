@@ -16,11 +16,11 @@ Frozen v4 remains the historical champion. The `urbanflow-lifecycle` branches co
 
 ## Model Operations
 
-Open **Model Intelligence → Model Operations**. Replay shows forecast issuance, label delay, scoring, rejection, promotion and rollback. Evaluation shows cumulative and individual-step WAPE, the paired gain interval and release reasons. Regions drills into one of the same 30 areas in City Explorer. Versions expands artifact checksums and recorded API evidence. The replay panel reports data freshness, missing context, lag-one feature shift and outcome coverage.
+Open **Model Intelligence → Model Operations**. Evaluation opens on the held-out June benchmark from `/api/model/metrics`, with cumulative and individual-step WAPE. Select **Synthetic release demo** for simulated release comparisons, paired gain intervals and decision reasons. Replay shows issuance, a simulated label delay, outcomes and release events. Regions drills into City Explorer, and Versions exposes artifact checksums and API evidence. The forecast pipeline below shows offline-fitted geography, ordered causal features, recursion and registry-backed replay.
 
-![Model Operations desktop, recorded replay after rollback](screenshots/model-operations-desktop.png)
+![Model Operations desktop, opening view of the June 2016 benchmark](screenshots/model-operations-desktop.png)
 
-[Mobile screenshot](screenshots/model-operations-mobile.png) · [Evaluation screenshot](screenshots/model-operations-evaluation.png)
+[Mobile screenshot](screenshots/model-operations-mobile.png) · [Synthetic release screenshot](screenshots/model-operations-evaluation.png) · [Forecast pipeline screenshot](screenshots/model-operations-pipeline.png)
 
 ## Prediction endpoint evidence
 
@@ -39,8 +39,8 @@ The demo restarts the application lifespan at each boundary. A second check stop
 
 ## Verification and deployment
 
-Run the backend and browser suites with the ordinary prediction API and the local demo ledger. The serving backend passed 32 tests, the React app passed type checking and its production build, and Chromium passed 40 browser tests. The desktop and mobile screenshots were captured in Chromium from the authenticated Vercel preview. [Verification commands](LOCAL_LIFECYCLE.md#verification-commands) · [Architecture](ARCHITECTURE.md)
+Run the backend and browser suites with the ordinary prediction API and the local demo ledger. The serving backend passed 32 tests, the React app passed type checking and its production build, and Chromium passed 41 browser tests. All five Mermaid diagrams in the serving and research READMEs and architecture docs rendered in Chromium. The desktop and mobile screenshots were captured in Chromium from the authenticated Vercel preview. [Verification commands](LOCAL_LIFECYCLE.md#verification-commands) · [Architecture](ARCHITECTURE.md)
 
 Vercel Preview serves the checked-in replay recording via `GET /api/operations` and the packaged historical model through `/api/predict` and `/api/predict/batch`. Replay writes require the local ledger. The production alias is reserved for the existing release. [Vercel preview configuration](../README.md#vercel-deployment)
 
-The preview was built from serving app revision `e861f74f22ef4a215a47fc555bd6b5e900273528`. Authenticated checks confirmed that the hosted operations record exactly matches the checked-in recording, the ordinary routes return the same v4 artifact and region predictions, and all three hosted replay issuance routes return HTTP 405. The production alias still resolves to its original deployment. [Open Model Operations](https://urbanflow-92pkpm2xn-gaonkhadkarsoham2006-5043.vercel.app/#/model) · [Vercel deployment](https://vercel.com/gaonkhadkarsoham2006-5043/urbanflow-ai/dpl_G4iccLRdALQdtwXRwcs8zVNESBb5) · [Verification record](lifecycle-preview-verification.json)
+The preview was built from serving app revision `e6c7ceb75649b998f50ccddce2d9cfd8073e0062`. Authenticated checks confirmed the sealed June benchmark, that the hosted operations record exactly matches the checked-in recording, the ordinary routes return the same v4 artifact and region predictions, and all three hosted replay issuance routes return HTTP 405. The production alias still resolves to its original deployment. [Open Model Operations](https://urbanflow-8w68feuua-gaonkhadkarsoham2006-5043.vercel.app/#/model) · [Vercel deployment](https://vercel.com/gaonkhadkarsoham2006-5043/urbanflow-ai/dpl_FKtsjn2xCNDuiqJuWunRJZxxcSYm) · [Verification record](lifecycle-preview-verification.json)

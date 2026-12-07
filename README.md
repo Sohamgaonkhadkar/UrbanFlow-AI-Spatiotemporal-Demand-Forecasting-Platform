@@ -15,13 +15,13 @@ This repository is the serving application. The [research repository](https://gi
 
 **Current production alias** [urbanflow-ai-rose.vercel.app](https://urbanflow-ai-rose.vercel.app) · [API health](https://urbanflow-ai-rose.vercel.app/api/health)
 
-**Lifecycle Vercel preview** [Open Model Operations](https://urbanflow-92pkpm2xn-gaonkhadkarsoham2006-5043.vercel.app/#/model) with Vercel project access. [Preview verification](docs/lifecycle-preview-verification.json)
+**Lifecycle Vercel preview** [Open Model Operations](https://urbanflow-8w68feuua-gaonkhadkarsoham2006-5043.vercel.app/#/model) with Vercel project access. [Preview verification](docs/lifecycle-preview-verification.json)
 
-**Lifecycle branch** `urbanflow-lifecycle` adds **Model Intelligence → Model Operations** with an interactive replay timeline, horizon error, paired release evaluation, regional drill-down and artifact provenance. Local replay uses the ordinary prediction routes and checksummed registry. The Vercel preview shows the recorded run. Frozen v4 remains the historical champion. [Release evidence and deployment](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md) · [Local runbook](docs/LOCAL_LIFECYCLE.md)
+**Lifecycle branch** `urbanflow-lifecycle` opens **Model Intelligence → Model Operations** on the sealed June 2016 results. A clearly marked synthetic release demo accompanies the replay timeline, regional drill-down and artifact provenance. Local replay uses the ordinary prediction routes and checksummed registry. The Vercel preview shows the recorded run. Frozen v4 remains the historical champion. [Release evidence and deployment](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md) · [Local runbook](docs/LOCAL_LIFECYCLE.md)
 
-![Model Operations desktop](docs/screenshots/model-operations-desktop.png)
+![Model Operations desktop showing the June benchmark](docs/screenshots/model-operations-desktop.png)
 
-[Mobile screenshot](docs/screenshots/model-operations-mobile.png) · [Evaluation screenshot](docs/screenshots/model-operations-evaluation.png)
+[Mobile screenshot](docs/screenshots/model-operations-mobile.png) · [Synthetic release screenshot](docs/screenshots/model-operations-evaluation.png) · [Forecast pipeline screenshot](docs/screenshots/model-operations-pipeline.png)
 
 ## Platform at a glance
 
@@ -104,7 +104,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open [the local application](http://127.0.0.1:5173). Vite proxies `/api` to `127.0.0.1:8000`. No environment variable is required. `frontend/.env.example` documents the default; `VITE_API_URL` can point to a separately hosted API when explicitly configured. For a direct cross-origin API URL, configure `CORS_ORIGINS` on the backend. Linux/macOS use `.venv/bin/python` in place of the Windows Python path. API documentation is at [localhost:8000/docs](http://127.0.0.1:8000/docs).
+Open [the local application](http://127.0.0.1:5173). Vite proxies `/api` to `127.0.0.1:8000`. No environment variable is required. `frontend/.env.example` documents the default; `VITE_API_URL` can point to a separately hosted API when explicitly configured. For a direct cross-origin API URL, configure `CORS_ORIGINS` on the backend. On Linux and macOS, create the environment with `python3.14 -m venv .venv` and use `.venv/bin/python` for the installation and Uvicorn commands. API documentation is at [localhost:8000/docs](http://127.0.0.1:8000/docs).
 
 ## Historical coverage and timestamp semantics
 
@@ -137,7 +137,7 @@ Region IDs are the fitted model's IDs. `/regions` computes each centroid as `sca
 - **Forecast Studio:** region, date, quarter-hour and horizon controls call the frozen model. History precedes the submitted origin. CSV timestamps and rounded forecast values match the displayed/API values.
 - **City Explorer:** search and selection across all 30 verified centroids, pan/zoom/reset, and explicitly labeled observed versus forecast activity. Observed activity is the bin immediately before the origin; forecast activity is the first predicted bin at the origin. The overlay shows its actual timestamp. External tile failure is labeled and falls back to schematic geography, while demand values still come from the API.
 - **Demand Insights:** two genuine regional forecasts at one origin/horizon, derived summaries and genuine preceding observations. Past versus predicted summary bars refer to separate intervals, not a forecast-accuracy comparison.
-- **Model Intelligence:** real backend metadata and verified June metrics. Historical weather context and the optional weather model are available. Model Operations shows the event timeline, data health, horizon and regional error, release decisions and model provenance. Validated whole-model feature attribution and calibrated prediction intervals remain unavailable.
+- **Model Intelligence:** real backend metadata and verified June metrics. Historical weather context and the optional weather model are available. Model Operations leads with the held-out June v4 results. Replay shows the event timeline, data health and provenance, with synthetic release evaluation labelled separately. Validated whole-model feature attribution and calibrated prediction intervals remain unavailable.
 
 The supplied cinematic design retains its original CSS, scene sequence, typography, chart components and animation logic. The five homepage photographs match the approved reference recording; see [photo provenance](docs/photo-provenance.json). Source photos live in `frontend/src/assets` and are inlined into the build, with matching public copies for existing image URLs. The earlier template hash manifest and baseline screenshots document the original integration before this requested photo refresh. Corrections change data, labels, loading/errors and functional controls. Before/after browser captures and asset hashes are in `docs/visual-baseline`, `docs/screenshots`, `docs/visual-comparison.png` and `docs/template-design-manifest.json`. Original template test sources are archived in `docs/original-template-tests`; adapted behavior tests and genuine-data acceptance tests run from `frontend/tests`.
 
@@ -373,7 +373,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The lifecycle branch passed **32 backend tests**, frontend type checking and production build, and **40 Chromium tests** using the real local API and replay ledger. Release verification also exercised both prediction routes across separate Uvicorn processes. [Run commands and results](docs/LOCAL_LIFECYCLE.md#verification-commands) · [HTTP evidence](docs/lifecycle-http-verification.json)
+The lifecycle branch passed **32 backend tests**, frontend type checking and production build, and **41 Chromium tests** using the real local API and replay ledger. Release verification also exercised both prediction routes across separate Uvicorn processes. [Run commands and results](docs/LOCAL_LIFECYCLE.md#verification-commands) · [HTTP evidence](docs/lifecycle-http-verification.json)
 
 Tests cover sealed score recomputation, archived prediction parity, every region and supported UI horizon, causal future-data poisoning, timestamp/DST validation, incomplete requests, explicit failures, CSV value equality, map interactions, route history, mobile layout, and the cinematic scroll/reduced-motion behavior. See `FINAL_INTEGRATION_REPORT.md` for the actual executed results and limitations.
 
