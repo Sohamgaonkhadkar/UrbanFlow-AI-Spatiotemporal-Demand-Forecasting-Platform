@@ -1,8 +1,8 @@
 {
-  "checked_at_utc": "2026-12-07T08:11:06.239279+00:00",
-  "url": "https://urbanflow-8w68feuua-gaonkhadkarsoham2006-5043.vercel.app",
-  "deployment_id": "dpl_FKtsjn2xCNDuiqJuWunRJZxxcSYm",
-  "app_revision": "e6c7ceb75649b998f50ccddce2d9cfd8073e0062",
+  "checked_at_utc": "2026-12-07T11:20:32.568560+00:00",
+  "url": "https://urbanflow-bxioiutut-gaonkhadkarsoham2006-5043.vercel.app",
+  "deployment_id": "dpl_2A1Km71QZj8nGBq59kfhhoDkrPYi",
+  "app_revision": "0ca93cfb97830011606df67ef792776c4f66b774",
   "target": "preview",
   "health": {
     "status": "ok",
@@ -12,8 +12,8 @@
   },
   "frontend": {
     "status": 200,
-    "bytes": 3738902,
-    "sha256": "6b85db8ecf1c0d7ab87a8736cf6ae19942a85afda15fec57618f576c1fd6def6"
+    "bytes": 3758292,
+    "sha256": "cd0a462f4de7e561737f157a4c755968fcd42ff3c9fdf0e6ad057d34f94db052"
   },
   "historical_benchmark": {
     "period": "June 2016",
@@ -66,41 +66,65 @@
   },
   "browser": {
     "engine": "Chromium",
-    "path": "/#/model",
-    "desktop_viewport": {
+    "route": "/#/model",
+    "desktop": {
       "width": 1440,
-      "height": 1080
+      "height": 1050
     },
-    "mobile_viewport": {
+    "mobile": {
       "width": 390,
-      "height": 1080
+      "height": 1050
     },
-    "historical_benchmark_opens_by_default": true,
-    "synthetic_comparison_explicitly_selected": true,
-    "rolled_back_state_verified": true,
-    "pipeline_checked": true,
-    "no_horizontal_overflow": true,
+    "verified": [
+      "benchmark cards",
+      "nine lifecycle stages",
+      "recorded decisions",
+      "paired release evaluation",
+      "experimental weather input",
+      "no horizontal overflow"
+    ],
     "screenshots": {
-      "model-operations-desktop.png": {
-        "sha256": "1a8acd86b587bd76f47963927b77797b313d390ee11e801ecb851c12cc57bbd7",
+      "model-lifecycle-workflow-mobile.png": {
+        "sha256": "5ff065e9149ecefbd6dc27c51f804c37a2c10e3c19ea41e89ba480477937ecc5",
+        "width": 390,
+        "height": 1050
+      },
+      "model-lifecycle-workflow.png": {
+        "sha256": "4dadf614f56836abb06d0d4b3ab188b7d682e2717263240bf0a5a7fd57bca42a",
         "width": 1440,
-        "height": 1080
+        "height": 1050
+      },
+      "model-operations-desktop.png": {
+        "sha256": "1d222f4e1578f63f012f1cc87502aa25e385f2974e074c2b068364d4b47548f7",
+        "width": 1440,
+        "height": 1050
       },
       "model-operations-evaluation.png": {
-        "sha256": "f70e397b8461f2f4560da4403480f61b77f93c7b3b6a57cd3861b9c0592c58d7",
+        "sha256": "f513252b3dc2e4ac0bce937eb40fc523d4bb97626830b75f89086e00108bb3e0",
         "width": 1440,
-        "height": 1080
+        "height": 1050
       },
       "model-operations-mobile.png": {
-        "sha256": "4ea67f4f23036569003a16bcd9ff1ba8fb6a272e3f4308f13f6e144f498252dd",
+        "sha256": "4f327f02f7570e4f1027504facbc9c28ec6bd375fcb1ae071866d8c6f18c68f3",
         "width": 390,
-        "height": 1080
+        "height": 1050
       },
       "model-operations-pipeline.png": {
-        "sha256": "a0bf7078d16e3a194550d8bcb5772e6b0234b5f0fd11286776dcd3c0dbd335cb",
-        "width": 907,
-        "height": 1186
+        "sha256": "72ff689c2b05c2f62b976c48fab0483e78035d7c447e28c16f8f4bb1de09afd1",
+        "width": 1440,
+        "height": 1050
+      },
+      "model-operations-weather.png": {
+        "sha256": "216f52461e85e659f3fb042c3af6034eff0b8ae21edcb1338c55242a10d06320",
+        "width": 1440,
+        "height": 1050
       }
+    },
+    "before_reference": {
+      "frontend_revision": "f2c405ba295bd02fb52b4911c8b85123e52ccb31",
+      "sha256": "45be00cb860b622e48a1eeaff93db7002c6975444622685cb59acbbe58b255af",
+      "width": 1440,
+      "height": 1050
     }
   },
   "production_alias": {

@@ -2,7 +2,7 @@
 
 UrbanFlow forecasts retained NYC Yellow Taxi pickups across 30 fitted regions at 15-minute intervals. The serving system packages a frozen forecasting model, a historical observation panel, an event-time replay ledger and a model registry. The [research repository](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/tree/urbanflow-lifecycle) contains the data processing, chronological experiments, mathematical formulation and reproducible training.
 
-[Production application](https://urbanflow-ai-rose.vercel.app) · [Review preview and verification](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md) · [Local replay runbook](docs/LOCAL_LIFECYCLE.md)
+[Production application](https://urbanflow-ai-rose.vercel.app) · [Model Intelligence preview](https://urbanflow-bxioiutut-gaonkhadkarsoham2006-5043.vercel.app/#/model) · [Release verification](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md) · [Local replay runbook](docs/LOCAL_LIFECYCLE.md)
 
 ## System architecture
 
@@ -78,7 +78,7 @@ Local FastAPI routes are at the root. The mounted deployment serves them under `
 | `GET /operations` | Local ledger status or the hosted read-only recording |
 | `GET /operations/forecasts/{id}`, `POST /operations/forecasts` | Local result lookup and explicit replay issuance |
 
-Default historical request:
+Send a historical forecast request from a terminal.
 
 ```sh
 curl -fsS http://127.0.0.1:8000/predict \
@@ -90,7 +90,7 @@ For registry-backed requests use `mode: "historical_replay"` and a `forecast_id`
 
 ## Run locally
 
-Use Python 3.14 and Node.js 22.12+ or 24. From the repository root:
+Use Python 3.14 and Node.js 22.12+ or 24. Create the environment and start FastAPI from the repository root.
 
 ```sh
 python3.14 -m venv .venv
@@ -98,7 +98,7 @@ python3.14 -m venv .venv
 .venv/bin/python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-In a second terminal:
+In a second terminal, install the frontend dependencies and start Vite.
 
 ```sh
 npm --prefix frontend ci
