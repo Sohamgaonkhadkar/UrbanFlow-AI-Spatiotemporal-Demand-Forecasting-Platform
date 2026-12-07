@@ -17,8 +17,8 @@ export interface Coverage {origin_min:string; origin_max:string; default_origin:
 export let coverage: Coverage;
 export interface ModelDescription { architecture:string; feature_count:number; feature_columns:string[]; training_cutoff:string; limitations?:string[]; variants?:Partial<Record<ModelVariant,ModelDescription>>; }
 export let modelInfo: ModelDescription;
-export interface ModelScore { primary:Record<string,number>; cumulative:Record<string,Record<string,number>>; WAPE_95CI?:number[]; }
-export let modelMetrics: {selected:ModelScore; variants?:Partial<Record<ModelVariant,ModelScore>>};
+export interface ModelScore { primary:Record<string,number>; cumulative:Record<string,Record<string,number>>; at_lead:Record<string,Record<string,number>>; WAPE_95CI?:number[]; }
+export let modelMetrics: {period:string; origins:number; points:number; selected:ModelScore; variants?:Partial<Record<ModelVariant,ModelScore>>};
 export let selectedOrigin = {date:'',time:''};
 export function selectOrigin(date:string,time:string){selectedOrigin={date,time};}
 export async function api<T>(path:string,init?:RequestInit):Promise<T>{

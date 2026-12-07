@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="urbanflow-serving-historical-replay" width="388" class="flowchart" viewBox="0 0 387.61328125 547.7750244140625" role="graphics-document document" aria-roledescription="flowchart-v2" aria-labelledby="chart-title-urbanflow-serving-historical-replay" height="548" font-family="Arial, sans-serif">
+<title id="chart-title-urbanflow-serving-historical-replay">Historical replay and delayed outcomes</title>
+<style>#urbanflow-serving-historical-replay{font-family:Arial,sans-serif;font-size:16px;fill:#162d46;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#urbanflow-serving-historical-replay .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#urbanflow-serving-historical-replay .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#urbanflow-serving-historical-replay .error-icon{fill:hsl(35.2941176471, 100%, 100%);}#urbanflow-serving-historical-replay .error-text{fill:#000000;stroke:#000000;}#urbanflow-serving-historical-replay .edge-thickness-normal{stroke-width:1px;}#urbanflow-serving-historical-replay .edge-thickness-thick{stroke-width:3.5px;}#urbanflow-serving-historical-replay .edge-pattern-solid{stroke-dasharray:0;}#urbanflow-serving-historical-replay .edge-thickness-invisible{stroke-width:0;fill:none;}#urbanflow-serving-historical-replay .edge-pattern-dashed{stroke-dasharray:3;}#urbanflow-serving-historical-replay .edge-pattern-dotted{stroke-dasharray:2;}#urbanflow-serving-historical-replay .marker{fill:#527da7;stroke:#527da7;}#urbanflow-serving-historical-replay .marker.cross{stroke:#527da7;}#urbanflow-serving-historical-replay svg{font-family:Arial,sans-serif;font-size:16px;}#urbanflow-serving-historical-replay p{margin:0;}#urbanflow-serving-historical-replay .label{font-family:Arial,sans-serif;color:#162d46;}#urbanflow-serving-historical-replay .cluster-label text{fill:#000000;}#urbanflow-serving-historical-replay .cluster-label span{color:#000000;}#urbanflow-serving-historical-replay .cluster-label span p{background-color:transparent;}#urbanflow-serving-historical-replay .label text,#urbanflow-serving-historical-replay span{fill:#162d46;color:#162d46;}#urbanflow-serving-historical-replay .node rect,#urbanflow-serving-historical-replay .node circle,#urbanflow-serving-historical-replay .node ellipse,#urbanflow-serving-historical-replay .node polygon,#urbanflow-serving-historical-replay .node path{fill:#eef5ff;stroke:#5278a1;stroke-width:1px;}#urbanflow-serving-historical-replay .rough-node .label text,#urbanflow-serving-historical-replay .node .label text,#urbanflow-serving-historical-replay .image-shape .label,#urbanflow-serving-historical-replay .icon-shape .label{text-anchor:middle;}#urbanflow-serving-historical-replay .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#urbanflow-serving-historical-replay .rough-node .label,#urbanflow-serving-historical-replay .node .label,#urbanflow-serving-historical-replay .image-shape .label,#urbanflow-serving-historical-replay .icon-shape .label{text-align:center;}#urbanflow-serving-historical-replay .node.clickable{cursor:pointer;}#urbanflow-serving-historical-replay .root .anchor path{fill:#527da7!important;stroke-width:0;stroke:#527da7;}#urbanflow-serving-historical-replay .arrowheadPath{fill:#0b0b0b;}#urbanflow-serving-historical-replay .edgePath .path{stroke:#527da7;stroke-width:2.0px;}#urbanflow-serving-historical-replay .flowchart-link{stroke:#527da7;fill:none;}#urbanflow-serving-historical-replay .edgeLabel{background-color:#f3f8ff;text-align:center;}#urbanflow-serving-historical-replay .edgeLabel p{background-color:#f3f8ff;}#urbanflow-serving-historical-replay .edgeLabel rect{opacity:0.5;background-color:#f3f8ff;fill:#f3f8ff;}#urbanflow-serving-historical-replay .labelBkg{background-color:rgba(243, 248, 255, 0.5);}#urbanflow-serving-historical-replay .cluster rect{fill:hsl(35.2941176471, 100%, 100%);stroke:hsl(35.2941176471, 60%, 90%);stroke-width:1px;}#urbanflow-serving-historical-replay .cluster text{fill:#000000;}#urbanflow-serving-historical-replay .cluster span{color:#000000;}#urbanflow-serving-historical-replay div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(35.2941176471, 100%, 100%);border:1px solid hsl(35.2941176471, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#urbanflow-serving-historical-replay .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#162d46;}#urbanflow-serving-historical-replay rect.text{fill:none;stroke-width:0;}#urbanflow-serving-historical-replay .icon-shape,#urbanflow-serving-historical-replay .image-shape{background-color:#f3f8ff;text-align:center;}#urbanflow-serving-historical-replay .icon-shape p,#urbanflow-serving-historical-replay .image-shape p{background-color:#f3f8ff;padding:2px;}#urbanflow-serving-historical-replay .icon-shape rect,#urbanflow-serving-historical-replay .image-shape rect{opacity:0.5;background-color:#f3f8ff;fill:#f3f8ff;}#urbanflow-serving-historical-replay .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#urbanflow-serving-historical-replay .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#urbanflow-serving-historical-replay .edgeLabel rect{opacity:1!important;}#urbanflow-serving-historical-replay :root{--mermaid-font-family:Arial,sans-serif;}</style>
+<g>
+<marker id="urbanflow-serving-historical-replay_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-replay_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-replay_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-replay_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-replay_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-replay_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/>
+</marker>
+<g class="root">
+<g class="clusters"/>
+<g class="edgePaths">
+<path d="M193.109,72.6L193.109,85.6L193.109,94.6" id="L_Data_Check_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Data_Check_0" data-points="W3sieCI6MTkzLjEwOTM3NSwieSI6NzIuNTk5OTk4NDc0MTIxMX0seyJ4IjoxOTMuMTA5Mzc1LCJ5Ijo4NS41OTk5OTg0NzQxMjExfSx7IngiOjE5My4xMDkzNzUsInkiOjk4LjU5OTk5ODQ3NDEyMTA4fV0=" marker-end="url(#urbanflow-serving-historical-replay_flowchart-v2-pointEnd)"/>
+<path d="M153.485,224.951L95.805,288.075L95.805,307.575" id="L_Check_Issue_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Check_Issue_0" data-points="W3sieCI6MTUzLjQ4NTMxOTU4ODQ4NjQsInkiOjIyNC45NTA5NDkxNjYxMjMxfSx7IngiOjk1LjgwNDY4NzUsInkiOjI4OC4wNzUwMDQ1Nzc2MzY3fSx7IngiOjk1LjgwNDY4NzUsInkiOjMxMS41NzUwMDQ1Nzc2MzY3fV0=" marker-end="url(#urbanflow-serving-historical-replay_flowchart-v2-pointEnd)"/>
+<path d="M232.733,224.951L290.414,288.075L290.414,307.575" id="L_Check_Delay_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Check_Delay_0" data-points="W3sieCI6MjMyLjczMzQzMDQxMTUxMzU4LCJ5IjoyMjQuOTUwOTQ5MTY2MTIzMX0seyJ4IjoyOTAuNDE0MDYyNSwieSI6Mjg4LjA3NTAwNDU3NzYzNjd9LHsieCI6MjkwLjQxNDA2MjUsInkiOjMxMS41NzUwMDQ1Nzc2MzY3fV0=" marker-end="url(#urbanflow-serving-historical-replay_flowchart-v2-pointEnd)"/>
+<path d="M95.805,358.575L95.805,371.575L95.805,380.575" id="L_Issue_Labels_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Issue_Labels_0" data-points="W3sieCI6OTUuODA0Njg3NSwieSI6MzU4LjU3NTAwNDU3NzYzNjd9LHsieCI6OTUuODA0Njg3NSwieSI6MzcxLjU3NTAwNDU3NzYzNjd9LHsieCI6OTUuODA0Njg3NSwieSI6Mzg0LjU3NTAwNDU3NzYzNjd9XQ==" marker-end="url(#urbanflow-serving-historical-replay_flowchart-v2-pointEnd)"/>
+<path d="M95.805,449.175L95.805,462.175L95.805,471.175" id="L_Labels_Score_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Labels_Score_0" data-points="W3sieCI6OTUuODA0Njg3NSwieSI6NDQ5LjE3NTAwMzA1MTc1Nzh9LHsieCI6OTUuODA0Njg3NSwieSI6NDYyLjE3NTAwMzA1MTc1Nzh9LHsieCI6OTUuODA0Njg3NSwieSI6NDc1LjE3NTAwMzA1MTc1Nzh9XQ==" marker-end="url(#urbanflow-serving-historical-replay_flowchart-v2-pointEnd)"/>
+</g>
+<g class="edgeLabels">
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Data_Check_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(95.8046875, 288.0750045776367)">
+<g class="label" data-id="L_Check_Issue_0" transform="translate(-15.0546875, -10.5)">
+<g>
+<rect class="background" style="" x="-2" y="0" width="30.109375" height="21"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Yes</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel" transform="translate(290.4140625, 288.0750045776367)">
+<g class="label" data-id="L_Check_Delay_0" transform="translate(-12.27734375, -10.5)">
+<g>
+<rect class="background" style="" x="-2" y="0" width="24.5546875" height="21"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">No</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Issue_Labels_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Labels_Score_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+</g>
+<g class="nodes">
+<g class="node default" id="flowchart-Data-0" transform="translate(193.109375, 40.29999923706055)">
+<rect class="basic label-container" style="" x="-92.25" y="-32.29999923706055" width="184.5" height="64.5999984741211"/>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Pickup</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> bins</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan>
+</tspan>
+<tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">source</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> seal</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> times</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Check-1" transform="translate(193.109375, 181.5875015258789)">
+<polygon points="82.98749923706055,0 165.9749984741211,-82.98749923706055 82.98749923706055,-165.9749984741211 0,-82.98749923706055" class="label-container" transform="translate(-82.48749923706055, 82.98749923706055)"/>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">History</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> sealed</tspan>
+</tspan>
+<tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">at</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> issuance?</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Issue-3" transform="translate(95.8046875, 335.0750045776367)">
+<rect class="basic label-container" style="" x="-85.41015625" y="-23.5" width="170.8203125" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Persist</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> forecast</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Delay-5" transform="translate(290.4140625, 335.0750045776367)">
+<rect class="basic label-container" style="" x="-89.19921875" y="-23.5" width="178.3984375" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Refuse</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> issuance</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Labels-7" transform="translate(95.8046875, 416.87500381469727)">
+<rect class="basic label-container" style="" x="-77.5859375" y="-32.29999923706055" width="155.171875" height="64.5999984741211"/>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Wait</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> for</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> all</tspan>
+</tspan>
+<tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">outcome</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> bins</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Score-9" transform="translate(95.8046875, 507.47500228881836)">
+<rect class="basic label-container" style="" x="-87.8046875" y="-32.29999923706055" width="175.609375" height="64.5999984741211"/>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Score</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> outcomes</tspan>
+</tspan>
+<tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">and</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> monitor</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -1,316 +1,219 @@
-import { modelInfo, modelMetrics } from "@/lib/data";
-import { motion } from "framer-motion";
-import { CloudRain, Database, GitBranch, Server, Sparkles } from "lucide-react";
-import { Ch, UrbanFlowMark, useApp } from "@/components/ui";
+import { useId } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { CloudRain, Database, GitBranch, Layers, Monitor, RotateCcw, Server, ShieldCheck, Sparkles } from "lucide-react";
+
+import ModelOperations from "@/components/ModelOperations";
+import { Ch, useApp } from "@/components/ui";
+import { modelInfo, modelMetrics, REGIONS } from "@/lib/data";
 import { PageHead } from "@/pages/ForecastStudio";
-const BASE_PIPELINE: { n: string; t: string; s: string; Icon?: typeof Database }[] = [
-  { n: "01", t: "2016 Yellow Taxi observations", s: "FILTERED COMPLETED YELLOW TAXI TRIPS", Icon: Database },
-  { n: "02", t: "Observation Validation", s: "DENSE 15-MINUTE PANEL · COMPLETE CAUSAL CONTEXT", Icon: Sparkles },
-  { n: "03", t: "MiniBatch K-Means", s: "ONLINE CLUSTERING OVER PICKUP COORDINATES", Icon: GitBranch },
-  { n: "04", t: "30 Spatial Regions", s: "DISCRETE DEMAND ZONE IDENTITY", Icon: GitBranch },
-  { n: "05", t: "46 Fitted Features", s: "LAGS · ROLLING STATS · CYCLICAL TIME · CALENDAR", Icon: Sparkles },
-  { n: "06", t: "XGBoost + calendar", s: "599 BOOSTED TREES + TRAINING-ONLY CALENDAR", Icon: Sparkles },
-  { n: "07", t: "Recursive Forecasting", s: "FEED PREDICTED t+n BACK AS LAG INPUT", Icon: GitBranch },
-  { n: "08", t: "FastAPI", s: "POST /PREDICT · JSON CONTRACT", Icon: Server },
-  { n: "09", t: "UrbanFlow Frontend", s: "REACT + VITE CONTROL INTERFACE", Icon: Server },
-];
-export default function ModelIntel() {
- const {modelVariant}=useApp();
- const weatherMode=modelVariant==='weather';
- const info=(weatherMode?modelInfo.variants?.weather:undefined)??modelInfo;
- const metrics=((weatherMode?modelMetrics.variants?.weather:undefined)??modelMetrics.selected).primary;
- const PIPELINE=BASE_PIPELINE.map(node=>node.n==='05'?{...node,t:`${info.feature_count} Fitted Features`,s:weatherMode?'46 DEMAND/TIME FEATURES + 6 LAGGED WEATHER FEATURES':node.s}:node);
- const METRICS=[{k:'WAPE',v:metrics.WAPE.toFixed(2),unit:'%',note:weatherMode?'June reused diagnostic data; 55 origins':'June 2016 cumulative 12-hour error; 55 origins'}, {k:'MAE',v:metrics.MAE.toFixed(2),unit:'',note:'Retained trips per step'}, {k:'RMSE',v:metrics.RMSE.toFixed(2),unit:'',note:'Root mean squared error'}, {k:'R²',v:metrics.R2.toFixed(4),unit:'',note:'June 2016 cumulative 12-hour score'}];
+import "./model-intelligence.css";
+
+const research = "https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/blob/main/docs/LOCAL_LIFECYCLE_RESULTS.md";
+
+function FlowConnector({ blue = false }: { blue?: boolean }) {
+  return <span aria-hidden="true" className={`intel-connector ${blue ? "intel-connector-blue" : ""}`} />;
+}
+
+function RecursiveDiagram({ compact }: { compact: boolean }) {
+  const arrow = useId();
+  const title = useId();
+  const description = useId();
+  const width = compact ? 300 : 680;
+  const height = compact ? 282 : 175;
+  const box = compact ? 172 : 174;
+  const x = compact ? 30 : 16;
+  const y = compact ? 14 : 24;
+  const positions = compact ? [[x, y], [x, y + 84], [x, y + 168]] : [[x, y], [x + 236, y], [x + 472, y]];
+  const labels = [
+    ["OBSERVED LAGS", "16-day context", "input"],
+    ["XGBOOST + CALENDAR", "Predict all 30 regions", "model"],
+    ["RECURSIVE STATE", "Append blended trips", "output"],
+  ];
+  const forward = compact ? ["M116 70V96", "M116 154V180"] : ["M190 52H248", "M426 52H484"];
+  const feedback = compact ? "M202 210H263V42H205" : "M575 81V125H103V83";
+
   return (
-    <div className="pb-20">
-      <PageHead
-        idx="05"
-        kicker="Model Intelligence"
-        title={
-          <>
-            INSIDE <span className="accent">THE ENGINE.</span>
-          </>
-        }
-        sub={weatherMode?"Experimental weather-aware model: six lagged ERA5 inputs. June results reuse spent diagnostic data; they are not a fresh test.":"Frozen v4 model with genuine historical weather context; fifteen-minute inference over HTTP."}
-      />
-      {/* ---------------- PIPELINE ---------------- */}
-      <div className="grid grid-cols-1 gap-px bg-white/10 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="bg-obsidian px-5 py-8 sm:px-8">
-          <Ch index="SEQ" label="DATA PIPELINE / FORWARD PATH" tone="signal" />
-          <div className="mx-auto mt-7 max-w-2xl">
-            {PIPELINE.map((node, i) => (
-              <div key={node.n}>
-                <motion.div
-                  initial={{ opacity: 0, x: -18 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: (i % 5) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative flex items-center gap-4 border border-white/10 bg-graphite px-4 py-3.5 transition-colors hover:border-signal/60"
-                >
-                  <span className="mono-num text-[10px] text-signal">{node.n}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/12 text-steel group-hover:border-signal group-hover:text-signal">
-                    {node.Icon ? <node.Icon size={13} strokeWidth={1.7} /> : null}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="display text-[19px] leading-none text-chalk sm:text-[22px]">
-                      {node.t}
-                    </div>
-                    <div className="stencil mt-1.5 truncate" style={{ fontSize: 8.5 }}>
-                      {node.s}
-                    </div>
+    <svg className={`w-full ${compact ? "sm:hidden" : "hidden sm:block"}`}
+      viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={title} aria-describedby={description}>
+      <title id={title}>Recursive forecasting feedback loop</title>
+      <desc id={description}>Start with 16 days of observations. At each 15-minute step, predict all 30 regions, blend with the calendar profile, and append the resulting counts before generating features for the next step. Repeat for up to 48 steps.</desc>
+      <defs>
+        <marker id={arrow} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--color-signal)" />
+        </marker>
+      </defs>
+      {forward.map(d => <path key={d} d={d} className="intel-forward" markerEnd={`url(#${arrow})`} />)}
+      <path d={feedback} className="intel-feedback" markerEnd={`url(#${arrow})`} />
+      {labels.map(([k, v, type], i) => (
+        <g key={k} className={`intel-flow-box intel-flow-${type}`} transform={`translate(${positions[i].join(" ")})`}>
+          <rect width={box} height="56" />
+          <text x="11" y="21" className="intel-svg-kicker">{k}</text>
+          <text x="11" y="42" className="intel-svg-label">{v}</text>
+        </g>
+      ))}
+      {compact ? (
+        <text x="245" y="109" className="intel-svg-feedback" fill="var(--color-signal-lt)" textAnchor="middle">
+          <tspan x="245" dy="0">FEED</tspan><tspan x="245" dy="15">BACK</tspan><tspan x="245" dy="27">15 MIN</tspan>
+        </text>
+      ) : <text x="339" y="151" className="intel-svg-feedback" textAnchor="middle">FEED BACK INTO LAGS · ADVANCE 15 MINUTES</text>}
+    </svg>
+  );
+}
+
+function ForecastPipeline({ featureCount, weather }: { featureCount: number; weather: boolean }) {
+  const reduce = useReducedMotion();
+  const stages = [
+    { title: "Retained Yellow Taxi trips", detail: "Filter completed trips by pickup and drop-off coordinates, fare and distance.", Icon: Database },
+    { title: "Frozen spatial assignment", detail: "Scale pickup coordinates and assign each trip to the nearest of 30 fixed K-means centers.", Icon: GitBranch },
+    { title: "15-minute regional counts", detail: "Count retained pickups by region and quarter hour.", Icon: Layers },
+    { title: "Availability validation", detail: "Read the preceding 1,536 bins. Local replay requires every input bin to be sealed by issuance.", Icon: ShieldCheck },
+    { title: `${featureCount} Fitted Features`, detail: "Build ordered lags, rolling statistics, cyclic time and calendar inputs.", Icon: Sparkles },
+    { title: "XGBoost + calendar", detail: "Blend the joint prediction with the training-only calendar profile.", Icon: Sparkles },
+    { title: "Joint recursive inference", detail: "Feed back blended counts for all 30 regions at each step, up to 48 steps.", Icon: RotateCcw },
+    { title: "FastAPI", detail: "Serve single-region and joint forecasts through /predict and /predict/batch.", Icon: Server },
+    { title: "UrbanFlow frontend", detail: "Forecast Studio, City Explorer and Model Intelligence use the same historical evidence.", Icon: Monitor },
+  ];
+
+  return (
+    <section id="forecast-pipeline" aria-labelledby="pipeline-title" className="scroll-mt-36 bg-obsidian px-4 py-7 sm:px-8">
+      <Ch index="SEQ" label="Data pipeline / forward path" tone="signal" />
+      <h2 id="pipeline-title" className="display mt-3 text-3xl leading-tight sm:text-4xl">Forecast pipeline</h2>
+      <ol className="mx-auto mt-6 max-w-2xl" aria-label="Forecast pipeline stages">
+        {stages.map(({ title, detail, Icon }, i) => (
+          <li key={title}>
+            {i === 4 && (
+              <div className={`intel-weather ml-6 border border-volt/30 bg-volt/7 px-3 py-2.5 sm:ml-auto sm:w-[46%] ${weather ? "intel-weather-linked" : ""}`}>
+                <span aria-hidden="true" className="intel-weather-wire" />
+                <div className="flex items-start gap-2.5">
+                  <CloudRain size={17} className="mt-0.5 shrink-0 text-volt" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-volt">{weather ? "Experimental ERA5 input" : "Historical ERA5 context"}</p>
+                    <p className="mt-1 text-xs/5 text-chalk/80">{weather ? "Six lagged weather features enter step 05." : "Context only. Frozen v4 uses demand and time features."}</p>
                   </div>
-                </motion.div>
-                {/* weather side-input entering the spine at step 05 */}
-                {i === 5 && (
-                  <div className="relative h-[70px]">
-                    <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-volt/45" />
-                    <span
-                      className="absolute left-1/2 top-[14px] h-2 w-2 -translate-x-1/2 -translate-y-1/2 bg-volt"
-                      style={{ boxShadow: "0 0 10px #51B8FF" }}
-                    />
-                    <div className="absolute left-0 right-0 top-[14px] flex -translate-y-1/2 items-center sm:left-1/2">
-                      <span className="relative h-px flex-1 overflow-hidden bg-volt/45">
-                        <motion.span
-                          className="absolute inset-y-0 left-0 w-7 bg-volt"
-                          animate={{ x: ["-110%", "420%"] }}
-                          transition={{ duration: 1.7, repeat: Infinity, ease: "linear" }}
-                        />
-                      </span>
-                      <div className="flex shrink-0 items-center gap-2.5 border border-volt/40 bg-volt/[0.07] px-3 py-2.5">
-                        <CloudRain size={15} className="shrink-0 text-volt" />
-                        <div>
-                          <div className="display text-[15px] leading-none text-chalk">
-                            {weatherMode?"WEATHER INPUT ACTIVE":"WEATHER CONTEXT"}
-                          </div>
-                          <div className="stencil mt-1" style={{ fontSize: 7.5 }}>
-                            UNAVAILABLE IN V4
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="absolute left-0 top-[14px] hidden -translate-y-1/2 sm:block">
-                      <span className="stencil" style={{ color: "#51B8FF" }}>
-                        {weatherMode?"6 LAGGED FEATURES → STEP 05":"SELECT WEATHER-AWARE TO ENABLE"}
-                      </span>
-                    </div>
-                  </div>
-                )}
-                {i < PIPELINE.length - 1 && (
-                  <div className="relative flex h-9 justify-center">
-                    <div className="relative h-full w-px overflow-hidden bg-white/15">
-                      <motion.span
-                        className="absolute inset-x-0 top-0 h-3 bg-signal"
-                        animate={{ y: ["-120%", "400%"] }}
-                        transition={{
-                          duration: 1.3,
-                          repeat: Infinity,
-                          ease: "linear",
-                          delay: i * 0.14,
-                        }}
-                        style={{ boxShadow: "0 0 8px #FF5A36" }}
-                      />
-                    </div>
-                    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-obsidian px-2">
-                      <span className="stencil" style={{ fontSize: 8, color: "#FF5A36" }}>
-                        ↓
-                      </span>
-                    </span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          {/* ---------------- RECURSIVE FORECASTING ---------------- */}
-          <div className="mt-12">
-            <Ch index="REC" label="RECURSIVE MULTI-STEP FORECASTING" tone="signal" />
-            <div className="mt-5 border border-white/10 bg-graphite p-5">
-              <svg viewBox="0 0 900 210" className="w-full" style={{ maxHeight: 230 }}>
-                <defs>
-                  <marker id="arw" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                    <path d="M0 0 L8 4 L0 8 z" fill="#FF5A36" />
-                  </marker>
-                </defs>
-                {/* input node */}
-                <rect x="8" y="78" width="146" height="54" fill="#080A0D" stroke="#51B8FF" />
-                <text x="20" y="100" fill="#51B8FF" fontFamily="JetBrains Mono, monospace" fontSize="9" letterSpacing="1.6">
-                  OBSERVED LAGS
-                </text>
-                <text x="20" y="120" fill="#F3F4F6" fontFamily="Bebas Neue, sans-serif" fontSize="19">
-                  16-day context
-                </text>
-                {/* model */}
-                <rect x="196" y="72" width="150" height="66" fill="#FF5A36" />
-                <text x="212" y="98" fill="#080A0D" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="700" letterSpacing="1.6">
-                  XGBOOST + CALENDAR
-                </text>
-                <text x="212" y="124" fill="#080A0D" fontFamily="Bebas Neue, sans-serif" fontSize="26">
-                  PREDICT t+1
-                </text>
-                {/* feedback loop */}
-                <path
-                  d="M346 105 C 430 105, 470 62, 560 62"
-                  fill="none"
-                  stroke="#FF5A36"
-                  strokeWidth="1.4"
-                  strokeDasharray="7 6"
-                  markerEnd="url(#arw)"
-                  style={{ animation: "dashflow 2.4s linear infinite" }}
-                />
-                <text x="418" y="44" fill="#FF5A36" fontFamily="JetBrains Mono, monospace" fontSize="9" letterSpacing="1.4">
-                  FEED BACK AS LAG INPUT
-                </text>
-                {/* step chain */}
-                {[0, 1, 2, 3, 4].map((i) => {
-                  const x = 360 + i * 106;
-                  return (
-                    <g key={i}>
-                      <rect
-                        x={x}
-                        y={i === 0 ? 88 : 128}
-                        width="92"
-                        height="44"
-                        fill="#080A0D"
-                        stroke={i === 0 ? "#FF5A36" : "rgba(243,244,246,0.24)"}
-                      />
-                      <text
-                        x={x + 10}
-                        y={(i === 0 ? 88 : 128) + 18}
-                        fill={i === 0 ? "#FF5A36" : "#89919D"}
-                        fontFamily="JetBrains Mono, monospace"
-                        fontSize="8.5"
-                        letterSpacing="1.3"
-                      >
-                        +{i * 15} MIN
-                      </text>
-                      <text
-                        x={x + 10}
-                        y={(i === 0 ? 88 : 128) + 36}
-                        fill="#F3F4F6"
-                        fontFamily="JetBrains Mono, monospace"
-                        fontSize="11"
-                      >
-                        {i === 0 ? "ŷ(1)" : `ŷ(${i + 1})`}
-                      </text>
-                      {i < 4 && (
-                        <line
-                          x1={x + 92}
-                          x2={x + 106}
-                          y1={i === 0 ? 110 : 150}
-                          y2={i === 0 ? 110 : 150}
-                          stroke="#FF5A36"
-                          strokeWidth="1.4"
-                        />
-                      )}
-                    </g>
-                  );
-                })}
-                <text x="360" y="196" fill="#89919D" fontFamily="JetBrains Mono, monospace" fontSize="8.5" letterSpacing="1.5">
-                  EACH PREDICTION IS APPENDED TO THE LAG WINDOW BEFORE THE NEXT STEP IS COMPUTED
-                </text>
-              </svg>
-            </div>
-          </div>
-        </section>
-        {/* ---------------- RIGHT RAIL ---------------- */}
-        <aside className="bg-graphite p-5 sm:p-6">
-          <Ch index="EVAL" label="HELD-OUT EVALUATION" tone="signal" />
-          <p className="mt-3 text-[11.5px] leading-relaxed text-steel">
-            June 2016: 55 non-overlapping origins, 79,200 predictions across 30 regions and 48 steps. 15-minute WAPE 9.75%; 12-hour WAPE 11.61%. These are{" "}
-            <span className="text-chalk">not</span> live forecast confidence
-            scores and are not recomputed at inference time.
-          </p>
-          <div className="mt-5 space-y-px bg-white/10">
-            {METRICS.map((m) => (
-              <div key={m.k} className="bg-graphite py-4">
-                <div className="flex items-baseline justify-between gap-3">
-                  <span className="stencil stencil-signal">{m.k}</span>
-                  <span className="stencil" style={{ fontSize: 8 }}>
-                    HELD-OUT
-                  </span>
-                </div>
-                <div className="mt-2 flex items-baseline gap-1">
-                  <motion.span
-                    className="mono-num text-[44px] font-bold leading-none text-chalk"
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    {m.v}
-                  </motion.span>
-                  <span className="mono-num text-[20px] text-acid">{m.unit}</span>
-                </div>
-                <div className="stencil mt-2.5 leading-relaxed" style={{ fontSize: 8.5 }}>
-                  {m.note.toUpperCase()}
                 </div>
               </div>
-            ))}
-          </div>
-          <div className="mt-7">
-            <Ch index="SPEC" label="MODEL SPECIFICATION" />
-            <dl className="mt-3 space-y-2.5">
-              {[
-                ["ALGORITHM", "XGBoost + calendar regressor"],
-                ["CLUSTERING", "MiniBatch K-Means, k = 30"],
-                ["FEATURES", `${info.feature_count} fitted`],
-                ["STEP", "15 minutes"],
-                ["BACKEND", "FastAPI · POST /predict"],
-                ["WEATHER", weatherMode?"6 lagged ERA5 features":"Context only / not a v4 input"],
-                ["DEPLOY", "Docker · Local historical runtime"],
-                ["FRONTEND", "React · Vite · Tailwind"],
-              ].map(([k, v]) => (
-                <div key={k} className="flex items-baseline justify-between gap-3 rule-b pb-2">
-                  <dt className="stencil">{k}</dt>
-                  <dd className="text-right text-[12.5px] text-chalk">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="mt-7 border border-white/12 p-4">
-            <div className="text-[13px] font-medium text-chalk">What this page does not show</div>
-            <p className="mt-2 text-[11.5px] leading-relaxed text-steel">
-              Validated whole-model feature attribution is unavailable. No GPU
-              utilisation, confidence intervals or real-world alerts are
-              presented by this interface.
-            </p>
-          </div>
-        </aside>
-      </div>
-      {/* ---------------- ATTRIBUTION ---------------- */}
-      <div className="mt-px grid grid-cols-1 gap-px bg-white/10 md:grid-cols-2">
-        <div className="flex items-center gap-5 bg-obsidian p-6 sm:p-8">
-          <UrbanFlowMark size={54} />
-          <div>
-            <div className="stencil">PROJECT AUTHOR</div>
-            <div className="display mt-2 text-[28px] leading-none text-chalk sm:text-[34px]">
-              SOHAM MAHESH GAONKHADKAR
-            </div>
-            <div className="mt-2.5 text-[13px] text-steel">
-              Indian Institute of Technology Kharagpur
-            </div>
-          </div>
+            )}
+            {i > 0 && <FlowConnector blue={i === 4 && weather} />}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, x: -14 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: reduce ? 0 : 0.38, delay: reduce ? 0 : (i % 3) * 0.045 }}
+              className="group grid grid-cols-[1.35rem_2rem_minmax(0,1fr)] items-start gap-2.5 border border-white/12 bg-graphite p-3.5 transition-colors hover:border-signal/60 sm:gap-4 sm:px-5">
+              <span className="mono-num pt-2 text-xs text-signal-lt" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span aria-hidden="true" className="flex size-8 items-center justify-center border border-white/14 text-steel group-hover:border-signal/70 group-hover:text-signal-lt"><Icon size={15} strokeWidth={1.65} /></span>
+              <div>
+                <h3 className="display text-xl leading-tight text-chalk sm:text-[1.4rem]">{title}</h3>
+                <p className="mt-0.5 text-sm/5 text-chalk/75">{detail}</p>
+              </div>
+            </motion.div>
+          </li>
+        ))}
+      </ol>
+
+      <figure className="mt-9" aria-labelledby="recursive-title">
+        <Ch index="REC" label="Sequential inference" tone="signal" />
+        <h3 id="recursive-title" className="display mt-3 text-2xl leading-tight">Recursive multi-step forecasting</h3>
+        <div className="mt-4 border border-white/12 bg-graphite p-3 sm:p-5">
+          <RecursiveDiagram compact />
+          <RecursiveDiagram compact={false} />
+          <figcaption className="border-t border-white/12 px-1 pt-3 text-sm/6 text-chalk/75">
+            Repeat each quarter hour from 15 minutes to 12 hours. Local replay applies any registered candidate correction after this recursion.
+          </figcaption>
         </div>
-        <div className="bg-obsidian p-6 sm:p-8">
-          <Ch index="001" label="SYSTEM SUMMARY" />
-          <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
-            {[
-              ["2016", "OBSERVATION YEAR"],
-              ["30", "DEMAND REGIONS"],
-              [String(info.feature_count), "FEATURES"],
-              ["15", "MINUTE STEPS"],
-              [`${metrics.WAPE.toFixed(2)}%`, weatherMode?"DIAGNOSTIC WAPE":"TEST WAPE"],
-              [metrics.R2.toFixed(4), weatherMode?"DIAGNOSTIC R²":"TEST R²"],
-            ].map(([v, l]) => (
-              <div key={l} className="rule-t pt-2.5">
-                <div className="mono-num text-[19px] text-signal">{v}</div>
-                <div className="stencil mt-1.5" style={{ fontSize: 8 }}>
-                  {l}
-                </div>
-              </div>
-            ))}
-          </div>
+      </figure>
+      <div className="mt-6 grid gap-px border border-white/12 bg-white/12 md:grid-cols-2">
+        <div className="bg-graphite p-4">
+          <h3 className="text-sm font-medium text-volt">Default historical mode</h3>
+          <p className="mt-1.5 text-sm/6 text-chalk/75">Forecast Studio reads the packaged observation panel and uses frozen v4 by default.</p>
+        </div>
+        <div className="bg-graphite p-4">
+          <h3 className="text-sm font-medium text-volt">Local registry-backed replay</h3>
+          <p className="mt-1.5 text-sm/6 text-chalk/75">Resolve the active registry artifact at issuance and persist the forecast ID, path and checksum in SQLite.</p>
         </div>
       </div>
+    </section>
+  );
+}
+
+function BenchmarkRail({ featureCount, weather }: { featureCount: number; weather: boolean }) {
+  const reduce = useReducedMotion();
+  const { selected, origins, points, variants } = modelMetrics;
+  const score = selected.primary;
+  const metrics = [
+    { label: "WAPE", value: score.WAPE.toFixed(4), unit: "%", detail: "Cumulative across 12 hours" },
+    { label: "MAE", value: score.MAE.toFixed(4), unit: "", detail: "Trips per region and step" },
+    { label: "RMSE", value: score.RMSE.toFixed(4), unit: "", detail: "Trips per region and step" },
+    { label: "R²", value: score.R2.toFixed(6), unit: "", detail: "Across all 12-hour forecasts" },
+  ];
+  const weatherScore = variants?.weather?.primary;
+
+  return (
+    <aside className="bg-graphite px-4 py-7 sm:px-6" aria-labelledby="benchmark-rail">
+      <Ch index="EVAL" label="Frozen model benchmark" tone="signal" />
+      <h2 id="benchmark-rail" className="display mt-3 text-3xl leading-tight">June 2016 · Frozen v4</h2>
+      <p className="mt-2 text-sm/6 text-chalk/75">
+        {points.toLocaleString()} evaluated predictions · {origins} forecast origins · {REGIONS.length} regions
+      </p>
+      <dl className="mt-5 grid grid-cols-2 gap-px border border-white/10 bg-white/10 xl:grid-cols-1 xl:border-x-0">
+        {metrics.map(metric => (
+          <div key={metric.label} className="bg-graphite px-3 py-4 sm:px-4 xl:px-0">
+            <dt className="stencil stencil-signal">{metric.label}</dt>
+            <dd className="mono-num mt-2 flex flex-wrap items-baseline gap-x-1 text-[clamp(1.25rem,6vw,2.7rem)] font-bold leading-none text-chalk">
+              <motion.span initial={reduce ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }} transition={{ duration: reduce ? 0 : 0.4 }}>{metric.value}</motion.span>
+              {metric.unit && <span className="text-base text-acid">{metric.unit}</span>}
+            </dd>
+            <p className="mt-2 text-xs/5 text-chalk/75">{metric.detail}</p>
+          </div>
+        ))}
+      </dl>
+      <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">
+        {[
+          ["15-minute WAPE", `${selected.cumulative["1"].WAPE.toFixed(4)}%`],
+          ["Individual lead-48 WAPE", `${selected.at_lead["48"].WAPE.toFixed(4)}%`],
+          ["12-hour bias", `${score.bias_pct >= 0 ? "+" : ""}${score.bias_pct.toFixed(4)}%`],
+        ].map(([label, value]) => (
+          <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 text-sm">
+            <dt className="text-chalk/75">{label}</dt><dd className="mono-num text-chalk">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-7 border-l-2 border-volt/50 pl-4">
+        <h3 className="display text-xl leading-tight">Weather diagnostic</h3>
+        <p className="mt-2 text-sm/6 text-chalk/75">
+          {weatherScore ? <><span className="mono-num text-volt">{weatherScore.WAPE.toFixed(2)}</span>% cumulative WAPE on the reused June window. </> : null}
+          {weather ? `The selected experimental model uses ${featureCount} features, including six lagged ERA5 inputs.` : "Context only. The experimental variant can be selected in the model menu."}
+        </p>
+      </div>
+      <div className="mt-6 border-t border-white/12 pt-5">
+        <h3 className="display text-xl leading-tight">Challenger evidence</h3>
+        <p className="mt-2 text-sm/6 text-chalk/75">The direct residual head improved April–May development WAPE by 0.0019 percentage points. The paired 95% interval ran from −0.0447 to +0.0503 points. Frozen v4 remains champion.</p>
+        <p className="mt-2 text-sm/6 text-chalk/75">The replay-trained calibration reports fit-only error. The synthetic release demo exercises registry behavior.</p>
+        <a className="mt-3 inline-block text-sm text-volt underline-offset-4 hover:underline" href={research}>Read the research evidence</a>
+      </div>
+    </aside>
+  );
+}
+
+export default function ModelIntel() {
+  const { modelVariant } = useApp();
+  const weather = modelVariant === "weather";
+  const info = (weather ? modelInfo.variants?.weather : undefined) ?? modelInfo;
+
+  return (
+    <div className="pb-14">
+      <PageHead idx="05" kicker="Model Intelligence" title={<>INSIDE <span className="accent">THE ENGINE.</span></>}
+        sub="Historical forecast evidence, the recursive model and the release workflow." />
+      <div className="flex flex-wrap gap-x-5 gap-y-2 border-b border-white/10 px-4 pb-4 text-sm sm:px-8">
+        <button type="button" onClick={() => document.getElementById("forecast-pipeline")?.scrollIntoView()} className="text-volt underline-offset-4 hover:underline">Forecast pipeline</button>
+        <button type="button" onClick={() => document.getElementById("model-operations")?.scrollIntoView()} className="text-signal-lt underline-offset-4 hover:underline">Model Operations</button>
+      </div>
+      <div className="grid grid-cols-1 gap-px bg-white/10 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <ForecastPipeline featureCount={info.feature_count} weather={weather} />
+        <BenchmarkRail featureCount={info.feature_count} weather={weather} />
+      </div>
+      <ModelOperations />
     </div>
   );
 }

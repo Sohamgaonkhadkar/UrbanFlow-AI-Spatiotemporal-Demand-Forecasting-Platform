@@ -1,0 +1,114 @@
+.intel-connector {
+  --flow-ink: var(--color-signal);
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 24px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--flow-ink) 35%, transparent);
+}
+
+.intel-connector::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 9px;
+  background: var(--flow-ink);
+  box-shadow: 0 0 7px var(--flow-ink);
+  animation: intel-flow-y 1.7s linear infinite;
+}
+
+.intel-connector-blue { --flow-ink: var(--color-volt); }
+
+.intel-weather { position: relative; margin-top: 1rem; }
+.intel-weather-wire { display: none; }
+
+@media (min-width: 640px) {
+  .intel-weather-linked .intel-weather-wire {
+    position: absolute;
+    display: block;
+    top: 50%;
+    right: 100%;
+    bottom: -25px;
+    width: 9%;
+    border-left: 1px solid color-mix(in srgb, var(--color-volt) 60%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--color-volt) 60%, transparent);
+  }
+  .intel-weather-linked .intel-weather-wire::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 0;
+    width: 9px;
+    height: 1px;
+    box-shadow: 0 0 7px var(--color-volt);
+    background: var(--color-volt);
+    animation: intel-weather-feed 1.75s linear infinite;
+  }
+}
+
+@keyframes intel-weather-feed { from { right: 0; } to { right: calc(100% - 8px); } }
+
+.intel-forward,
+.intel-feedback { fill: none; stroke: var(--color-signal); stroke-width: 1.5; }
+.intel-feedback { stroke-dasharray: 6 5; animation: dashflow 2.8s linear infinite; }
+.intel-flow-box rect { fill: var(--color-obsidian); stroke: var(--color-steel); }
+.intel-flow-input rect { stroke: var(--color-volt); }
+.intel-flow-model rect { fill: var(--color-signal); stroke: var(--color-signal); }
+.intel-svg-kicker { font: 600 9px var(--font-mono); letter-spacing: .7px; fill: var(--color-volt); }
+.intel-svg-label { font: 600 14px var(--font-sans); fill: var(--color-chalk); }
+.intel-flow-model text { fill: var(--color-obsidian); }
+.intel-svg-feedback { font: 600 10px var(--font-mono); fill: var(--color-signal-lt); }
+
+@keyframes intel-flow-y { from { transform: translateY(-9px); } to { transform: translateY(38px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intel-connector::after, .intel-weather-wire::after, .intel-feedback { animation: none !important; }
+}
+
+.intel-stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 13px; }
+.intel-stage-item { position: relative; min-width: 0; }
+.intel-stage-item:nth-child(4) { grid-area: 2 / 3; }
+.intel-stage-item:nth-child(5) { grid-area: 2 / 2; }
+.intel-stage-item:nth-child(6) { grid-area: 2 / 1; }
+.intel-stage-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 70px;
+  padding: 8px;
+  border: 1px solid #ffffff25;
+  background: var(--color-graphite);
+  text-align: left;
+  transition: border-color .15s, background .15s;
+}
+.intel-stage-button:hover,
+.intel-stage-button[aria-pressed="true"] {
+  border-color: var(--color-signal);
+  background: color-mix(in srgb, var(--color-signal) 8%, var(--color-graphite));
+}
+
+.intel-stage-item:not(:last-child)::before {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  top: 50%;
+  left: 100%;
+  width: 13px;
+  height: 1px;
+  background: linear-gradient(90deg, #ff563444, var(--color-signal), #ff563444) 0 / 200% 100%;
+  animation: intel-stage-pulse 1.8s linear infinite;
+}
+.intel-stage-item:nth-child(4)::before,
+.intel-stage-item:nth-child(5)::before { left: auto; right: 100%; animation-direction: reverse; }
+.intel-stage-item:nth-child(3)::before,
+.intel-stage-item:nth-child(6)::before { top: 100%; left: 50%; width: 1px; height: 16px; background-size: 100% 200%; background-image: linear-gradient(#ff563444, var(--color-signal), #ff563444); animation-name: intel-stage-pulse-y; }
+
+@keyframes intel-stage-pulse { to { background-position: -200% 0; } }
+@keyframes intel-stage-pulse-y { to { background-position: 0 -200%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intel-stage-item::before { animation: none !important; }
+}

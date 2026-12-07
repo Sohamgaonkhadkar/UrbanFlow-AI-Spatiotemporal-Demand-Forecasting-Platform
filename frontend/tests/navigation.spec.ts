@@ -82,7 +82,7 @@ test("desktop sidebar opens every page and returns to the homepage", async ({ pa
     { label: /^Forecast Studio/i, route: "forecast" as const, content: "FORECAST PARAMETERS" },
     { label: /^City Explorer/i, route: "explorer" as const, content: "Activity at origin" },
     { label: /^Demand Insights/i, route: "insights" as const, content: "COMPARATIVE SUMMARY" },
-    { label: /^Model Intelligence/i, route: "model" as const, content: "HELD-OUT EVALUATION" },
+    { label: /^Model Intelligence/i, route: "model" as const, content: "Held-out historical benchmark" },
     { label: /^Overview/i, route: "overview" as const, content: "REGIONAL ACTIVITY RANKING" },
   ];
 

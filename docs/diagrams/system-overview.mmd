@@ -1,0 +1,29 @@
+---
+config:
+  htmlLabels: false
+  theme: base
+  fontFamily: Arial, sans-serif
+  themeCSS: |
+    .edgeLabel rect { opacity: 1 !important; }
+  deterministicIds: true
+  themeVariables:
+    fontFamily: Arial, sans-serif
+    fontSize: 16px
+    primaryColor: "#eef5ff"
+    primaryTextColor: "#162d46"
+    primaryBorderColor: "#5278a1"
+    lineColor: "#527da7"
+    edgeLabelBackground: "#f3f8ff"
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 20
+    rankSpacing: 26
+    curve: linear
+---
+flowchart TD
+  accTitle: End-to-end UrbanFlow architecture
+  Trips["Historical taxi trips"] --> Region["Fixed cluster map<br/>and 15-minute counts"]
+  Region --> Forecast["FastAPI forecast<br/>and frozen v4"]
+  Region --> Ledger["SQLite replay<br/>and model registry"]
+  Forecast --> Views["Forecast Studio<br/>and City Explorer"]
+  Ledger --> Operations["Model Operations"]

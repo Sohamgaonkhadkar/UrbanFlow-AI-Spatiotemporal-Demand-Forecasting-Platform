@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="urbanflow-serving-historical-api" width="393" class="flowchart" viewBox="0 0 392.1796875 466.6000061035156" role="graphics-document document" aria-roledescription="flowchart-v2" aria-labelledby="chart-title-urbanflow-serving-historical-api" height="467" font-family="Arial, sans-serif">
+<title id="chart-title-urbanflow-serving-historical-api">Historical serving API</title>
+<style>#urbanflow-serving-historical-api{font-family:Arial,sans-serif;font-size:16px;fill:#162d46;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#urbanflow-serving-historical-api .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#urbanflow-serving-historical-api .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#urbanflow-serving-historical-api .error-icon{fill:hsl(35.2941176471, 100%, 100%);}#urbanflow-serving-historical-api .error-text{fill:#000000;stroke:#000000;}#urbanflow-serving-historical-api .edge-thickness-normal{stroke-width:1px;}#urbanflow-serving-historical-api .edge-thickness-thick{stroke-width:3.5px;}#urbanflow-serving-historical-api .edge-pattern-solid{stroke-dasharray:0;}#urbanflow-serving-historical-api .edge-thickness-invisible{stroke-width:0;fill:none;}#urbanflow-serving-historical-api .edge-pattern-dashed{stroke-dasharray:3;}#urbanflow-serving-historical-api .edge-pattern-dotted{stroke-dasharray:2;}#urbanflow-serving-historical-api .marker{fill:#527da7;stroke:#527da7;}#urbanflow-serving-historical-api .marker.cross{stroke:#527da7;}#urbanflow-serving-historical-api svg{font-family:Arial,sans-serif;font-size:16px;}#urbanflow-serving-historical-api p{margin:0;}#urbanflow-serving-historical-api .label{font-family:Arial,sans-serif;color:#162d46;}#urbanflow-serving-historical-api .cluster-label text{fill:#000000;}#urbanflow-serving-historical-api .cluster-label span{color:#000000;}#urbanflow-serving-historical-api .cluster-label span p{background-color:transparent;}#urbanflow-serving-historical-api .label text,#urbanflow-serving-historical-api span{fill:#162d46;color:#162d46;}#urbanflow-serving-historical-api .node rect,#urbanflow-serving-historical-api .node circle,#urbanflow-serving-historical-api .node ellipse,#urbanflow-serving-historical-api .node polygon,#urbanflow-serving-historical-api .node path{fill:#eef5ff;stroke:#5278a1;stroke-width:1px;}#urbanflow-serving-historical-api .rough-node .label text,#urbanflow-serving-historical-api .node .label text,#urbanflow-serving-historical-api .image-shape .label,#urbanflow-serving-historical-api .icon-shape .label{text-anchor:middle;}#urbanflow-serving-historical-api .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#urbanflow-serving-historical-api .rough-node .label,#urbanflow-serving-historical-api .node .label,#urbanflow-serving-historical-api .image-shape .label,#urbanflow-serving-historical-api .icon-shape .label{text-align:center;}#urbanflow-serving-historical-api .node.clickable{cursor:pointer;}#urbanflow-serving-historical-api .root .anchor path{fill:#527da7!important;stroke-width:0;stroke:#527da7;}#urbanflow-serving-historical-api .arrowheadPath{fill:#0b0b0b;}#urbanflow-serving-historical-api .edgePath .path{stroke:#527da7;stroke-width:2.0px;}#urbanflow-serving-historical-api .flowchart-link{stroke:#527da7;fill:none;}#urbanflow-serving-historical-api .edgeLabel{background-color:#f3f8ff;text-align:center;}#urbanflow-serving-historical-api .edgeLabel p{background-color:#f3f8ff;}#urbanflow-serving-historical-api .edgeLabel rect{opacity:0.5;background-color:#f3f8ff;fill:#f3f8ff;}#urbanflow-serving-historical-api .labelBkg{background-color:rgba(243, 248, 255, 0.5);}#urbanflow-serving-historical-api .cluster rect{fill:hsl(35.2941176471, 100%, 100%);stroke:hsl(35.2941176471, 60%, 90%);stroke-width:1px;}#urbanflow-serving-historical-api .cluster text{fill:#000000;}#urbanflow-serving-historical-api .cluster span{color:#000000;}#urbanflow-serving-historical-api div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(35.2941176471, 100%, 100%);border:1px solid hsl(35.2941176471, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#urbanflow-serving-historical-api .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#162d46;}#urbanflow-serving-historical-api rect.text{fill:none;stroke-width:0;}#urbanflow-serving-historical-api .icon-shape,#urbanflow-serving-historical-api .image-shape{background-color:#f3f8ff;text-align:center;}#urbanflow-serving-historical-api .icon-shape p,#urbanflow-serving-historical-api .image-shape p{background-color:#f3f8ff;padding:2px;}#urbanflow-serving-historical-api .icon-shape rect,#urbanflow-serving-historical-api .image-shape rect{opacity:0.5;background-color:#f3f8ff;fill:#f3f8ff;}#urbanflow-serving-historical-api .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#urbanflow-serving-historical-api .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#urbanflow-serving-historical-api .edgeLabel rect{opacity:1!important;}#urbanflow-serving-historical-api :root{--mermaid-font-family:Arial,sans-serif;}</style>
+<g>
+<marker id="urbanflow-serving-historical-api_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-api_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-api_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-api_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-api_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/>
+</marker>
+<marker id="urbanflow-serving-historical-api_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/>
+</marker>
+<g class="root">
+<g class="clusters"/>
+<g class="edgePaths">
+<path d="M193.863,55L193.863,78.5L193.863,98" id="L_Client_Api_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Client_Api_0" data-points="W3sieCI6MTkzLjg2MzI4MTI1LCJ5Ijo1NX0seyJ4IjoxOTMuODYzMjgxMjUsInkiOjc4LjV9LHsieCI6MTkzLjg2MzI4MTI1LCJ5IjoxMDJ9XQ==" marker-end="url(#urbanflow-serving-historical-api_flowchart-v2-pointEnd)"/>
+<path d="M135.41,147.065L94.93,162L94.93,171" id="L_Api_Coverage_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Api_Coverage_0" data-points="W3sieCI6MTM1LjQxMDE1NjI1LCJ5IjoxNDcuMDY1MzY1MDI1NDY2OX0seyJ4Ijo5NC45Mjk2ODc1LCJ5IjoxNjJ9LHsieCI6OTQuOTI5Njg3NSwieSI6MTc1fV0=" marker-end="url(#urbanflow-serving-historical-api_flowchart-v2-pointEnd)"/>
+<path d="M252.316,147.065L292.797,162L292.797,171" id="L_Api_History_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Api_History_0" data-points="W3sieCI6MjUyLjMxNjQwNjI1LCJ5IjoxNDcuMDY1MzY1MDI1NDY2OX0seyJ4IjoyOTIuNzk2ODc1LCJ5IjoxNjJ9LHsieCI6MjkyLjc5Njg3NSwieSI6MTc1fV0=" marker-end="url(#urbanflow-serving-historical-api_flowchart-v2-pointEnd)"/>
+<path d="M292.797,239.6L292.797,252.6L292.797,261.6" id="L_History_Model_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_History_Model_0" data-points="W3sieCI6MjkyLjc5Njg3NSwieSI6MjM5LjU5OTk5ODQ3NDEyMTF9LHsieCI6MjkyLjc5Njg3NSwieSI6MjUyLjU5OTk5ODQ3NDEyMTF9LHsieCI6MjkyLjc5Njg3NSwieSI6MjY1LjU5OTk5ODQ3NDEyMTF9XQ==" marker-end="url(#urbanflow-serving-historical-api_flowchart-v2-pointEnd)"/>
+<path d="M292.797,312.6L292.797,325.6L292.797,334.6" id="L_Model_Cache_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Model_Cache_0" data-points="W3sieCI6MjkyLjc5Njg3NSwieSI6MzEyLjU5OTk5ODQ3NDEyMTF9LHsieCI6MjkyLjc5Njg3NSwieSI6MzI1LjU5OTk5ODQ3NDEyMTF9LHsieCI6MjkyLjc5Njg3NSwieSI6MzM4LjU5OTk5ODQ3NDEyMTF9XQ==" marker-end="url(#urbanflow-serving-historical-api_flowchart-v2-pointEnd)"/>
+<path d="M292.797,385.6L292.797,398.6L292.797,407.6" id="L_Cache_Forecast_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Cache_Forecast_0" data-points="W3sieCI6MjkyLjc5Njg3NSwieSI6Mzg1LjU5OTk5ODQ3NDEyMTF9LHsieCI6MjkyLjc5Njg3NSwieSI6Mzk4LjU5OTk5ODQ3NDEyMTF9LHsieCI6MjkyLjc5Njg3NSwieSI6NDExLjU5OTk5ODQ3NDEyMTF9XQ==" marker-end="url(#urbanflow-serving-historical-api_flowchart-v2-pointEnd)"/>
+</g>
+<g class="edgeLabels">
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g>
+<rect class="background" style="stroke: none"/>
+</g>
+<g class="edgeLabel" transform="translate(193.86328125, 78.5)">
+<g class="label" data-id="L_Client_Api_0" transform="translate(-59.8125, -10.5)">
+<g>
+<rect class="background" style="" x="-2" y="0" width="119.625" height="21"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Same-origin</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> API</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Api_Coverage_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Api_History_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_History_Model_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Model_Cache_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_Cache_Forecast_0" transform="translate(0, 0)">
+<text y="-10.1">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"/>
+</text>
+</g>
+</g>
+</g>
+<g class="nodes">
+<g class="node default" id="flowchart-Client-0" transform="translate(193.86328125, 31.5)">
+<rect class="basic label-container" style="" x="-92.078125" y="-23.5" width="184.15625" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">UrbanFlow</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> React</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Api-1" transform="translate(193.86328125, 125.5)">
+<rect class="basic label-container" style="" x="-58.453125" y="-23.5" width="116.90625" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">FastAPI</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Coverage-3" transform="translate(94.9296875, 207.29999923706055)">
+<rect class="basic label-container" style="" x="-86.9296875" y="-32.29999923706055" width="173.859375" height="64.5999984741211"/>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Coverage</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan>
+</tspan>
+<tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">region</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> centroids</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-History-5" transform="translate(292.796875, 207.29999923706055)">
+<rect class="basic label-container" style="" x="-90.9375" y="-32.29999923706055" width="181.875" height="64.5999984741211"/>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">16</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> days</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> of</tspan>
+</tspan>
+<tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">preceding</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> counts</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Model-7" transform="translate(292.796875, 289.0999984741211)">
+<rect class="basic label-container" style="" x="-90.0234375" y="-23.5" width="180.046875" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Frozen</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> recursion</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Cache-9" transform="translate(292.796875, 362.0999984741211)">
+<rect class="basic label-container" style="" x="-84.75390625" y="-23.5" width="169.5078125" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">32-origin</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> cache</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="flowchart-Forecast-11" transform="translate(292.796875, 435.0999984741211)">
+<rect class="basic label-container" style="" x="-91.3828125" y="-23.5" width="182.765625" height="47"/>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect/>
+<g>
+<rect class="background" style="stroke: none"/>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">30</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> regional</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> paths</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

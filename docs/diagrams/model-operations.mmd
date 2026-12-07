@@ -1,0 +1,28 @@
+---
+config:
+  htmlLabels: false
+  theme: base
+  fontFamily: Arial, sans-serif
+  themeCSS: |
+    .edgeLabel rect { opacity: 1 !important; }
+  deterministicIds: true
+  themeVariables:
+    fontFamily: Arial, sans-serif
+    fontSize: 16px
+    primaryColor: "#eef5ff"
+    primaryTextColor: "#162d46"
+    primaryBorderColor: "#5278a1"
+    lineColor: "#527da7"
+    edgeLabelBackground: "#f3f8ff"
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 20
+    rankSpacing: 26
+    curve: linear
+---
+flowchart TD
+  accTitle: Model Operations evidence sources
+  June["June 2016<br/>v4 benchmark"] --> Metrics["/api/model/metrics"]
+  Demo["Replay and<br/>synthetic demo"] --> Ops["/api/operations"]
+  Metrics --> Page["Model Operations"]
+  Ops --> Page

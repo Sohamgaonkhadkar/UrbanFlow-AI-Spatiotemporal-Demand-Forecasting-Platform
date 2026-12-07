@@ -1,0 +1,270 @@
+{
+  "staged_bins": 1584,
+  "initially_scored": false,
+  "normal_wape": 7.213441111531725,
+  "normal_model": "v4_calendar_feedback",
+  "delayed": {
+    "freshness": {
+      "minutes_after_latest_bin_close": 0.0,
+      "recent_overdue_bins": 1,
+      "warning": true
+    },
+    "missingness": {
+      "expected": 1536,
+      "missing": 1
+    },
+    "forecast_blocked": "Incomplete as-of forecast history: 1535/1536 sealed bins."
+  },
+  "decisions": {
+    "fixture_bad": {
+      "action": "rejected",
+      "reasons": [
+        "Overall WAPE gain is below the promotion threshold.",
+        "Paired WAPE gain interval includes no improvement.",
+        "First-step WAPE regresses beyond the allowed margin.",
+        "Region 0 regresses beyond the allowed WAPE margin.",
+        "Region 1 regresses beyond the allowed WAPE margin.",
+        "Region 3 regresses beyond the allowed WAPE margin.",
+        "Region 4 regresses beyond the allowed WAPE margin.",
+        "Region 5 regresses beyond the allowed WAPE margin.",
+        "Region 6 regresses beyond the allowed WAPE margin.",
+        "Region 7 regresses beyond the allowed WAPE margin.",
+        "Region 8 regresses beyond the allowed WAPE margin.",
+        "Region 10 regresses beyond the allowed WAPE margin.",
+        "Region 11 regresses beyond the allowed WAPE margin.",
+        "Region 12 regresses beyond the allowed WAPE margin.",
+        "Region 14 regresses beyond the allowed WAPE margin.",
+        "Region 15 regresses beyond the allowed WAPE margin.",
+        "Region 18 regresses beyond the allowed WAPE margin.",
+        "Region 19 regresses beyond the allowed WAPE margin.",
+        "Region 20 regresses beyond the allowed WAPE margin.",
+        "Region 21 regresses beyond the allowed WAPE margin.",
+        "Region 22 regresses beyond the allowed WAPE margin.",
+        "Region 23 regresses beyond the allowed WAPE margin.",
+        "Region 25 regresses beyond the allowed WAPE margin.",
+        "Region 26 regresses beyond the allowed WAPE margin.",
+        "Region 27 regresses beyond the allowed WAPE margin."
+      ],
+      "metrics": {
+        "active": {
+          "observations": 43200,
+          "volume": 5855228.0,
+          "wape": 5.903528586275462,
+          "mae": 8.001505990083448,
+          "bias": -5.903528586275462
+        },
+        "candidate": {
+          "observations": 43200,
+          "volume": 5855228.0,
+          "wape": 11.498803523033475,
+          "mae": 15.585212119112095,
+          "bias": -11.498803523033475
+        },
+        "active_p95_ms": 931.3352944499999,
+        "candidate_p95_ms": 829.16895055
+      }
+    },
+    "fixture_calibrated": {
+      "action": "promoted",
+      "reasons": [
+        "Passed all promotion gates."
+      ],
+      "metrics": {
+        "active": {
+          "observations": 43200,
+          "volume": 5855228.0,
+          "wape": 5.903528586275462,
+          "mae": 8.001505990083448,
+          "bias": -5.903528586275462
+        },
+        "candidate": {
+          "observations": 43200,
+          "volume": 5855228.0,
+          "wape": 0.22055317601046537,
+          "mae": 0.2989326693669919,
+          "bias": -0.0054951778737003945
+        },
+        "active_p95_ms": 849.7904872999994,
+        "candidate_p95_ms": 943.41970555
+      }
+    }
+  },
+  "switched_model": "fixture_calibrated",
+  "restored_model": "v4_calendar_feedback",
+  "rollback_forecast_model": "v4_calendar_feedback",
+  "http_verification": {
+    "application_lifespans": 7,
+    "calls": [
+      {
+        "forecast_id": "normal",
+        "endpoints": [
+          "/predict/batch",
+          "/predict"
+        ],
+        "status": 200,
+        "origin": "2016-06-03T12:00:00-04:00",
+        "model_id": "v4_calendar_feedback",
+        "artifact_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+        "history_sha256": "fa2a96465dcdf3f4c70ab8bd9ab76e35446226b4003544acf83d6e1b6cdfc1d5",
+        "predictions_sha256": "0a3cb9058598283513eacfc3335f14bef06bcbf621439e363a6e61846843af07",
+        "sample_region": 7,
+        "predictions": [
+          218.15,
+          225.25,
+          223.89,
+          223.33
+        ]
+      },
+      {
+        "forecast_id": "delayed",
+        "endpoint": "/predict/batch",
+        "status": 422,
+        "detail": "Incomplete as-of forecast history: 1535/1536 sealed bins."
+      },
+      {
+        "forecast_id": "recovered",
+        "endpoints": [
+          "/predict/batch",
+          "/predict"
+        ],
+        "status": 200,
+        "origin": "2016-06-03T15:00:00-04:00",
+        "model_id": "v4_calendar_feedback",
+        "artifact_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+        "history_sha256": "b2e5fd31a0367fe45742af565958d66e77b243baaae4707bad716c1332ad16d5",
+        "predictions_sha256": "e531cc4ebe2f96964b81bd9a31d2ffd4e34fcfd8ce648add2905d1e00cd760f5",
+        "sample_region": 7,
+        "predictions": [
+          235.18,
+          228.7,
+          217.76,
+          202.12
+        ]
+      },
+      {
+        "forecast_id": "after-rejection",
+        "endpoints": [
+          "/predict/batch",
+          "/predict"
+        ],
+        "status": 200,
+        "origin": "2016-06-22T17:00:00-04:00",
+        "model_id": "v4_calendar_feedback",
+        "artifact_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+        "history_sha256": "11002824a7c5aeb40581fa40c5f7da9ae7510c27aa870842a169e2d3a0d97603",
+        "predictions_sha256": "b9221850b0b974f5ddcc4fa9d8384d1390876484ca6a5b5f1c5117ce7e2d44e0",
+        "sample_region": 7,
+        "predictions": [
+          205.03,
+          231.03,
+          252.88,
+          273.87
+        ]
+      },
+      {
+        "forecast_id": "switched",
+        "endpoints": [
+          "/predict/batch",
+          "/predict"
+        ],
+        "status": 200,
+        "origin": "2016-06-22T17:00:00-04:00",
+        "model_id": "fixture_calibrated",
+        "artifact_sha256": "4b3f9b02a93b8cf4394875e8bfeab3b48dccd759e7551d6cee366b0f21f39ff3",
+        "history_sha256": "11002824a7c5aeb40581fa40c5f7da9ae7510c27aa870842a169e2d3a0d97603",
+        "predictions_sha256": "82ed5caab20a7a1977601b4e26d3806f6f8b95e9d46fcbf05839942ea10aafe6",
+        "sample_region": 7,
+        "predictions": [
+          212.87,
+          238.78,
+          260.6,
+          281.85
+        ]
+      },
+      {
+        "forecast_id": "rolled-back",
+        "endpoints": [
+          "/predict/batch",
+          "/predict"
+        ],
+        "status": 200,
+        "origin": "2016-06-22T17:00:00-04:00",
+        "model_id": "v4_calendar_feedback",
+        "artifact_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+        "history_sha256": "11002824a7c5aeb40581fa40c5f7da9ae7510c27aa870842a169e2d3a0d97603",
+        "predictions_sha256": "b9221850b0b974f5ddcc4fa9d8384d1390876484ca6a5b5f1c5117ce7e2d44e0",
+        "sample_region": 7,
+        "predictions": [
+          205.03,
+          231.03,
+          252.88,
+          273.87
+        ]
+      },
+      {
+        "forecast_id": "switched",
+        "endpoints": [
+          "/predict/batch",
+          "/predict"
+        ],
+        "status": 200,
+        "origin": "2016-06-22T17:00:00-04:00",
+        "model_id": "fixture_calibrated",
+        "artifact_sha256": "4b3f9b02a93b8cf4394875e8bfeab3b48dccd759e7551d6cee366b0f21f39ff3",
+        "history_sha256": "11002824a7c5aeb40581fa40c5f7da9ae7510c27aa870842a169e2d3a0d97603",
+        "predictions_sha256": "82ed5caab20a7a1977601b4e26d3806f6f8b95e9d46fcbf05839942ea10aafe6",
+        "sample_region": 7,
+        "predictions": [
+          212.87,
+          238.78,
+          260.6,
+          281.85
+        ]
+      }
+    ]
+  },
+  "process_restart": {
+    "processes": 2,
+    "distinct_processes": true,
+    "ordinary_routes": [
+      "/predict",
+      "/predict/batch"
+    ],
+    "results_match": true,
+    "forecasts": {
+      "switched": {
+        "model_id": "fixture_calibrated",
+        "artifact_sha256": "4b3f9b02a93b8cf4394875e8bfeab3b48dccd759e7551d6cee366b0f21f39ff3",
+        "history_sha256": "11002824a7c5aeb40581fa40c5f7da9ae7510c27aa870842a169e2d3a0d97603",
+        "region_7": [
+          212.87,
+          238.78,
+          260.6,
+          281.85
+        ]
+      },
+      "rolled-back": {
+        "model_id": "v4_calendar_feedback",
+        "artifact_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+        "history_sha256": "11002824a7c5aeb40581fa40c5f7da9ae7510c27aa870842a169e2d3a0d97603",
+        "region_7": [
+          205.03,
+          231.03,
+          252.88,
+          273.87
+        ]
+      },
+      "new-after-process-restart": {
+        "model_id": "v4_calendar_feedback",
+        "artifact_sha256": "7b96eaf0f9c9bec866e29677f9df9cb7647a99619c1c4589c35632a8f845c2c4",
+        "history_sha256": "11002824a7c5aeb40581fa40c5f7da9ae7510c27aa870842a169e2d3a0d97603",
+        "region_7": [
+          205.03,
+          231.03,
+          252.88,
+          273.87
+        ]
+      }
+    }
+  }
+}

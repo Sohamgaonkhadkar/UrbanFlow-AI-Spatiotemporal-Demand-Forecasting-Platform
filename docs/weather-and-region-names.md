@@ -1,5 +1,7 @@
 # Weather integration and coordinate-derived location names
 
+Model Intelligence includes the weather option and a separate view for replay and release evidence. [Current release notes](LIFECYCLE_RELEASE.md)
+
 The original v4 artifact remains unchanged. A separate `weather_calendar_feedback_v1`
 candidate adds six lagged weather fields to the same 599-tree XGBoost/calendar
 recursion. Model selection remains independent of the June diagnostic comparison.

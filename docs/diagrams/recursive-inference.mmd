@@ -1,0 +1,29 @@
+---
+config:
+  htmlLabels: false
+  theme: base
+  fontFamily: Arial, sans-serif
+  themeCSS: |
+    .edgeLabel rect { opacity: 1 !important; }
+  deterministicIds: true
+  themeVariables:
+    fontFamily: Arial, sans-serif
+    fontSize: 16px
+    primaryColor: "#eef5ff"
+    primaryTextColor: "#162d46"
+    primaryBorderColor: "#5278a1"
+    lineColor: "#527da7"
+    edgeLabelBackground: "#f3f8ff"
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 20
+    rankSpacing: 26
+    curve: linear
+---
+flowchart TD
+  accTitle: Recursive multi-step forecasting
+  History["16-day context"] --> Features["Ordered causal features"]
+  Features --> Model["Blend XGBoost<br/>and calendar profile"]
+  Model --> Append["Append all 30<br/>regional predictions"]
+  Append -->|Next 15 min| Features
+  Append -->|1–48 steps| Forecast["Joint trajectory"]

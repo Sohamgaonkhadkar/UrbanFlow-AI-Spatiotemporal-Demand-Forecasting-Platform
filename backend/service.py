@@ -8,6 +8,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from ml.advanced.core import HISTORY
+from operations.contract import contract
 from weather_context import context as weather_context
 
 TZ = 'America/New_York'
@@ -35,6 +36,8 @@ class Store:
         for name, digest in manifest['sha256'].items():
             if hashlib.sha256((self.folder/name).read_bytes()).hexdigest() != digest:
                 raise RuntimeError('Runtime bundle checksum mismatch')
+        self.release_contract = contract(manifest)
+        self.baseline_checksums = manifest['sha256']
         self.bundle = joblib.load(self.folder/'candidate_v4.joblib')
         self.model = self.bundle['model']
         self.schema = json.loads((self.folder/'feature_schema.json').read_text())
@@ -62,6 +65,7 @@ class Store:
         for name, digest in weather_manifest['sha256'].items():
             if hashlib.sha256((weather_folder/name).read_bytes()).hexdigest() != digest:
                 raise RuntimeError('Weather bundle checksum mismatch')
+        self.weather_checksums = weather_manifest['sha256']
         self.weather_bundle = joblib.load(weather_folder/'candidate_weather.joblib')
         self.weather_model = self.weather_bundle['model']
         self.weather_schema = json.loads((weather_folder/'feature_schema.json').read_text())
@@ -98,7 +102,6 @@ class Store:
             raise InputError('Horizon must be 1–48 quarter-hour steps.')
         if model_variant not in ['baseline','weather']:
             raise InputError('Choose baseline or weather model variant.')
-        model = self.weather_model if model_variant == 'weather' else self.model
         with self.lock:
             key = (model_variant,t.isoformat())
             if key not in self.cache:
@@ -106,16 +109,39 @@ class Store:
                 history = self.wide.loc[(self.wide.index >= t-HISTORY*STEP) & (self.wide.index < t)]
                 if len(history) != HISTORY:
                     raise InputError('Complete 16-day context is unavailable.')
-                times = pd.date_range(t-HISTORY*STEP, periods=HISTORY+48, freq=STEP)
-                result = np.asarray(model.forecast(history.to_numpy(dtype=np.float32), times, np.array([HISTORY]), 48))[0]
-                if result.shape != (48,30) or not np.isfinite(result).all() or (result < 0).any():
-                    raise RuntimeError('Invalid model output')
+                result = self.forecast_context(history.to_numpy(), t, 48, model_variant)
                 self.executions += 1
                 self.cache[key] = result
                 if len(self.cache) > 32:
                     self.cache.popitem(last=False)
             self.cache.move_to_end(key)
             return t, self.cache[key][:horizon].copy()
+
+    def forecast_context(self, history, origin, horizon, model_variant="baseline"):
+        values = np.asarray(history, dtype=np.float32)
+        if values.shape != (HISTORY, 30) or not np.isfinite(values).all() or (values < 0).any():
+            raise InputError("Complete valid 16-day context is required.")
+        model = self.weather_model if model_variant == "weather" else self.model
+        times = pd.date_range(origin-HISTORY*STEP, periods=HISTORY+horizon, freq=STEP)
+        with self.lock:
+            result = np.asarray(model.forecast(values, times, np.array([HISTORY]), horizon))[0]
+        if result.shape != (horizon, 30) or not np.isfinite(result).all() or (result < 0).any():
+            raise RuntimeError("Invalid model output.")
+        return result
+
+    def provenance(self, model_variant):
+        weather = model_variant == "weather"
+        bundle = self.weather_bundle if weather else self.bundle
+        hashes = self.weather_checksums if weather else self.baseline_checksums
+        return dict(
+            model_id=bundle["candidate_id"],
+            artifact_sha256=hashes["candidate_weather.joblib" if weather else "candidate_v4.joblib"],
+            feature_schema_sha256=hashes["feature_schema.json"],
+            observation_panel_sha256=self.baseline_checksums["inference_observations.parquet"],
+            geography_sha256=self.release_contract["geography_sha256"],
+            training_cutoff=self.cutoff.isoformat(),
+            weather_sha256=hashes.get("weather_hourly.parquet"),
+        )
 
     def regions(self):
         points = np.asarray(self.geo['centers'])*np.asarray(self.geo['scale'])+np.asarray(self.geo['mean'])
@@ -136,7 +162,8 @@ class Store:
                     heatmap_datetime=(t-STEP).isoformat(), heatmap_kind='observed',
                     weather=weather_context(self.weather_data,t,model_variant=="weather"), feature_importance=None, alerts=[], demo=False,
                     metadata=dict(candidate_id=(self.weather_bundle if model_variant=='weather' else self.bundle)['candidate_id'], model_variant=model_variant, timezone=TZ, mode='historical',
-                                  weather_used=model_variant=='weather', prediction_intervals_available=False, operational_alerts_available=False))
+                                  weather_used=model_variant=='weather', prediction_intervals_available=False, operational_alerts_available=False,
+                                  provenance=self.provenance(model_variant)))
 
     def info(self):
         return dict(candidate_id=self.bundle['candidate_id'], architecture='XGBoost + recursive calendar feedback',

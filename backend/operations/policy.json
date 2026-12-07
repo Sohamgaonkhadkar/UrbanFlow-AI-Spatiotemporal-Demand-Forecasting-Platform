@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "minimum_origins": 30,
+  "minimum_wape_gain_pp": 0.25,
+  "minimum_paired_gain_lower_pp": 0.0,
+  "maximum_first_step_regression_pp": 0.25,
+  "important_region_minimum_volume_share": 0.01,
+  "maximum_important_region_regression_pp": 2.0,
+  "maximum_p95_latency_ratio": 1.25,
+  "maximum_p95_latency_ms": 5000,
+  "minimum_paired_latency_measurements": 20,
+  "minimum_complete_label_fraction": 1.0
+}
