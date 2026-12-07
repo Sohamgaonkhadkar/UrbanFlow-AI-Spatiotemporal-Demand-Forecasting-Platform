@@ -10,6 +10,14 @@ test("Model Operations connects replay, evaluation and existing region views", a
   await page.goto("/#/model");
   const operations = page.getByRole("region", {name:"Model Operations"});
   await expect(operations).toBeVisible();
+  const benchmark = operations.getByRole("region",{name:"June 2016 · Frozen v4"});
+  await expect(benchmark).toContainText("79,200");
+  await expect(benchmark).toContainText("11.61%");
+  await expect(operations.getByRole("button",{name:"Evaluation",exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(operations.getByRole("heading",{name:"Forecast error by horizon"})).toBeVisible();
+  await expect(operations.getByRole("heading",{name:"Paired release decision"})).toHaveCount(0);
+
+  await operations.getByRole("button",{name:"Replay",exact:true}).click();
   await expect(operations.getByText("Calendar feedback v4",{exact:true})).toBeVisible();
   await operations.getByRole("button",{name:/Label delayed/}).first().click();
   await expect(operations.getByText(/missed its scheduled close/)).toBeVisible();
@@ -17,7 +25,8 @@ test("Model Operations connects replay, evaluation and existing region views", a
   await operations.getByRole("button",{name:"Evaluation",exact:true}).click();
   await operations.getByRole("button",{name:"Individual-step WAPE"}).click();
   await expect(operations.getByText(/Error at each lead alone/)).toBeVisible();
-  await operations.getByRole("button",{name:"Release experiment"}).click();
+  await operations.getByRole("button",{name:"Synthetic release demo",exact:true}).click();
+  await expect(operations.getByText(/comparison uses simulated labels/)).toBeVisible();
   await expect(operations.getByText(/Paired 95% interval/)).toBeVisible();
   await operations.getByLabel("Release evaluation").selectOption({label:"Negative-control calibration · rejected"});
   await expect(operations.getByText(/Overall WAPE gain is below/).first()).toBeVisible();
@@ -32,4 +41,25 @@ test("Model Operations connects replay, evaluation and existing region views", a
   await operations.getByRole("button",{name:"Open City Explorer"}).click();
   await expect(page).toHaveURL(/#\/explorer$/);
   await expect(page.locator('.uf-marker[data-region="3"]')).toHaveClass(/is-selected/);
+});
+
+test("historical evidence and the forecast pipeline remain readable on mobile without a replay ledger", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 850 });
+  await page.route("**/api/operations", route => route.fulfill({ status: 404, json: { detail: "Local replay ledger is not configured." } }));
+  await page.goto("/#/model");
+  const operations = page.getByRole("region", { name: "Model Operations" });
+  await expect(operations.getByRole("region", { name: "June 2016 · Frozen v4" })).toBeVisible();
+  await expect(operations.getByRole("button", { name: "Synthetic release demo" })).toHaveCount(0);
+  await operations.getByRole("button", { name: "Replay", exact: true }).click();
+  await expect(operations.getByText("No local replay session is configured.")).toBeVisible();
+
+  const pipeline = page.getByRole("region", { name: "Forecast pipeline" });
+  await expect(pipeline.getByRole("list", { name: "Forecast pipeline stages" }).getByRole("heading")).toHaveText([
+    "Retained Yellow Taxi trips", "Frozen spatial assignment", "15-minute regional counts",
+    "46 Fitted Features", "Joint recursive inference",
+  ]);
+  await expect(pipeline.getByText(/nearest of 30 fixed K-means centers/)).toBeVisible();
+  await expect(pipeline.getByRole("heading", { name: "Local registry-backed replay" })).toBeVisible();
+  await expect(pipeline.getByText(/resolve the active registry artifact/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
