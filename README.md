@@ -349,14 +349,22 @@ or requesting a shorter horizon reuses the same joint origin trajectory.
 `/predict` returns `forecast`, `history`, `heatmap`, `heatmap_datetime`, `heatmap_kind` and explicit capability metadata. `weather` contains genuine lagged ERA5 context and a `model_used` flag; feature importance is `null`. Operational alerts are an empty list with availability `false`. Errors return an appropriate HTTP status and safe message, never replacement values or internal filesystem paths.
 
 ```mermaid
-flowchart LR
-  UI[Exact cinematic React UI] -->|same-origin /api| API[FastAPI]
-  API --> Coverage[Verified coverage and centroids]
-  API --> Context[Strictly preceding 16-day context]
-  Context --> Model[Frozen XGBoost and calendar recursion]
-  Model --> Cache[Bounded 32-origin joint cache]
-  Cache --> Result[30 consistent regional trajectories]
-  Result --> UI
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 32
+    curve: linear
+---
+flowchart TD
+  Client["UrbanFlow React"] -->|Same-origin API| Api["FastAPI"]
+  Api --> Geography["Coverage and<br/>region centroids"]
+  Api --> History["16 days of<br/>preceding counts"]
+  History --> Model["Frozen recursion"]
+  Model --> Cache["32-origin cache"]
+  Cache --> Forecast["30 regional paths"]
 ```
 
 Each uncached origin computes a single full 48-step joint trajectory. Requests for different regions or shorter horizons reuse its prefix. A lock prevents duplicate concurrent calculations; the cache is bounded and uses immutable returned copies. CPU work executes in FastAPI's worker thread pool. Bundle hashes and the fitted ordered feature schema are validated during startup.

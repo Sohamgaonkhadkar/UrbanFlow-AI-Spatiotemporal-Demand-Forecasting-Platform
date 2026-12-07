@@ -2,52 +2,117 @@
 
 UrbanFlow forecasts retained completed NYC Yellow Taxi pickups across 30 fitted regions in 15-minute bins, up to 48 steps ahead. The research repository owns offline fitting, data preparation and evaluation. The serving application owns the model contract, inference, replay state and React interface. [Research architecture](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/blob/urbanflow-lifecycle/docs/ARCHITECTURE.md)
 
+## Trip preparation
+
+The offline scaler and 30 MiniBatch K-means centers fix the geography. The input filter checks coordinates, fare, and distance on completed trips. For replay, source logs record arrivals and seals, which determine when each pickup quarter is available.
+
 ```mermaid
-flowchart TB
-    Trip["Completed trips"] --> Filter["Filter coordinates, fare and distance"]
-    Geo["Scaler and 30 MiniBatch K-means centers fitted offline"] --> Assign
-    Filter --> Assign["Scale pickup coordinates and assign to the nearest fixed center"]
-    Assign --> Count["Count retained trips per pickup quarter and region"]
-    Count --> Panel["Packaged 2016 observation panel"]
-    Count --> Seal["Source-sealed counts with event and availability times"]
-    Log["Independent arrival and seal records"] --> Seal
-    Panel --> Hist["Default historical mode uses preceding panel observations"]
-    Seal --> Replay["Local replay uses preceding bins visible by issuance"]
-    Hist --> Feature["Build ordered lags, rolling statistics, time and calendar features"]
-    Replay --> Feature
-    Weather["Optional historical variant: 6 lagged ERA5 inputs"] --> Feature
-    Feature --> Model["Joint v4 XGBoost prediction with training-only calendar blend"]
-    Model --> Append["Append all 30 blended counts and advance one step"]
-    Append -->|"Through 48 steps"| Feature
-    Append --> Path["Complete frozen forecast path"]
-    Path --> Public["Ordinary historical response"]
-    Path --> Ledger["Persist local replay path and provenance in SQLite"]
-    Registry["Checksummed active model resolved at issue time"] -->|"Apply declared correction after recursion"| Ledger
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 32
+    curve: linear
+---
+flowchart TD
+  Trips["Filtered trips"] --> Assign["Assign pickup to<br/>nearest center"]
+  Geography["Frozen scaler<br/>and K-means"] --> Assign
+  Assign --> Count["Count pickups by<br/>region and quarter"]
+  Count --> Panel["Packaged 2016<br/>observation panel"]
+  Count --> Ledger["Source-sealed bins"]
+  Logs["Arrival and<br/>seal logs"] --> Ledger
 ```
 
-Replay issuance shares `/predict` and `/predict/batch` with historical serving. A caller selects `historical_replay` and supplies a forecast ID. Each committed ID binds the origin, horizon, exact input fingerprint, selected artifact and trajectory. A matching retry retrieves that commitment. A new ID uses the current active pointer. [Runbook and API examples](LOCAL_LIFECYCLE.md)
+## Forecast inference
+
+Historical requests use the packaged observation panel. Local replay uses preceding bins that were already sealed at issuance. The opt-in historical weather variant adds six lagged ERA5 inputs. The shared recursive path builds ordered lag, rolling, time, and calendar features, then blends the joint XGBoost output with the training-only calendar profile.
 
 ```mermaid
-flowchart LR
-    subgraph Research["Research repository"]
-        June["Sealed June 2016 v4 benchmark"]
-        Train["Offline candidate fit from complete nonoverlapping paths"]
-        Train --> Package["Checksummed JSON candidate and manifest"]
-    end
-    subgraph Serving["Local serving repository workflow"]
-        Paths["Issued replay forecasts and available labels"] --> Score["Complete-window scoring and monitoring"]
-        Score --> Train
-        Package --> Gate["Register and evaluate on independent compatible later labels"]
-        Gate --> Registry["Record rejection or advance active registry pointer"]
-        Registry --> Rollback["Rollback restores previous artifact for new IDs"]
-        Fixture["Observed replay examples and isolated synthetic release fixture"] --> Recording["Versioned demo recording"]
-    end
-    subgraph Frontend["React page and hosted preview"]
-        June --> Metrics["GET /api/model/metrics"]
-        Metrics --> Benchmark["Opening Model Operations view: historical benchmark"]
-        Recording --> Hosted["Preview GET /api/operations: read-only recording"]
-        Hosted --> Detail["Replay timeline, labelled synthetic comparison, regions and versions"]
-    end
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 32
+    curve: linear
+---
+flowchart TD
+  History["Preceding counts"] --> Features["Ordered features"]
+  Weather["Optional ERA5<br/>historical inputs"] --> Features
+  Features --> Model["XGBoost and<br/>calendar blend"]
+  Model --> Append["Append all 30<br/>regional predictions"]
+  Append -->|Next quarter| Features
+  Append -->|Horizon reached| Forecast["Joint forecast<br/>up to 48 steps"]
+```
+
+## Local replay issuance
+
+Both modes share `/predict` and `/predict/batch`. In `historical_replay` mode, the service resolves the checksummed active artifact at issue time and applies its declared correction after recursion. SQLite binds each forecast ID to its origin, horizon, input fingerprint, artifact, and trajectory. Matching retries retrieve that commitment. New IDs use the current active pointer. [Runbook and API examples](LOCAL_LIFECYCLE.md)
+
+```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 32
+    curve: linear
+---
+flowchart TD
+  Path["Frozen joint path"] --> Correction["Apply any active<br/>candidate correction"]
+  Active["Active artifact<br/>from registry"] --> Correction
+  Correction --> Save["Store forecast and<br/>provenance in SQLite"]
+  Save --> Score["Score once all<br/>target bins arrive"]
+  Score --> Monitor["Replay monitoring"]
+```
+
+## Candidate release
+
+Complete, nonoverlapping replay windows can feed offline training. A candidate package includes its JSON artifact, checksum, and manifest. Historical release requires compatible later labels, with a paired gate for WAPE, regional error, and latency.
+
+```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 32
+    curve: linear
+---
+flowchart TD
+  Windows["Completed replay<br/>windows"] --> Fit["Fit candidate offline"]
+  Fit --> Register["Register hashed<br/>candidate"]
+  Register --> Gate{"Paired release gate"}
+  Holdout["Independent<br/>later holdout"] --> Gate
+  Gate -->|Pass| Promote["Promote candidate"]
+  Gate -->|Fail| Reject["Record rejection"]
+  Promote --> Rollback["Rollback restores<br/>prior artifact"]
+```
+
+## Model Operations in the preview
+
+The held-out historical benchmark and the replay recording come from separate endpoints. Replay includes the timeline, a synthetic release comparison, regions, and versions. The hosted API returns the recording in read-only mode.
+
+```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    nodeSpacing: 24
+    rankSpacing: 32
+    curve: linear
+---
+flowchart TD
+  June["Sealed June 2016<br/>v4 benchmark"] --> Metrics["/api/model/metrics"]
+  Demo["Versioned replay<br/>and synthetic demo"] --> Ops["/api/operations"]
+  Metrics --> Page["Model Operations"]
+  Ops --> Page
 ```
 
 | Surface | Forecasts and state |
