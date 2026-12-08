@@ -11,6 +11,8 @@ Use Forecast Studio to switch modes. Model Intelligence shows the original v4 be
 | Model Intelligence | [Desktop capture](screenshots/urbanflow-2/model-intelligence-desktop.png) | [Mobile capture](screenshots/urbanflow-2/model-intelligence-mobile.png) |
 | Modern Forecast Studio | [Desktop capture](screenshots/urbanflow-2/forecast-desktop.png) | [Mobile capture](screenshots/urbanflow-2/forecast-mobile.png) |
 
+[Historical v4 capture](screenshots/urbanflow-2/historical-v4-desktop.png) · [Mobile monitoring detail](screenshots/urbanflow-2/monitoring-mobile.png)
+
 [Model families and API](MODERN_EXPERIMENT.md) · [Architecture](ARCHITECTURE.md) · [Existing historical replay runbook](LOCAL_LIFECYCLE.md)
 
 ## Monthly ingestion and prospective monitoring

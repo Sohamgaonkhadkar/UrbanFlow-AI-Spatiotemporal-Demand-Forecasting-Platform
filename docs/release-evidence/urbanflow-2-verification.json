@@ -1,0 +1,122 @@
+{
+  "release": "UrbanFlow 2.0 approval preview",
+  "production": {
+    "deployment_id": "dpl_8cH3sY2KGGGnaZju7zoMsYLcY3oN",
+    "historical_v4_prediction_equal": true,
+    "historical_mlops_fixture_equal": true
+  },
+  "tests": {
+    "serving_backend": {
+      "command": "python -m pytest -q backend/tests",
+      "passed": 46
+    },
+    "research": {
+      "command": "python -m pytest -q",
+      "passed": 120
+    },
+    "modern_research": {
+      "command": "python -m pytest -q experiments/modern_forecasting/{test_benchmark.py,extension/test_extension.py,distance/test_distance.py,operations/test_monthly.py}",
+      "passed": 17
+    },
+    "browser": {
+      "command": "npm run test:e2e",
+      "passed": 44,
+      "preview_model_and_live_replay": true
+    },
+    "frontend_typecheck": "passed",
+    "frontend_build": "passed",
+    "workflow_lint": "passed",
+    "local_archive_workflow_fast_forward_and_retry": "passed",
+    "new_diagrams_checked": 3,
+    "diagram_viewports_px": [
+      360,
+      1400
+    ],
+    "diagram_themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "monthly_archive": {
+    "bootstrap": {
+      "catalog_checked_at": "2026-12-08T19:02:16.626963+00:00",
+      "eligible_months": [
+        "2026-10"
+      ],
+      "latest_catalog_month": "2026-10",
+      "reserved_months": [
+        "2026-11",
+        "2026-12",
+        "2027-01"
+      ],
+      "results": {
+        "2026-10": "archived"
+      }
+    },
+    "repeated_poll": {
+      "catalog_checked_at": "2026-12-08T19:04:40.470894+00:00",
+      "eligible_months": [
+        "2026-10"
+      ],
+      "latest_catalog_month": "2026-10",
+      "reserved_months": [
+        "2026-11",
+        "2026-12",
+        "2027-01"
+      ],
+      "results": {
+        "2026-10": "unchanged"
+      }
+    },
+    "raw_trips_retained": false
+  },
+  "prospective_preview": {
+    "model_version": "modern-distance-v1",
+    "issued": 1,
+    "awaiting_outcomes": 1,
+    "scored": 0,
+    "metrics": null,
+    "historical_registry_sha256": "e3ad4a395f80d5e7e05e6f0ed42ee64a06015385f48f6f6d82e0ca586d851516",
+    "modern_registry_sha256": "970d1f889f40efab58e379c977c363f2b815c4d0a5fc22895387929aae29859b",
+    "independent_release_gate": "pending",
+    "latest_eligible_tlc_month": "2026-10"
+  },
+  "preview_api": {
+    "same_day_valid": true,
+    "six_calendar_months_valid": true,
+    "all_48_batch_steps_geographically_coherent": true,
+    "weather_inputs_used": false,
+    "unvalidated_intervals_exposed": false
+  },
+  "screenshots": [
+    {
+      "file": "forecast-desktop.png",
+      "sha256": "54f38499db2d6519ce9c37fc7e883e7dd5882f9d0e6354d0d02f0e65e9b795d6"
+    },
+    {
+      "file": "forecast-mobile.png",
+      "sha256": "e061762d768e25a42c40111f18b765ffd9e9e9b0753c36cdc789a3ba09ec7c26"
+    },
+    {
+      "file": "historical-v4-desktop.png",
+      "sha256": "508f0d23ceabeb25e82b99b6fa0d8de71082425f6dcc788a9e6362764f21aab1"
+    },
+    {
+      "file": "model-intelligence-desktop.png",
+      "sha256": "cf3a039f4651625909cf16a5ceb75972cdcadf68c4d36a6693fac5271720a9c4"
+    },
+    {
+      "file": "model-intelligence-mobile.png",
+      "sha256": "4dac7551d50d4a06ce72942b44e47d629d9bdd1ba6b9247c8df0433768d75b34"
+    },
+    {
+      "file": "monitoring-mobile.png",
+      "sha256": "35e571ca549d666ba47584a34bc2050443de6254bc7b61de456588044ef35c9e"
+    }
+  ],
+  "scheduled_github_workflow": {
+    "status": "review_branch",
+    "manual_equivalent_verified": true,
+    "activation": "after approved default-branch merge"
+  }
+}
