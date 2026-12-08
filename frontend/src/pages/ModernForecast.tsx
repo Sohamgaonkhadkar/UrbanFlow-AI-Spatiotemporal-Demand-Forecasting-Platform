@@ -48,6 +48,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json();
 }
 
+function displayDistance(seconds: number) {
+  return seconds < 48 * 3600
+    ? `${(seconds / 3600).toFixed(1)} hours from issue`
+    : `${(seconds / 86400).toFixed(1)} days from issue`;
+}
+
 function displayIssue(value: string) {
   return new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York", year: "numeric", month: "short", day: "numeric",
@@ -145,7 +151,7 @@ export default function ModernForecast() {
                 {HORIZONS.map(({ steps, label }) => <option key={steps} value={steps}>{label}</option>)}
               </select>
             </Field>
-            <SignalButton type="submit" className="w-full px-3" disabled={pending}>
+            <SignalButton type="submit" className="w-full px-3" disabled={pending} arrow={false}>
               {pending ? <Loader2 className="animate-spin" size={16} /> : <Play size={16} />} Generate modern forecast
             </SignalButton>
           </>}
@@ -159,7 +165,7 @@ export default function ModernForecast() {
               <div><dt className="text-steel">Latest eligible TLC month</dt><dd className="mono-num mt-1">{provenance.latest_eligible_tlc_month}</dd></div>
               <div><dt className="text-steel">Forecast issued</dt><dd className="mono-num mt-1">{result ? displayIssue(result.issued_at) : "Awaiting forecast"}</dd></div>
               <div><dt className="text-steel">Forecast-start distance</dt><dd className="mono-num mt-1">{result ? LEADS[result.forecast_start_distance] : "Awaiting forecast"}</dd>
-                {result && <dd className="mt-1 text-xs text-steel">{(result.seconds_to_start / 3600).toFixed(1)} hours from issue</dd>}
+                {result && <dd className="mt-1 text-xs text-steel">{displayDistance(result.seconds_to_start)}</dd>}
               </div>
               <div><dt className="text-steel">Model version</dt><dd className="mono-num mt-1 break-words">{provenance.model_version}</dd></div>
             </dl>
@@ -172,7 +178,7 @@ export default function ModernForecast() {
           {result && (
             <>
               <h2 className="mt-6 text-xl text-chalk">{result.location.name}</h2>
-              <ForecastChart history={[]} forecast={result.forecast} signature={`${result.issued_at}-${result.forecast_start}`} height={270} />
+              <ForecastChart forecastOnly history={[]} forecast={result.forecast} signature={`${result.issued_at}-${result.forecast_start}`} height={270} />
               <div className="mt-5 overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead className="border-b border-white/15 text-steel"><tr><th className="py-2">Valid time · New York</th><th className="py-2 text-right">Expected pickups</th></tr></thead>

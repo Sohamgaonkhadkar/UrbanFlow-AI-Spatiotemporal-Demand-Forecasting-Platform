@@ -6,6 +6,7 @@ interface Props {
   height?: number;
   compact?: boolean;
   animate?: boolean;
+  forecastOnly?: boolean;
   /** redraw animation when signature changes */
   signature?: string;
 }
@@ -17,6 +18,7 @@ export default function ForecastChart({
   compact = false,
   animate = true,
   signature = "",
+  forecastOnly = false,
 }: Props) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [w, setW] = useState(900);
@@ -274,7 +276,7 @@ export default function ForecastChart({
               fontSize="9.5"
               letterSpacing="0.08em"
             >
-              {p.t.slice(11)}
+              {forecastOnly ? p.t.slice(11, 16) : p.t.slice(11)}
             </text>
           ))}
       </svg>
@@ -296,7 +298,7 @@ export default function ForecastChart({
               style={{ background: hp.k === "f" ? "#FF5A36" : "#51B8FF" }}
             />
           </div>
-          <div className="mono-num mt-1.5 text-[11px] text-steel">{hp.t}:00 NY</div>
+          <div className="mono-num mt-1.5 text-[11px] text-steel">{forecastOnly ? hp.t.replace("T", " ") : hp.t + ":00 NY"}</div>
           <div className="mt-1 flex items-baseline gap-1.5">
             <span
               className="mono-num text-[26px] font-bold leading-none"
@@ -311,12 +313,14 @@ export default function ForecastChart({
       {/* legend */}
       {!compact && (
         <div className="absolute right-2 top-1 flex items-center gap-4">
-          <span className="flex items-center gap-1.5">
-            <span className="h-[2px] w-4 bg-volt" />
-            <span className="stencil" style={{ fontSize: 8.5 }}>
-              OBSERVED
+          {!forecastOnly && (
+            <span className="flex items-center gap-1.5">
+              <span className="h-[2px] w-4 bg-volt" />
+              <span className="stencil" style={{ fontSize: 8.5 }}>
+                OBSERVED
+              </span>
             </span>
-          </span>
+          )}
           <span className="flex items-center gap-1.5">
             <span className="h-[2px] w-4 bg-signal" />
             <span className="stencil stencil-signal" style={{ fontSize: 8.5 }}>
