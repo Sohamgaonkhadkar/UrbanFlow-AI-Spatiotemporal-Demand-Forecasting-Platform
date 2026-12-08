@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from service import Store, InputError
+from modern.api import router as modern_router
 from operations.replay import forecast_result, issue, replay_history
 from operations.reporting import operations_report
 
@@ -25,6 +26,7 @@ async def lifespan(app, *, hosted=False):
     yield
 
 app = FastAPI(title='UrbanFlow AI historical forecasting', version='4.0.0', lifespan=lifespan)
+app.include_router(modern_router)
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv('CORS_ORIGINS','http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:4175').split(','), allow_methods=['GET','POST'], allow_headers=['Content-Type'])
 
 @app.exception_handler(InputError)

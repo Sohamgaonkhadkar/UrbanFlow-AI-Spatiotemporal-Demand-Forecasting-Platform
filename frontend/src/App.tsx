@@ -5,18 +5,19 @@ import { AppProvider, useApp } from "@/components/ui";
 import Homepage from "@/home/Homepage";
 import AppShell from "@/app/AppShell";
 import Overview from "@/pages/Overview";
-import ForecastStudio from "@/pages/ForecastStudio";
+import ForecastModes from "@/pages/ForecastModes";
 import CityExplorer from "@/pages/CityExplorer";
 import Insights from "@/pages/Insights";
 import ModelIntel from "@/pages/ModelIntel";
 function Router() {
   const { route } = useApp();
+  const [modern, setModern] = useState(false);
   if (route === "home") return <Homepage />;
   const page =
     route === "overview" ? (
       <Overview />
     ) : route === "forecast" ? (
-      <ForecastStudio />
+      <ForecastModes modern={modern} setModern={setModern} />
     ) : route === "explorer" ? (
       <CityExplorer />
     ) : route === "insights" ? (
@@ -25,7 +26,7 @@ function Router() {
       <ModelIntel />
     );
   return (
-    <AppShell>
+    <AppShell modernForecast={__MODERN_EXPERIMENT__ && route === "forecast" && modern}>
       <AnimatePresence mode="wait">
         <motion.div
           key={route}
