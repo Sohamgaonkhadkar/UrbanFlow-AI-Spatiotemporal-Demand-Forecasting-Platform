@@ -15,6 +15,7 @@ import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
 
 from .seasonal import DISTANCES, METHODS, candidates, lead_bucket, routed_forecast, seasonal_components
+from . import snapshots
 
 NY = "America/New_York"
 BUNDLE = Path(__file__).resolve().parent / "bundle"
@@ -52,7 +53,8 @@ def local_start(value):
 
 
 class ModernRegistry:
-    def __init__(self, directory):
+    def __init__(self, directory, state=None):
+        self.state = Path(state) if state else None
         file = directory / "registry.json"
         raw = file.read_bytes()
         self.digest = sha256(raw).hexdigest()
@@ -99,7 +101,21 @@ class ModernRegistry:
             raise ValueError("Forecast issuance precedes this model freeze.")
         return [month for month in sorted(self.available) if self.available[month] <= issue]
 
-    def metadata(self, issue, eligible):
+    def snapshot(self, issue):
+        eligible = self.eligible(issue)
+        panels = dict(self.panels)
+        identities = {str(m): self.manifest["profiles"][str(m)]["tlc_sha256"] for m in eligible}
+        availability = {m: self.available[m] for m in eligible}
+        if self.state:
+            for month, choice in snapshots.versions(self.state, issue).items():
+                stamp, identity, _, _ = choice
+                if identities.get(str(month)) != identity and (month not in availability or stamp > availability[month]):
+                    panels[month] = snapshots.profile(choice)
+                    availability[month] = stamp
+                    identities[str(month)] = identity
+        return panels, sorted(availability), availability, identities
+
+    def metadata(self, issue, eligible, availability, identities):
         if not eligible:
             raise ValueError("No eligible TLC profiles are available.")
         latest = eligible[-1]
@@ -107,14 +123,16 @@ class ModernRegistry:
             "mode": "modern_experimental", "model_family": self.manifest["family"],
             "model_version": self.manifest["version"], "registry_sha256": self.digest,
             "independent_release_gate": self.manifest["independent_gate"], "issued_at": issue.isoformat(),
-            "latest_eligible_tlc_month": str(latest), "latest_eligible_tlc_available_at": self.available[latest].isoformat(),
+            "latest_eligible_tlc_month": str(latest), "latest_eligible_tlc_available_at": availability[latest].isoformat(),
+            "input_snapshot_sha256": snapshots.canonical_digest(identities),
             "weather_used": False, "uncertainty": self.manifest["uncertainty"], "timezone": NY,
         }
 
     def catalog(self, issue):
         earliest = quarter_ceiling(issue)
+        _, eligible, availability, identities = self.snapshot(issue)
         return {
-            **self.metadata(issue, self.eligible(issue)),
+            **self.metadata(issue, eligible, availability, identities),
             "earliest_start": earliest.isoformat(),
             "latest_start_date": str((issue.tz_localize(None).normalize() + DISTANCES["6m"]).date()),
             "zones": self.zones, "regions": self.regions, "boroughs": self.boroughs,
@@ -127,8 +145,8 @@ class ModernRegistry:
         if start < issue:
             raise ValueError("Choose a forecast start at or after the current issue time.")
         lead = lead_bucket(issue, start)
-        eligible = self.eligible(issue)
-        properties = self.metadata(issue, eligible)
+        panels, eligible, availability, identities = self.snapshot(issue)
+        properties = self.metadata(issue, eligible, availability, identities)
         fit = self.manifest["fit"]["leads"][lead]
         policy = self.manifest["policy"][lead]
         dates = pd.date_range(start, periods=request.horizon, freq="15min")
@@ -137,7 +155,7 @@ class ModernRegistry:
         forecast = np.empty((len(dates), len(self.zones)))
         for month in months.unique():
             take = months == month
-            features = seasonal_components(self.panels, eligible, wall[take])
+            features = seasonal_components(panels, eligible, wall[take])
             preds = candidates(features, self.zone_borough, np.asarray(fit["coefficients"]), np.asarray(fit["multipliers"]))
             forecast[take] = routed_forecast(preds, self.zone_borough, [policy[b] for b in self.boroughs])
         if not np.isfinite(forecast).all() or (forecast < 0).any():
@@ -168,7 +186,7 @@ class ModernRegistry:
 
 @lru_cache(maxsize=1)
 def registry():
-    return ModernRegistry(BUNDLE)
+    return ModernRegistry(BUNDLE, os.getenv("URBANFLOW_MODERN_STATE_DIR"))
 
 
 def available_registry():
@@ -213,3 +231,12 @@ def predict_batch(body: StartRequest):
         }
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+
+@router.get("/monitoring")
+def monitoring():
+    from .monitor import report
+
+    model = available_registry()
+    now = clock()
+    _, eligible, availability, identities = model.snapshot(now)
+    return {**report(model.state), **model.metadata(now, eligible, availability, identities)}

@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { CloudRain, Database, GitBranch, Layers, Monitor, RotateCcw, Server, ShieldCheck, Sparkles } from "lucide-react";
 
 import ModelOperations from "@/components/ModelOperations";
+import ModernModelIntelligence from "@/components/ModernModelIntelligence";
 import { Ch, useApp } from "@/components/ui";
 import { modelInfo, modelMetrics, REGIONS } from "@/lib/data";
 import { PageHead } from "@/pages/ForecastStudio";
@@ -204,16 +205,18 @@ export default function ModelIntel() {
   return (
     <div className="pb-14">
       <PageHead idx="05" kicker="Model Intelligence" title={<>INSIDE <span className="accent">THE ENGINE.</span></>}
-        sub="Historical forecast evidence, the recursive model and the release workflow." />
+        sub={__MODERN_EXPERIMENT__ ? "Historical v4 evidence, modern TLC forecasting and the lifecycle of both model families." : "Historical forecast evidence, the recursive model and the release workflow."} />
       <div className="flex flex-wrap gap-x-5 gap-y-2 border-b border-white/10 px-4 pb-4 text-sm sm:px-8">
         <button type="button" onClick={() => document.getElementById("forecast-pipeline")?.scrollIntoView()} className="text-volt underline-offset-4 hover:underline">Forecast pipeline</button>
         <button type="button" onClick={() => document.getElementById("model-operations")?.scrollIntoView()} className="text-signal-lt underline-offset-4 hover:underline">Model Operations</button>
+        {__MODERN_EXPERIMENT__ && <button type="button" onClick={() => document.getElementById("modern-intelligence")?.scrollIntoView()} className="text-volt underline-offset-4 hover:underline">Modern TLC experiment</button>}
       </div>
       <div className="grid grid-cols-1 gap-px bg-white/10 xl:grid-cols-[minmax(0,1fr)_340px]">
         <ForecastPipeline featureCount={info.feature_count} weather={weather} />
         <BenchmarkRail featureCount={info.feature_count} weather={weather} />
       </div>
       <ModelOperations />
+      {__MODERN_EXPERIMENT__ && <ModernModelIntelligence />}
     </div>
   );
 }
