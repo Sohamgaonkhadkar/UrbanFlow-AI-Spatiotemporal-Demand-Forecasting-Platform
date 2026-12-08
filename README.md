@@ -4,6 +4,12 @@ UrbanFlow forecasts retained NYC Yellow Taxi pickups across 30 fitted regions at
 
 [Production application](https://urbanflow-ai-rose.vercel.app) · [Model Intelligence](https://urbanflow-ai-rose.vercel.app/#/model) · [Release verification](docs/LIFECYCLE_RELEASE.md) · [Architecture](docs/ARCHITECTURE.md) · [Local replay runbook](docs/LOCAL_LIFECYCLE.md)
 
+## UrbanFlow 2.0 review
+
+Version 2.0 brings two model families into Forecast Studio and Model Intelligence. Historical v4 uses the frozen 2016 recursive model and its existing replay and registry. The clearly marked modern TLC experiment projects point forecasts for starts from today through six calendar months. It uses a separate frozen seasonal registry and official taxi-zone geography. The production link above serves the approved historical release.
+
+[2.0 review and screenshots](docs/URBANFLOW_2_REVIEW.md) · [Modern API and setup](docs/MODERN_EXPERIMENT.md) · [Monthly ingestion and monitoring](docs/URBANFLOW_2_REVIEW.md#monthly-ingestion-and-prospective-monitoring)
+
 ## System architecture
 
 The offline scaler and MiniBatch K-means centers fix the geography. The packaged panel supplies historical inference. The local ledger adds source availability times, immutable forecast issuance, delayed scoring and checksummed release decisions.

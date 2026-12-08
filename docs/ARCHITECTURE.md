@@ -2,6 +2,14 @@
 
 UrbanFlow forecasts retained completed NYC Yellow Taxi pickups across 30 fitted regions in 15-minute bins, up to 48 steps ahead. The research repository owns offline fitting, data preparation and evaluation. The serving application owns the model contract, inference, replay state and React interface. [Research architecture](https://github.com/Sohamgaonkhadkar/UBER-DEMAND-PREDICTION/blob/main/docs/ARCHITECTURE.md)
 
+## UrbanFlow 2.0 review architecture
+
+Historical serving and replay retain their 2016 geography, artifacts and lifecycle. The opt-in modern experiment has a separate registry and reads immutable released TLC profiles. It serves a direct 262-zone path and sums the same values to regional, borough and city totals.
+
+![The monthly portal feeds immutable TLC versions, as-of profiles, frozen routing and coherent modern forecasts.](diagrams/modern-forecast.svg)
+
+[Editable Graphviz diagram](diagrams/modern-forecast.dot) · [Operational architecture and testing](URBANFLOW_2_REVIEW.md)
+
 ## Trip preparation
 
 The offline scaler and 30 MiniBatch K-means centers fix the geography. The input filter checks coordinates, fare, and distance on completed trips. For replay, source logs record arrivals and seals, which determine when each pickup quarter is available.

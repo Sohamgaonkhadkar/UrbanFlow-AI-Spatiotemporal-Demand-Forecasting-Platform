@@ -25,7 +25,6 @@ jobs:
     timeout-minutes: 25
     env:
       STATE_BRANCH: urbanflow-modern-archive
-      STATE: ${{ runner.temp }}/urbanflow-modern-state
       OMP_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '1'
     steps:
@@ -51,6 +50,8 @@ jobs:
         working-directory: serving
         shell: bash
         run: |
+          STATE="$RUNNER_TEMP/urbanflow-modern-state"
+          printf 'STATE=%s\n' "$STATE" >> "$GITHUB_ENV"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           result=0

@@ -1,0 +1,12 @@
+digraph ModernForecast {
+  graph [rankdir=TB, bgcolor="transparent", pad=".10", nodesep=".18", ranksep=".32", fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#182332", color="#668abc", fontcolor="#f0f5fb", fontname="Arial", fontsize=15, width=3.45, margin=".22,.14"];
+  edge [color="#5a84b5", penwidth=1.8, arrowsize=.75];
+  catalog [label="Official TLC monthly files\nReserved outcomes skipped"];
+  ledger [label="Immutable data versions\nSource and aggregate SHA-256"];
+  vintage [label="Eligible input snapshot\nKnown at forecast issuance"];
+  fit [label="Frozen modern registry\nBorough and distance routing"];
+  zone [label="Direct 15-minute zone forecasts\nPoint estimates for 262 zones"];
+  total [label="Coherent totals\n30 regions · 5 boroughs · city"];
+  catalog -> ledger -> vintage -> fit -> zone -> total;
+}

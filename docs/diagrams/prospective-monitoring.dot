@@ -1,0 +1,11 @@
+digraph ProspectiveMonitoring {
+  graph [rankdir=TB, bgcolor="transparent", pad=".10", nodesep=".18", ranksep=".32", fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#182332", color="#668abc", fontcolor="#f0f5fb", fontname="Arial", fontsize=15, width=3.45, margin=".22,.14"];
+  edge [color="#5a84b5", penwidth=1.8, arrowsize=.75];
+  schedule [label="Daily monitoring schedule\nNext-day noon to midnight"];
+  issued [label="Immutable forecast path\nIssue time and model checksum"];
+  outcomes [label="Later eligible TLC outcomes\nVersioned by source checksum"];
+  scoring [label="Score each outcome revision\nDeduplicate by issued path"];
+  report [label="Experimental monitoring\nCoverage, WAPE, MAE and bias"];
+  schedule -> issued -> outcomes -> scoring -> report;
+}
